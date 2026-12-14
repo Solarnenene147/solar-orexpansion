@@ -1,0 +1,27 @@
+package com.orexpansion;
+
+import com.mojang.logging.LogUtils;
+import com.orexpansion.registry.ModCreativeTabs;
+import com.orexpansion.registry.ModItems;
+
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+import org.slf4j.Logger;
+
+@Mod(OrExpansion.MOD_ID)
+public class OrExpansion {
+
+    public static final String MOD_ID = "orexpansion";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public OrExpansion() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.TABS.register(modEventBus);
+
+        LOGGER.info("OrExpansion has been initialized!");
+    }
+}
