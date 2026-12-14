@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="64" viewBox="0 0 720 64" role="img" aria-label="Ores: 36 of 36">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="696" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fde047"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="64" rx="14" fill="#0f172a"/>
+  <rect x="0.5" y="0.5" width="719" height="63" rx="13.5" fill="none" stroke="#334155"/>
+  <text x="24" y="26" fill="#f1f5f9" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700">Ores</text>
+  <text x="696" y="26" fill="#fde047" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">36 / 36</text>
+  <text x="618" y="26" fill="#4ade80" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="end">COMPLETE</text>
+  <rect x="24.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="42.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="61.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="80.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="99.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="117.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="136.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="155.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="174.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="192.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="211.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="230.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="249.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="267.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="286.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="305.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="324.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="342.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="361.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="380.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="399.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="417.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="436.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="455.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="474.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="492.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="511.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="530.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="549.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="567.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="586.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="605.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="624.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="642.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="661.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="680.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+</svg>

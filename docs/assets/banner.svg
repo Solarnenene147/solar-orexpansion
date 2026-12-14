@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="OrExpansion">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="0.5" stop-color="#1a1440"/><stop offset="1" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8834a"/><stop offset="0.5" stop-color="#fde047"/><stop offset="1" stop-color="#4aedd9"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8834a" stop-opacity="0.35"/><stop offset="1" stop-color="#e8834a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4aedd9" stop-opacity="0.28"/><stop offset="1" stop-color="#4aedd9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="340" rx="24" fill="url(#bg)"/>
+  <circle cx="220" cy="60" r="300" fill="url(#glow1)"/>
+  <circle cx="1070" cy="320" r="320" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1278" height="338" rx="23" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="640" y="140" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="2" fill="url(#title)">OrExpansion</text>
+  <text x="640" y="196" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" fill="#cbd5e1">Fuse materials. Forge alloys. Expand your progression.</text>
+  <polygon points="400,245 417,262 400,279 383,262" fill="#d97b45" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="400,245 417,262 400,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="460,245 477,262 460,279 443,262" fill="#d8d8d8" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="460,245 477,262 460,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="520,245 537,262 520,279 503,262" fill="#e11d1d" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="520,245 537,262 520,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="580,245 597,262 580,279 563,262" fill="#2f5fd0" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="580,245 597,262 580,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="640,245 657,262 640,279 623,262" fill="#22c55e" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="640,245 657,262 640,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="700,245 717,262 700,279 683,262" fill="#facc15" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="700,245 717,262 700,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="760,245 777,262 760,279 743,262" fill="#b07ae0" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="760,245 777,262 760,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="820,245 837,262 820,279 803,262" fill="#4aedd9" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="820,245 837,262 820,262" fill="#ffffff" fill-opacity="0.18"/>
+  <polygon points="880,245 897,262 880,279 863,262" fill="#5b4a52" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="880,245 897,262 880,262" fill="#ffffff" fill-opacity="0.18"/>
+  <text x="640" y="318" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="5" fill="#94a3b8">MINECRAFT 1.20.1  •  FORGE 47.x  •  JAVA 17</text>
+</svg>

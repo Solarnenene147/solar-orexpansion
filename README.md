@@ -1,73 +1,160 @@
-# OrExpansion
+<div align="center">
 
-**OrExpansion** is a Minecraft mod that expands the vanilla equipment progression system through material fusion, introducing new alloys, weapons, and armor.
+<img src="docs/assets/banner.svg" alt="OrExpansion" width="100%"/>
 
-> **Status:** In Development  
-> **Minecraft:** 1.20.1  
-> **Mod Loader:** Minecraft Forge  
-> **Java:** 17
+<br/>
 
-## Overview
+![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A?style=for-the-badge)
+![Forge](https://img.shields.io/badge/Forge-47.x-DFA86A?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-In%20Development-f59e0b?style=for-the-badge)
 
-OrExpansion introduces a new way to progress beyond vanilla materials by allowing players to combine different ingots and resources into entirely new materials.
+**A Minecraft mod that expands vanilla equipment progression through material fusion,<br/>introducing new alloys, weapons, and armor.**
 
-At the heart of the mod is the **Ore Fusioner**, a specialized machine designed to fuse two materials together and create unique alloys with their own properties and progression tiers.
+</div>
 
-## Features
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-### Ore Fusioner
+## ✨ Overview
 
-A dedicated machine that allows players to combine two different ingots to create new materials.
+OrExpansion introduces a new way to progress beyond vanilla materials: combine different ingots and resources into entirely new materials.
 
-- Uses lava as its energy source.
-- Features a visible lava level inside the machine.
-- Supports different material combinations.
-- Designed to provide an alternative progression system to traditional crafting.
+At the heart of the mod is the **Ore Fusioner**, a specialized machine that fuses two materials together to create unique alloys, each with its own properties and progression tier.
 
-### Material Fusion
+> *Explore new materials. Discover new possibilities. Expand your progression.*
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+## 📊 Development Progress
+
+<!-- To update: edit PROGRESS in docs/generate_assets.py, then run: python docs/generate_assets.py -->
+
+<div align="center">
+
+<img src="docs/assets/progress-overall.svg" alt="Overall progress" width="720"/>
+<img src="docs/assets/progress-ores.svg" alt="Ores 36/36" width="720"/>
+<img src="docs/assets/progress-weapons.svg" alt="Weapons 1/36" width="720"/>
+<img src="docs/assets/progress-armor.svg" alt="Armor 0/36" width="720"/>
+
+</div>
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+## 🌟 Features
+
+<table>
+<tr>
+<td align="center" width="33%" valign="top">
+
+### 🔥 Ore Fusioner
+
+A dedicated machine that fuses two different ingots into a brand-new alloy.
+
+Powered by **lava**, with a **visible lava level** inside the machine.
+
+</td>
+<td align="center" width="33%" valign="top">
+
+### ⚗️ Material Fusion
+
+**9 vanilla materials.**<br/>**36 unique alloys.**
+
+Every pair of materials gives a different result, an alternative progression to traditional crafting.
+
+</td>
+<td align="center" width="33%" valign="top">
+
+### ⚔️ Custom Equipment
+
+Unique **weapons** and **armor sets**, built on the new alloys.
+
+Material-based properties and distinct progression tiers.
+
+</td>
+</tr>
+</table>
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+## 🧪 Material Fusion
 
 Combine vanilla materials to discover new alloys.
 
-Supported materials include:
+| | | | | | | | | |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 🟠 **Copper** | ⚪ **Iron** | 🔴 **Redstone** | 🔵 **Lapis Lazuli** | 🟢 **Emerald** | 🟡 **Gold** | 🟣 **Amethyst** | 💎 **Diamond** | ⚫ **Netherite** |
 
-- Iron
-- Gold
-- Diamond
-- Netherite
-- Copper
-- Emerald
-- Redstone
-- Amethyst
-- Lapis Lazuli
+<details>
+<summary><b>🔎 View the full fusion matrix (36 alloys)</b></summary>
 
-### Custom Equipment
+<br/>
 
-New materials serve as the foundation for unique equipment, including:
+| | 🟠 Copper | ⚪ Iron | 🔴 Redstone | 🔵 Lapis | 🟢 Emerald | 🟡 Gold | 🟣 Amethyst | 💎 Diamond |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ⚪ **Iron** | **Ferrumite** | · | · | · | · | · | · | · |
+| 🔴 **Redstone** | **Voltaite** | **Magnetite** | · | · | · | · | · | · |
+| 🔵 **Lapis** | **Azurite** | **Cobaltite** | **Aetherstone** | · | · | · | · | · |
+| 🟢 **Emerald** | **Verdigrisite** | **Malachite** | **Vitalstone** | **Shattergem** | · | · | · | · |
+| 🟡 **Gold** | **Orichalcum** | **Electrum** | **Sunstone** | **Celestium** | **Imperialite** | · | · | · |
+| 🟣 **Amethyst** | **Resonacopper** | **Crysteel** | **Echostone** | **Voidquartz** | **Spiritgem** | **Solarite** | · | · |
+| 💎 **Diamond** | **Adamantite** | **Mithril** | **Hyperionite** | **Sapphirite** | **Prismant** | **Sunforged** | **Astralite** | · |
+| ⚫ **Netherite** | **Pyrochalcum** | **Dreadsteel** | **Magmarite** | **Abyssalite** | **Blightite** | **Netherium** | **Chronium** | **Singularium** |
 
-- Custom armor sets.
-- Unique weapons.
-- Special material-based properties.
-- Different equipment progression tiers.
+</details>
 
-## Development
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-OrExpansion is developed using:
+## ⚔️ Featured Weapon: Ferrumite Maul
 
-| Component       | Version |
-| --------------- | ------- |
-| Minecraft       | 1.20.1  |
-| Minecraft Forge | 47.x    |
-| Java            | 17      |
-| Build System    | Gradle  |
+A heavy hammer forged from **Ferrumite**, the alloy of Iron and Copper.
 
-## Installation
+| Damage | Attack Speed | Durability |
+|:-:|:-:|:-:|
+| **9** | **0.8** | **315** |
 
-1. Install Minecraft Forge 1.20.1.
+**💥 Ground Slam** (right-click)
+
+Smash the ground to hit everything around you:
+
+- Enemies within **4 blocks** take **2 damage**.
+- Knockback grows **stronger with distance**, from **0.2** (close) up to **1.0** (far).
+- **8 second** cooldown, using Minecraft's built-in item cooldown.
+
+Repairable with **Iron** or **Copper Ingots**, and enchantable like a normal sword.
+
+**Recipe**
+
+| | | |
+|:-:|:-:|:-:|
+| Iron Ingot | Ferrumite Ingot | Copper Ingot |
+| | Stick | |
+| | Stick | |
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+## 🛡️ Armor
+
+Custom armor sets are planned for every alloy. **Coming soon.**
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+## 🛠️ Development
+
+| Component | Version |
+|:--|:--|
+| Minecraft | 1.20.1 |
+| Minecraft Forge | 47.x |
+| Java | 17 |
+| Build System | Gradle |
+
+## 📦 Installation
+
+1. Install **Minecraft Forge 1.20.1**.
 2. Download the latest OrExpansion release.
 3. Place the downloaded `.jar` file into your Minecraft `mods` folder.
 4. Launch Minecraft using the Forge profile.
 
-## Building from Source
+## 🧱 Building from Source
 
 Clone the repository:
 
@@ -77,13 +164,13 @@ git clone https://github.com/Solarnenene147/solar-orexpansion.git
 
 Navigate to the project directory and build:
 
-**Windows:**
+**Windows**
 
 ```powershell
 .\gradlew.bat build
 ```
 
-**Linux / macOS:**
+**Linux / macOS**
 
 ```bash
 ./gradlew build
@@ -95,7 +182,7 @@ The compiled mod will be available in:
 build/libs/
 ```
 
-## Compatibility
+## 🤝 Compatibility
 
 - Minecraft 1.20.1
 - Minecraft Forge 47.x
@@ -103,20 +190,22 @@ build/libs/
 
 Compatibility with other mods is still being tested.
 
-## Development Status
+## 🚧 Development Status
 
-OrExpansion is currently under active development. Features, materials, recipes, and equipment may change between releases.
+OrExpansion is under active development. Features, materials, recipes, and equipment may change between releases.
 
-## Issues & Suggestions
+## 🐞 Issues & Suggestions
 
-Found a bug or have an idea?
+Found a bug or have an idea? Feel free to [open an issue](https://github.com/Solarnenene147/solar-orexpansion/issues) on the GitHub repository.
 
-Feel free to open an issue on the GitHub repository.
-
-## Credits
+## 👑 Credits
 
 **Developer:** SolartheDev
 
----
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-_Explore new materials. Discover new possibilities. Expand your progression._
+<div align="center">
+
+*Explore new materials. Discover new possibilities. Expand your progression.*
+
+</div>
