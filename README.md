@@ -21,7 +21,7 @@ OrExpansion introduces a new way to progress beyond vanilla materials: combine d
 
 At the heart of the mod is the **Ore Fusioner**, a specialized machine that fuses two materials together to create unique alloys, each with its own properties and progression tier.
 
-> *Explore new materials. Discover new possibilities. Expand your progression.*
+> _Explore new materials. Discover new possibilities. Expand your progression._
 
 <img src="docs/assets/divider.svg" width="100%" alt=""/>
 
@@ -80,8 +80,8 @@ Material-based properties and distinct progression tiers.
 
 Combine vanilla materials to discover new alloys.
 
-| | | | | | | | | |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|               |             |                 |                     |                |             |                 |                |                  |
+| :-----------: | :---------: | :-------------: | :-----------------: | :------------: | :---------: | :-------------: | :------------: | :--------------: |
 | 🟠 **Copper** | ⚪ **Iron** | 🔴 **Redstone** | 🔵 **Lapis Lazuli** | 🟢 **Emerald** | 🟡 **Gold** | 🟣 **Amethyst** | 💎 **Diamond** | ⚫ **Netherite** |
 
 <details>
@@ -89,63 +89,29 @@ Combine vanilla materials to discover new alloys.
 
 <br/>
 
-| | 🟠 Copper | ⚪ Iron | 🔴 Redstone | 🔵 Lapis | 🟢 Emerald | 🟡 Gold | 🟣 Amethyst | 💎 Diamond |
-|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ⚪ **Iron** | **Ferrumite** | · | · | · | · | · | · | · |
-| 🔴 **Redstone** | **Voltaite** | **Magnetite** | · | · | · | · | · | · |
-| 🔵 **Lapis** | **Azurite** | **Cobaltite** | **Aetherstone** | · | · | · | · | · |
-| 🟢 **Emerald** | **Verdigrisite** | **Malachite** | **Vitalstone** | **Shattergem** | · | · | · | · |
-| 🟡 **Gold** | **Orichalcum** | **Electrum** | **Sunstone** | **Celestium** | **Imperialite** | · | · | · |
-| 🟣 **Amethyst** | **Resonacopper** | **Crysteel** | **Echostone** | **Voidquartz** | **Spiritgem** | **Solarite** | · | · |
-| 💎 **Diamond** | **Adamantite** | **Mithril** | **Hyperionite** | **Sapphirite** | **Prismant** | **Sunforged** | **Astralite** | · |
-| ⚫ **Netherite** | **Pyrochalcum** | **Dreadsteel** | **Magmarite** | **Abyssalite** | **Blightite** | **Netherium** | **Chronium** | **Singularium** |
+|                  |    🟠 Copper     |    ⚪ Iron     |   🔴 Redstone   |    🔵 Lapis    |   🟢 Emerald    |    🟡 Gold    |  🟣 Amethyst   |   💎 Diamond    |
+| :--------------- | :--------------: | :------------: | :-------------: | :------------: | :-------------: | :-----------: | :------------: | :-------------: |
+| ⚪ **Iron**      |  **Ferrumite**   |       ·        |        ·        |       ·        |        ·        |       ·       |       ·        |        ·        |
+| 🔴 **Redstone**  |   **Voltaite**   | **Magnetite**  |        ·        |       ·        |        ·        |       ·       |       ·        |        ·        |
+| 🔵 **Lapis**     |   **Azurite**    | **Cobaltite**  | **Aetherstone** |       ·        |        ·        |       ·       |       ·        |        ·        |
+| 🟢 **Emerald**   | **Verdigrisite** | **Malachite**  | **Vitalstone**  | **Shattergem** |        ·        |       ·       |       ·        |        ·        |
+| 🟡 **Gold**      |  **Orichalcum**  |  **Electrum**  |  **Sunstone**   | **Celestium**  | **Imperialite** |       ·       |       ·        |        ·        |
+| 🟣 **Amethyst**  | **Resonacopper** |  **Crysteel**  |  **Echostone**  | **Voidquartz** |  **Spiritgem**  | **Solarite**  |       ·        |        ·        |
+| 💎 **Diamond**   |  **Adamantite**  |  **Mithril**   | **Hyperionite** | **Sapphirite** |  **Prismant**   | **Sunforged** | **Astralite**  |        ·        |
+| ⚫ **Netherite** | **Pyrochalcum**  | **Dreadsteel** |  **Magmarite**  | **Abyssalite** |  **Blightite**  | **Chronium**  | **Phantomite** | **Singularium** |
 
 </details>
 
 <img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-## ⚔️ Featured Weapon: Ferrumite Maul
-
-A heavy hammer forged from **Ferrumite**, the alloy of Iron and Copper.
-
-| Damage | Attack Speed | Durability |
-|:-:|:-:|:-:|
-| **9** | **0.8** | **315** |
-
-**💥 Ground Slam** (right-click)
-
-Smash the ground to hit everything around you:
-
-- Enemies within **4 blocks** take **2 damage**.
-- Knockback grows **stronger with distance**, from **0.2** (close) up to **1.0** (far).
-- **8 second** cooldown, using Minecraft's built-in item cooldown.
-
-Repairable with **Iron** or **Copper Ingots**, and enchantable like a normal sword.
-
-**Recipe**
-
-| | | |
-|:-:|:-:|:-:|
-| Iron Ingot | Ferrumite Ingot | Copper Ingot |
-| | Stick | |
-| | Stick | |
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
-## 🛡️ Armor
-
-Custom armor sets are planned for every alloy. **Coming soon.**
-
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
-
 ## 🛠️ Development
 
-| Component | Version |
-|:--|:--|
-| Minecraft | 1.20.1 |
-| Minecraft Forge | 47.x |
-| Java | 17 |
-| Build System | Gradle |
+| Component       | Version |
+| :-------------- | :------ |
+| Minecraft       | 1.20.1  |
+| Minecraft Forge | 47.x    |
+| Java            | 17      |
+| Build System    | Gradle  |
 
 ## 📦 Installation
 
@@ -206,6 +172,6 @@ Found a bug or have an idea? Feel free to [open an issue](https://github.com/Sol
 
 <div align="center">
 
-*Explore new materials. Discover new possibilities. Expand your progression.*
+_Explore new materials. Discover new possibilities. Expand your progression._
 
 </div>
