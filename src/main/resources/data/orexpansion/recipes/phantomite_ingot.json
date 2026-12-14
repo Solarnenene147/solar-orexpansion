@@ -3,13 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:gold_ingot"
+      "item": "minecraft:amethyst_shard"
     },
     {
       "item": "minecraft:netherite_ingot"
     }
   ],
   "result": {
-    "item": "orexpansion:netherium_ingot"
+    "item": "orexpansion:phantomite_ingot"
   }
 }

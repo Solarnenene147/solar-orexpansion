@@ -1,11 +1,13 @@
 package com.orexpansion.registry;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.MaulItem;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tiers;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -50,8 +52,8 @@ public class ModItems {
         "magmarite",
         "abyssalite",
         "blightite",
-        "netherium",
         "chronium",
+        "phantomite",
         "singularium"
     };
 
@@ -64,7 +66,12 @@ public class ModItems {
         }
     }
 
+    public static final RegistryObject<Item> FERRUMITE_MAUL =
+            ITEMS.register("ferrumite_maul",
+                    () -> new MaulItem(Tiers.IRON, 6, -3.2F, new Item.Properties().durability(315)));
+
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);
     }
+    
 }

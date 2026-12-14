@@ -33,7 +33,9 @@
   "item.orexpansion.magmarite_ingot": "Magmarite Ingot",
   "item.orexpansion.abyssalite_ingot": "Abyssalite Ingot",
   "item.orexpansion.blightite_ingot": "Blightite Ingot",
-  "item.orexpansion.netherium_ingot": "Netherium Ingot",
+  "item.orexpansion.phantomite_ingot": "Phantomite Ingot",
   "item.orexpansion.chronium_ingot": "Chronium Ingot",
-  "item.orexpansion.singularium_ingot": "Singularium Ingot"
+  "item.orexpansion.singularium_ingot": "Singularium Ingot",
+  "item.orexpansion.ferrumite_maul": "Ferrumite Maul",
+  "tooltip.orexpansion.maul_slam": "Right-click: Ground Slam (8s cooldown)"
 }
