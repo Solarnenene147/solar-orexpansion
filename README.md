@@ -1,46 +1,122 @@
+# OrExpansion
 
-Source installation information for modders
--------------------------------------------
-This code follows the Minecraft Forge installation methodology. It will apply
-some small patches to the vanilla MCP source code, giving you and it access 
-to some of the data and functions you need to build a successful mod.
+**OrExpansion** is a Minecraft mod that expands the vanilla equipment progression system through material fusion, introducing new alloys, weapons, and armor.
 
-Note also that the patches are built against "un-renamed" MCP source code (aka
-SRG Names) - this means that you will not be able to read them directly against
-normal code.
+> **Status:** In Development  
+> **Minecraft:** 1.20.1  
+> **Mod Loader:** Minecraft Forge  
+> **Java:** 17
 
-Setup Process:
-==============================
+## Overview
 
-Step 1: Open your command-line and browse to the folder where you extracted the zip file.
+OrExpansion introduces a new way to progress beyond vanilla materials by allowing players to combine different ingots and resources into entirely new materials.
 
-Step 2: You're left with a choice.
-If you prefer to use Eclipse:
-1. Run the following command: `./gradlew genEclipseRuns`
-2. Open Eclipse, Import > Existing Gradle Project > Select Folder 
-   or run `gradlew eclipse` to generate the project.
+At the heart of the mod is the **Ore Fusioner**, a specialized machine designed to fuse two materials together and create unique alloys with their own properties and progression tiers.
 
-If you prefer to use IntelliJ:
-1. Open IDEA, and import project.
-2. Select your build.gradle file and have it import.
-3. Run the following command: `./gradlew genIntellijRuns`
-4. Refresh the Gradle Project in IDEA if required.
+## Features
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can 
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-(this does not affect your code) and then start the process again.
+### Ore Fusioner
 
-Mapping Names:
-=============================
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license, if you do not agree with it you can change your mapping names to other crowdsourced names in your 
-build.gradle. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
+A dedicated machine that allows players to combine two different ingots to create new materials.
 
-Additional Resources: 
-=========================
-Community Documentation: https://docs.minecraftforge.net/en/1.20.1/gettingstarted/
-LexManos' Install Video: https://youtu.be/8VEdtQLuLO0
-Forge Forums: https://forums.minecraftforge.net/
-Forge Discord: https://discord.minecraftforge.net/
+- Uses lava as its energy source.
+- Features a visible lava level inside the machine.
+- Supports different material combinations.
+- Designed to provide an alternative progression system to traditional crafting.
+
+### Material Fusion
+
+Combine vanilla materials to discover new alloys.
+
+Supported materials include:
+
+- Iron
+- Gold
+- Diamond
+- Netherite
+- Copper
+- Emerald
+- Redstone
+- Amethyst
+- Lapis Lazuli
+
+### Custom Equipment
+
+New materials serve as the foundation for unique equipment, including:
+
+- Custom armor sets.
+- Unique weapons.
+- Special material-based properties.
+- Different equipment progression tiers.
+
+## Development
+
+OrExpansion is developed using:
+
+| Component       | Version |
+| --------------- | ------- |
+| Minecraft       | 1.20.1  |
+| Minecraft Forge | 47.x    |
+| Java            | 17      |
+| Build System    | Gradle  |
+
+## Installation
+
+1. Install Minecraft Forge 1.20.1.
+2. Download the latest OrExpansion release.
+3. Place the downloaded `.jar` file into your Minecraft `mods` folder.
+4. Launch Minecraft using the Forge profile.
+
+## Building from Source
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Solarnenene147/solar-orexpansion.git
+```
+
+Navigate to the project directory and build:
+
+**Windows:**
+
+```powershell
+.\gradlew.bat build
+```
+
+**Linux / macOS:**
+
+```bash
+./gradlew build
+```
+
+The compiled mod will be available in:
+
+```text
+build/libs/
+```
+
+## Compatibility
+
+- Minecraft 1.20.1
+- Minecraft Forge 47.x
+- Java 17
+
+Compatibility with other mods is still being tested.
+
+## Development Status
+
+OrExpansion is currently under active development. Features, materials, recipes, and equipment may change between releases.
+
+## Issues & Suggestions
+
+Found a bug or have an idea?
+
+Feel free to open an issue on the GitHub repository.
+
+## Credits
+
+**Developer:** SolartheDev
+
+---
+
+_Explore new materials. Discover new possibilities. Expand your progression._
