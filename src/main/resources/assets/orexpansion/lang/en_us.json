@@ -37,5 +37,10 @@
   "item.orexpansion.chronium_ingot": "Chronium Ingot",
   "item.orexpansion.singularium_ingot": "Singularium Ingot",
   "item.orexpansion.ferrumite_maul": "Ferrumite Maul",
-  "tooltip.orexpansion.maul_slam": "Right-click: Ground Slam (8s cooldown)"
+  "tooltip.orexpansion.maul_slam": "Right-click: Ground Slam (8s cooldown)",
+  "itemGroup.orexpansion.ingots": "OrExpansion: Ingots",
+  "itemGroup.orexpansion.weapons": "OrExpansion: Weapons",
+  "item.orexpansion.voltaite_disc": "Voltaite Disc",
+  "entity.orexpansion.voltaite_disc": "Voltaite Disc",
+  "tooltip.orexpansion.voltaite_disc": "Right-click: throw an electric disc that returns and chains lightning"
 }

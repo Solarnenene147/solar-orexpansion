@@ -2,9 +2,13 @@ package com.orexpansion.registry;
 
 import com.orexpansion.OrExpansion;
 import com.orexpansion.item.MaulItem;
+import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItem;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
@@ -66,12 +70,24 @@ public class ModItems {
         }
     }
 
+    // ---- Weapons ----
+    public static final List<RegistryObject<Item>> WEAPONS = new ArrayList<>();
+
+    private static RegistryObject<Item> weapon(String name, Supplier<Item> item) {
+        RegistryObject<Item> registered = ITEMS.register(name, item);
+        WEAPONS.add(registered);
+        return registered;
+    }
+
+    // Damage 9 = 1 (player) + 2 (iron tier bonus) + 6. Speed 0.8 = 4.0 - 3.2.
     public static final RegistryObject<Item> FERRUMITE_MAUL =
-            ITEMS.register("ferrumite_maul",
+            weapon("ferrumite_maul",
                     () -> new MaulItem(Tiers.IRON, 6, -3.2F, new Item.Properties().durability(315)));
+
+    public static final RegistryObject<Item> VOLTAITE_DISC =
+        weapon("voltaite_disc", () -> new VoltaiteDiscItem(new Item.Properties().durability(250)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);
     }
-    
 }

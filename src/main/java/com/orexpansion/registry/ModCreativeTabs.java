@@ -14,11 +14,19 @@ public class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, OrExpansion.MOD_ID);
 
-    public static final RegistryObject<CreativeModeTab> MAIN = TABS.register("main",
+    public static final RegistryObject<CreativeModeTab> INGOTS = TABS.register("ingots",
             () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup." + OrExpansion.MOD_ID))
+                    .title(Component.translatable("itemGroup.orexpansion.ingots"))
                     .icon(() -> new ItemStack(ModItems.ingot("ferrumite").get()))
                     .displayItems((params, output) ->
-                            ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get())))
+                            ModItems.INGOTS.values().forEach(item -> output.accept(item.get())))
+                    .build());
+
+    public static final RegistryObject<CreativeModeTab> WEAPONS = TABS.register("weapons",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.orexpansion.weapons"))
+                    .icon(() -> new ItemStack(ModItems.FERRUMITE_MAUL.get()))
+                    .displayItems((params, output) ->
+                            ModItems.WEAPONS.forEach(item -> output.accept(item.get())))
                     .build());
 }
