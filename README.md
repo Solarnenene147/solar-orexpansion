@@ -33,7 +33,7 @@ At the heart of the mod is the **Ore Fusioner**, a specialized machine that fuse
 
 <img src="docs/assets/progress-overall.svg" alt="Overall progress" width="720"/>
 <img src="docs/assets/progress-ores.svg" alt="Ores 36/36" width="720"/>
-<img src="docs/assets/progress-weapons.svg" alt="Weapons 1/36" width="720"/>
+<img src="docs/assets/progress-weapons.svg" alt="Weapons 2/36" width="720"/>
 <img src="docs/assets/progress-armor.svg" alt="Armor 0/36" width="720"/>
 
 </div>
