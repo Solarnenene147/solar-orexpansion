@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="64" viewBox="0 0 720 64" role="img" aria-label="Overall Progress: 40 of 108">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="64" viewBox="0 0 720 64" role="img" aria-label="Overall Progress: 42 of 108">
   <defs>
     <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="696" y2="0">
       <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
@@ -7,8 +7,8 @@
   <rect width="720" height="64" rx="14" fill="#0f172a"/>
   <rect x="0.5" y="0.5" width="719" height="63" rx="13.5" fill="none" stroke="#334155"/>
   <text x="24" y="26" fill="#f1f5f9" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700">Overall Progress</text>
-  <text x="696" y="26" fill="#f472b6" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">40 / 108</text>
-  <text x="618" y="26" fill="#94a3b8" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="end">37%</text>
+  <text x="696" y="26" fill="#f472b6" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">42 / 108</text>
+  <text x="618" y="26" fill="#94a3b8" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="end">39%</text>
   <rect x="24" y="38" width="672" height="14" rx="7" fill="#1e293b"/>
-  <rect x="24" y="38" width="248.89" height="14" rx="7" fill="url(#g)"/>
+  <rect x="24" y="38" width="261.33" height="14" rx="7" fill="url(#g)"/>
 </svg>

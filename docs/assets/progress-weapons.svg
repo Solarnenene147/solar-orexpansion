@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="64" viewBox="0 0 720 64" role="img" aria-label="Weapons: 4 of 36">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="64" viewBox="0 0 720 64" role="img" aria-label="Weapons: 6 of 36">
   <defs>
     <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="696" y2="0">
       <stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#fb923c"/>
@@ -7,14 +7,14 @@
   <rect width="720" height="64" rx="14" fill="#0f172a"/>
   <rect x="0.5" y="0.5" width="719" height="63" rx="13.5" fill="none" stroke="#334155"/>
   <text x="24" y="26" fill="#f1f5f9" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700">Weapons</text>
-  <text x="696" y="26" fill="#fb923c" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">4 / 36</text>
-  <text x="618" y="26" fill="#94a3b8" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="end">11%</text>
+  <text x="696" y="26" fill="#fb923c" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">6 / 36</text>
+  <text x="618" y="26" fill="#94a3b8" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="end">17%</text>
   <rect x="24.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
   <rect x="42.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
   <rect x="61.50" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
   <rect x="80.25" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
-  <rect x="99.00" y="38" width="15.75" height="14" rx="3" fill="#1e293b"/>
-  <rect x="117.75" y="38" width="15.75" height="14" rx="3" fill="#1e293b"/>
+  <rect x="99.00" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
+  <rect x="117.75" y="38" width="15.75" height="14" rx="3" fill="url(#g)"/>
   <rect x="136.50" y="38" width="15.75" height="14" rx="3" fill="#1e293b"/>
   <rect x="155.25" y="38" width="15.75" height="14" rx="3" fill="#1e293b"/>
   <rect x="174.00" y="38" width="15.75" height="14" rx="3" fill="#1e293b"/>
