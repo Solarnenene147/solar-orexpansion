@@ -1,9 +1,11 @@
 package com.orexpansion.registry;
 
+import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorEntity;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternEntity;
 import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockEntity;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscEntity;
+import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorEntity;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -40,4 +42,20 @@ public class ModEntities {
                                 .sized(0.6F, 0.8F)
                                 .clientTrackingRange(8)
                                 .build(new ResourceLocation(OrExpansion.MOD_ID, "azurite_lantern").toString()));
+                                
+        public static final RegistryObject<EntityType<CobaltiteAnchorEntity>> COBALTITE_ANCHOR =
+        ENTITIES.register("cobaltite_anchor",
+                () -> EntityType.Builder.<CobaltiteAnchorEntity>of(CobaltiteAnchorEntity::new, MobCategory.MISC)
+                        .sized(0.6F, 0.6F)
+                        .clientTrackingRange(10)
+                        .updateInterval(1)
+                        .build(new ResourceLocation(OrExpansion.MOD_ID, "cobaltite_anchor").toString()));                        
+
+
+    public static final RegistryObject<EntityType<AetherstoneProjectorEntity>> AETHERSTONE_PROJECTOR =
+            ENTITIES.register("aetherstone_projector", () -> EntityType.Builder
+                    .<AetherstoneProjectorEntity>of(AetherstoneProjectorEntity::new, MobCategory.MISC)
+                    .sized(0.8F, 1.0F)
+                    .clientTrackingRange(8)
+                        .build(new ResourceLocation(OrExpansion.MOD_ID, "aetherstone_projector").toString()));
 }

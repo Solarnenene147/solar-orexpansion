@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.orexpansion.registry.ModCreativeTabs;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
+import com.orexpansion.registry.ModParticles;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -23,6 +24,7 @@ public class OrExpansion {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
+        ModParticles.PARTICLES.register(modEventBus);
 
 
         LOGGER.info("OrExpansion has been initialized!");

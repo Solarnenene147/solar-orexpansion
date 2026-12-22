@@ -45,10 +45,13 @@ public final class GradientText {
         Map.entry("chronium", new int[]{0xFFD83D, 0x8A6F78}), // Gold + Netherite
         Map.entry("phantomite", new int[]{0xB57BFF, 0x8A6F78}), // Amethyst + Netherite
         Map.entry("singularium", new int[]{0x5DF0E0, 0x8A6F78}), // Diamond + Netherite
-        Map.entry("azurite_lantern", new int[]{0xE77C56, 0x3F6FE8}),
         Map.entry("ferrumite_maul", new int[]{0xE77C56, 0xD8D8D8}),
         Map.entry("voltaite_disc", new int[]{0xE77C56, 0xFF3B2F}),
-        Map.entry("magnetite_gauntlet", new int[]{0xD8D8D8, 0xFF3B2F})
+        Map.entry("magnetite_gauntlet", new int[]{0xD8D8D8, 0xFF3B2F}),
+        Map.entry("azurite_lantern", new int[]{0xE77C56, 0x3F6FE8}),
+        Map.entry("cobaltite_anchor", new int[]{0xD8D8D8, 0x3F6FE8}),
+        Map.entry("aetherstone_projector", new int[]{0xFF3B2F, 0x3F6FE8})
+
     );
 
     public static Component name(ItemStack stack) {

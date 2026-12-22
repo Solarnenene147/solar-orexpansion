@@ -58,5 +58,19 @@
   "tooltip.orexpansion.azurite_lantern.desc": "\u00a77Slows and harms foes within 8 blocks. Sneak-use on a target to toggle immunity.",
   "tooltip.orexpansion.azurite_lantern.lore": "\u00a78\u00a7oIts blue light remembers who is a friend.",
   "message.orexpansion.immune_on": "\u00a7a%s is now immune",
-  "message.orexpansion.immune_off": "\u00a7c%s is no longer immune"
+  "message.orexpansion.immune_off": "\u00a7c%s is no longer immune",
+  "item.orexpansion.cobaltite_anchor": "Cobaltite Anchor",
+  "tooltip.orexpansion.cobaltite_anchor.ability1": "\u00a7eRight-click: \u00a7fChain Anchor",
+  "tooltip.orexpansion.cobaltite_anchor.ability2": "\u00a7eShift + Right-click: \u00a7fTremor",
+  "tooltip.orexpansion.cobaltite_anchor.detail1": "\u00a77Hurl an anchor on a chain. On impact, it deals 6 damage and hooks the creature.",
+  "tooltip.orexpansion.cobaltite_anchor.detail2": "\u00a77Drags hooked creatures toward you. The anchor releases them upon arrival, then returns.",
+  "tooltip.orexpansion.cobaltite_anchor.detail3": "\u00a77Strike the ground to unleash a tremor within 5 blocks, dealing 6 armor-piercing damage.",
+  "tooltip.orexpansion.cobaltite_anchor.detail4": "\u00a77Creatures slain by the anchor or tremor drop experience.",
+  "tooltip.orexpansion.cobaltite_anchor.detail5": "\u00a77Cooldown: 1 second after anchor returns, 8 seconds after Tremor.",
+  "tooltip.orexpansion.cobaltite_anchor.lore": "\u00a78\u00a7oWhat the deep takes, it gives back.",
+  "item.orexpansion.aetherstone_projector": "Aetherstone Projector",
+  "entity.orexpansion.aetherstone_projector": "Aetherstone Projector",
+  "tooltip.orexpansion.aetherstone_projector": "\u00a7eRight-click block: \u00a7fDeploy a sonic projector",
+  "tooltip.orexpansion.aetherstone_projector.desc": "\u00a77Reveals all creatures within 24 blocks for 30s. 10 uses.",
+  "tooltip.orexpansion.aetherstone_projector.lore": "\u00a78\u00a7oWhat it hears, the shadows can no longer hide."
 }

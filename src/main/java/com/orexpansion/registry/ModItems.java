@@ -1,10 +1,12 @@
 package com.orexpansion.registry;
 
+import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorItem;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.item.GradientItem;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.item.MaulItem;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
+import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorItem;
 import com.orexpansion.item.weapon.magnetitegauntlet.MagnetiteGauntletItem;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItem;
 
@@ -82,9 +84,16 @@ public class ModItems {
                     return GradientText.name(stack);
                 }
             });
+            
 
     public static final RegistryObject<Item> AZURITE_LANTERN =
             weapon("azurite_lantern", () -> new AzuriteLanternItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> COBALTITE_ANCHOR =
+        weapon("cobaltite_anchor", () -> new CobaltiteAnchorItem(new Item.Properties().durability(550)));
+
+    public static final RegistryObject<Item> AETHERSTONE_PROJECTOR =
+            weapon("aetherstone_projector", () -> new AetherstoneProjectorItem(new Item.Properties()));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

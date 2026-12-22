@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "0": "orexpansion:item/weapon/aetherstone_projector/model_3d",
+    "particle": "orexpansion:item/weapon/aetherstone_projector/model_3d"
+  },
+  "elements": [
+    {
+      "name": "foot_r",
+      "from": [
+        5.13397,
+        0,
+        8.86603
+      ],
+      "to": [
+        7.13397,
+        1,
+        12.86603
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            13,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            13,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            10,
+            5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            10,
+            5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

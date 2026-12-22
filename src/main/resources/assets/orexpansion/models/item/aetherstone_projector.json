@@ -1,0 +1,39 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "orexpansion:item/weapon/aetherstone_projector/model_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/aetherstone_projector/icon_2d"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/aetherstone_projector/icon_2d"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/aetherstone_projector/icon_2d"
+      }
+    },
+    "firstperson_righthand": {
+      "parent": "orexpansion:item/weapon/aetherstone_projector/model_3d"
+    },
+    "firstperson_lefthand": {
+      "parent": "orexpansion:item/weapon/aetherstone_projector/model_3d"
+    },
+    "thirdperson_righthand": {
+      "parent": "orexpansion:item/weapon/aetherstone_projector/model_3d"
+    },
+    "thirdperson_lefthand": {
+      "parent": "orexpansion:item/weapon/aetherstone_projector/model_3d"
+    }
+  }
+}
