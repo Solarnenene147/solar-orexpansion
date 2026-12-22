@@ -1,6 +1,7 @@
 package com.orexpansion.registry;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockEntity;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscEntity;
 
 import net.minecraft.resources.ResourceLocation;
@@ -12,14 +13,23 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModEntities {
 
-    public static final DeferredRegister<EntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, OrExpansion.MOD_ID);
+        public static final DeferredRegister<EntityType<?>> ENTITIES =
+                DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, OrExpansion.MOD_ID);
 
-    public static final RegistryObject<EntityType<VoltaiteDiscEntity>> VOLTAITE_DISC =
-            ENTITIES.register("voltaite_disc",
-                    () -> EntityType.Builder.<VoltaiteDiscEntity>of(VoltaiteDiscEntity::new, MobCategory.MISC)
-                            .sized(0.5F, 0.5F)
-                            .clientTrackingRange(4)
-                            .updateInterval(2)
-                            .build(new ResourceLocation(OrExpansion.MOD_ID, "voltaite_disc").toString()));
+        public static final RegistryObject<EntityType<VoltaiteDiscEntity>> VOLTAITE_DISC =
+                ENTITIES.register("voltaite_disc",
+                        () -> EntityType.Builder.<VoltaiteDiscEntity>of(VoltaiteDiscEntity::new, MobCategory.MISC)
+                                .sized(0.5F, 0.5F)
+                                .clientTrackingRange(4)
+                                .updateInterval(2)
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "voltaite_disc").toString()));
+
+        public static final RegistryObject<EntityType<HeldBlockEntity>> HELD_BLOCK =
+                ENTITIES.register("held_block",
+                        () -> EntityType.Builder.<HeldBlockEntity>of(HeldBlockEntity::new, MobCategory.MISC)
+                                .sized(0.98F, 0.98F)
+                                .clientTrackingRange(8)
+                                .updateInterval(1)
+                                .fireImmune()
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "held_block").toString()));
 }

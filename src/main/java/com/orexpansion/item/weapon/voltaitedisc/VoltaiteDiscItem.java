@@ -89,5 +89,7 @@ public class VoltaiteDiscItem extends Item {
                                 List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.orexpansion.voltaite_disc")
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.orexpansion.voltaite_disc.desc"));
+        tooltip.add(Component.translatable("tooltip.orexpansion.voltaite_disc.lore"));
     }
 }

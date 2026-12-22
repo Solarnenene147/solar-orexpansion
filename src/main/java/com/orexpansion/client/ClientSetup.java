@@ -1,6 +1,7 @@
 package com.orexpansion.client;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockRenderer;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscRenderer;
 import com.orexpansion.registry.ModEntities;
 
@@ -16,5 +17,6 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.VOLTAITE_DISC.get(), VoltaiteDiscRenderer::new);
+        event.registerEntityRenderer(ModEntities.HELD_BLOCK.get(), HeldBlockRenderer::new);
     }
 }

@@ -36,11 +36,20 @@
   "item.orexpansion.phantomite_ingot": "Phantomite Ingot",
   "item.orexpansion.chronium_ingot": "Chronium Ingot",
   "item.orexpansion.singularium_ingot": "Singularium Ingot",
-  "item.orexpansion.ferrumite_maul": "Ferrumite Maul",
-  "tooltip.orexpansion.maul_slam": "Right-click: Ground Slam (8s cooldown)",
   "itemGroup.orexpansion.ingots": "OrExpansion: Ingots",
   "itemGroup.orexpansion.weapons": "OrExpansion: Weapons",
+  "item.orexpansion.ferrumite_maul": "Ferrumite Maul",
+  "tooltip.orexpansion.maul_slam": "\u00a7eRight-click: \u00a7fGround Slam \u00a77(8s cooldown)",
+  "tooltip.orexpansion.maul_slam.desc": "\u00a77Strike the earth to hit enemies around you.",
+  "tooltip.orexpansion.maul_slam.lore": "\u00a78\u00a7oForged from a mountain's heart, it still remembers how to quake.",
   "item.orexpansion.voltaite_disc": "Voltaite Disc",
   "entity.orexpansion.voltaite_disc": "Voltaite Disc",
-  "tooltip.orexpansion.voltaite_disc": "Right-click: throw an electric disc that returns and chains lightning"
+  "tooltip.orexpansion.voltaite_disc": "\u00a7eRight-click: \u00a7fThrow an electric disc",
+  "tooltip.orexpansion.voltaite_disc.desc": "\u00a77It returns to you and chains lightning between foes.",
+  "tooltip.orexpansion.voltaite_disc.lore": "\u00a78\u00a7oA captured storm that always finds its way home.",
+  "item.orexpansion.magnetite_gauntlet": "Magnetite Gauntlet",
+  "entity.orexpansion.held_block": "Held Block",
+  "tooltip.orexpansion.magnetite_gauntlet": "\u00a7eRight-click: \u00a7fMagnetic Grab",
+  "tooltip.orexpansion.magnetite_gauntlet.desc": "\u00a77Lift a block, then place it down or launch it.",
+  "tooltip.orexpansion.magnetite_gauntlet.lore": "\u00a78\u00a7oThe world is heavy only to those it does not obey."
 }

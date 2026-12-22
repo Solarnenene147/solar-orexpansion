@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "magnetite_gauntlet",
+  "key": {
+    "A": { "item": "minecraft:redstone" },
+    "B": { "item": "orexpansion:magnetite_ingot" },
+    "C": { "item": "minecraft:iron_ingot" }
+  },
+  "pattern": ["AAA", "CBC", " C "],
+  "result": { "item": "orexpansion:magnetite_gauntlet" }
+}

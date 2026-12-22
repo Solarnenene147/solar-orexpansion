@@ -111,5 +111,7 @@ public class MaulItem extends SwordItem {
                                 List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.orexpansion.maul_slam")
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.orexpansion.maul_slam.desc"));
+        tooltip.add(Component.translatable("tooltip.orexpansion.maul_slam.lore"));
     }
 }
