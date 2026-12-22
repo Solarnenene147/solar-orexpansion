@@ -1,6 +1,7 @@
 package com.orexpansion.registry;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternEntity;
 import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockEntity;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscEntity;
 
@@ -32,4 +33,11 @@ public class ModEntities {
                                 .updateInterval(1)
                                 .fireImmune()
                                 .build(new ResourceLocation(OrExpansion.MOD_ID, "held_block").toString()));
+
+        public static final RegistryObject<EntityType<AzuriteLanternEntity>> AZURITE_LANTERN =
+                ENTITIES.register("azurite_lantern",
+                        () -> EntityType.Builder.<AzuriteLanternEntity>of(AzuriteLanternEntity::new, MobCategory.MISC)
+                                .sized(0.6F, 0.8F)
+                                .clientTrackingRange(8)
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "azurite_lantern").toString()));
 }

@@ -4,6 +4,7 @@ import com.orexpansion.OrExpansion;
 import com.orexpansion.item.GradientItem;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.item.MaulItem;
+import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
 import com.orexpansion.item.weapon.magnetitegauntlet.MagnetiteGauntletItem;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItem;
 
@@ -81,6 +82,9 @@ public class ModItems {
                     return GradientText.name(stack);
                 }
             });
+
+    public static final RegistryObject<Item> AZURITE_LANTERN =
+            weapon("azurite_lantern", () -> new AzuriteLanternItem(new Item.Properties().stacksTo(1)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

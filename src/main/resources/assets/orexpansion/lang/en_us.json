@@ -51,5 +51,12 @@
   "entity.orexpansion.held_block": "Held Block",
   "tooltip.orexpansion.magnetite_gauntlet": "\u00a7eRight-click: \u00a7fMagnetic Grab",
   "tooltip.orexpansion.magnetite_gauntlet.desc": "\u00a77Lift a block, then place it down or launch it.",
-  "tooltip.orexpansion.magnetite_gauntlet.lore": "\u00a78\u00a7oThe world is heavy only to those it does not obey."
+  "tooltip.orexpansion.magnetite_gauntlet.lore": "\u00a78\u00a7oThe world is heavy only to those it does not obey.",
+  "item.orexpansion.azurite_lantern": "Azurite Lantern",
+  "entity.orexpansion.azurite_lantern": "Azurite Lantern",
+  "tooltip.orexpansion.azurite_lantern": "\u00a7eRight-click block: \u00a7fPlace a floating lantern",
+  "tooltip.orexpansion.azurite_lantern.desc": "\u00a77Slows and harms foes within 8 blocks. Sneak-use on a target to toggle immunity.",
+  "tooltip.orexpansion.azurite_lantern.lore": "\u00a78\u00a7oIts blue light remembers who is a friend.",
+  "message.orexpansion.immune_on": "\u00a7a%s is now immune",
+  "message.orexpansion.immune_off": "\u00a7c%s is no longer immune"
 }
