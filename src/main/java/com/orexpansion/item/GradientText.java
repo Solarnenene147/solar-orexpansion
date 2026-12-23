@@ -50,7 +50,8 @@ public final class GradientText {
         Map.entry("magnetite_gauntlet", new int[]{0xD8D8D8, 0xFF3B2F}),
         Map.entry("azurite_lantern", new int[]{0xE77C56, 0x3F6FE8}),
         Map.entry("cobaltite_anchor", new int[]{0xD8D8D8, 0x3F6FE8}),
-        Map.entry("aetherstone_projector", new int[]{0xFF3B2F, 0x3F6FE8})
+        Map.entry("aetherstone_projector", new int[]{0xFF3B2F, 0x3F6FE8}),
+        Map.entry("verdigrisite_whip", new int[]{0xE77C56, 0x2EDB6A})
 
     );
 

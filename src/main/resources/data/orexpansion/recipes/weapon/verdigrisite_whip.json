@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "V": {
+      "item": "orexpansion:verdigrisite_ingot"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "pattern": [
+    "S",
+    "V",
+    "B"
+  ],
+  "result": {
+    "item": "orexpansion:verdigrisite_whip"
+  }
+}

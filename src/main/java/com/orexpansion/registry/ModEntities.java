@@ -6,6 +6,7 @@ import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternEntity;
 import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockEntity;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscEntity;
 import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorEntity;
+import com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -58,4 +59,12 @@ public class ModEntities {
                     .sized(0.8F, 1.0F)
                     .clientTrackingRange(8)
                         .build(new ResourceLocation(OrExpansion.MOD_ID, "aetherstone_projector").toString()));
+
+    public static final RegistryObject<EntityType<VerdigrisiteWhipEntity>> VERDIGRISITE_WHIP =
+            ENTITIES.register("verdigrisite_whip",
+                    () -> EntityType.Builder.<VerdigrisiteWhipEntity>of(VerdigrisiteWhipEntity::new, MobCategory.MISC)
+                            .sized(0.4F, 0.4F)
+                            .clientTrackingRange(10)
+                            .updateInterval(1)
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "verdigrisite_whip").toString()));
 }

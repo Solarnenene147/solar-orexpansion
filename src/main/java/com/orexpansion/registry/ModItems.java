@@ -8,6 +8,7 @@ import com.orexpansion.item.MaulItem;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
 import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorItem;
 import com.orexpansion.item.weapon.magnetitegauntlet.MagnetiteGauntletItem;
+import com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipItem;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItem;
 
 import java.util.ArrayList;
@@ -94,6 +95,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> AETHERSTONE_PROJECTOR =
             weapon("aetherstone_projector", () -> new AetherstoneProjectorItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> VERDIGRISITE_WHIP =
+            weapon("verdigrisite_whip", () -> new VerdigrisiteWhipItem(new Item.Properties().durability(300)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

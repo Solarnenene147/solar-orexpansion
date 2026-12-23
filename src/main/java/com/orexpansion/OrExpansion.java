@@ -1,6 +1,8 @@
+
 package com.orexpansion;
 
 import com.mojang.logging.LogUtils;
+import com.orexpansion.network.WhipNetwork;
 import com.orexpansion.registry.ModCreativeTabs;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
@@ -19,13 +21,16 @@ public class OrExpansion {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public OrExpansion() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        // Đăng ký mạng ngay khi mod khởi tạo
+        WhipNetwork.register();
+
+        IEventBus modEventBus =
+                FMLJavaModLoadingContext.get().getModEventBus();
 
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);
-
 
         LOGGER.info("OrExpansion has been initialized!");
     }

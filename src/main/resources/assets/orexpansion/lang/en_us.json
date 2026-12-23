@@ -72,5 +72,11 @@
   "entity.orexpansion.aetherstone_projector": "Aetherstone Projector",
   "tooltip.orexpansion.aetherstone_projector": "\u00a7eRight-click block: \u00a7fDeploy a sonic projector",
   "tooltip.orexpansion.aetherstone_projector.desc": "\u00a77Reveals all creatures within 24 blocks for 30s. 10 uses.",
-  "tooltip.orexpansion.aetherstone_projector.lore": "\u00a78\u00a7oWhat it hears, the shadows can no longer hide."
+  "tooltip.orexpansion.aetherstone_projector.lore": "\u00a78\u00a7oWhat it hears, the shadows can no longer hide.",
+  "item.orexpansion.verdigrisite_whip": "Verdigrisite Whip",
+  "entity.orexpansion.verdigrisite_whip": "Verdigrisite Whip",
+  "tooltip.orexpansion.verdigrisite_whip": "\u00a7eRight-click: \u00a7fLash",
+  "tooltip.orexpansion.verdigrisite_whip.grapple": "\u00a7eShift + Right-click: \u00a7fGrapple",
+  "tooltip.orexpansion.verdigrisite_whip.desc": "\u00a77A gravity-free lash reaching 8 blocks: 5 damage and Poison I for 5s. The grapple hooks terrain and hauls you up it.",
+  "tooltip.orexpansion.verdigrisite_whip.lore": "\u00a78\u00a7oPatina is only rust that learned to bite."
 }
