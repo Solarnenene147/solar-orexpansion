@@ -2,6 +2,7 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorEntity;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.orichalcumrifle.FateBulletEntity;
 import com.orexpansion.item.weapon.shattergemsatellites.SatelliteBoltEntity;
 import com.orexpansion.item.weapon.shattergemsatellites.SatelliteSwarmEntity;
 import com.orexpansion.item.weapon.vitalstonelauncher.SeedEntity;
@@ -96,4 +97,12 @@ public class ModEntities {
                             .updateInterval(1)
                             .noSave()
                             .build(new ResourceLocation(OrExpansion.MOD_ID, "satellite_bolt").toString()));
+
+        public static final RegistryObject<EntityType<FateBulletEntity>> FATE_BULLET =
+                ENTITIES.register("fate_bullet",
+                        () -> EntityType.Builder.<FateBulletEntity>of(FateBulletEntity::new, MobCategory.MISC)
+                                .sized(0.25F, 0.25F)
+                                .clientTrackingRange(4)
+                                .updateInterval(2)
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "fate_bullet").toString()));
 }

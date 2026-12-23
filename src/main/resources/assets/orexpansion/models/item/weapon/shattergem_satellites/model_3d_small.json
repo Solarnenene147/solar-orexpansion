@@ -1,247 +1,54 @@
 {
-  "credit": "SolartheDev",
-  "texture_size": [
-    32,
-    32
-  ],
-  "textures": {
-    "0": "orexpansion:item/weapon/shattergem_satellites/texture_3d",
-    "particle": "orexpansion:item/weapon/shattergem_satellites/texture_3d"
-  },
-  "elements": [
-    {
-      "name": "shard_1",
-      "from": [
-        7.5,
-        6,
-        7.5
-      ],
-      "to": [
-        8.5,
-        7,
-        8.5
-      ],
-      "rotation": {
-        "angle": 45,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          8
-        ]
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            7.5,
-            9,
-            8.5,
-            10
-          ],
-          "texture": "#0"
-        },
-        "east": {
-          "uv": [
-            7.5,
-            9,
-            8.5,
-            10
-          ],
-          "texture": "#0"
-        },
-        "south": {
-          "uv": [
-            7.5,
-            9,
-            8.5,
-            10
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            7.5,
-            9,
-            8.5,
-            10
-          ],
-          "texture": "#0"
-        },
-        "up": {
-          "uv": [
-            7.5,
-            7.5,
-            8.5,
-            8.5
-          ],
-          "texture": "#0"
-        },
-        "down": {
-          "uv": [
-            7.5,
-            7.5,
-            8.5,
-            8.5
-          ],
-          "texture": "#0"
-        }
-      }
-    },
-    {
-      "name": "shard_2",
-      "from": [
-        7.0,
-        7,
-        7.0
-      ],
-      "to": [
-        9.0,
-        9,
-        9.0
-      ],
-      "rotation": {
-        "angle": 45,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          8
-        ]
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            7.0,
-            7,
-            9.0,
-            9
-          ],
-          "texture": "#0"
-        },
-        "east": {
-          "uv": [
-            7.0,
-            7,
-            9.0,
-            9
-          ],
-          "texture": "#0"
-        },
-        "south": {
-          "uv": [
-            7.0,
-            7,
-            9.0,
-            9
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            7.0,
-            7,
-            9.0,
-            9
-          ],
-          "texture": "#0"
-        },
-        "up": {
-          "uv": [
-            7.0,
-            7.0,
-            9.0,
-            9.0
-          ],
-          "texture": "#0"
-        },
-        "down": {
-          "uv": [
-            7.0,
-            7.0,
-            9.0,
-            9.0
-          ],
-          "texture": "#0"
-        }
-      }
-    },
-    {
-      "name": "shard_3",
-      "from": [
-        7.5,
-        9,
-        7.5
-      ],
-      "to": [
-        8.5,
-        10,
-        8.5
-      ],
-      "rotation": {
-        "angle": 45,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          8
-        ]
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            7.5,
-            6,
-            8.5,
-            7
-          ],
-          "texture": "#0"
-        },
-        "east": {
-          "uv": [
-            7.5,
-            6,
-            8.5,
-            7
-          ],
-          "texture": "#0"
-        },
-        "south": {
-          "uv": [
-            7.5,
-            6,
-            8.5,
-            7
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            7.5,
-            6,
-            8.5,
-            7
-          ],
-          "texture": "#0"
-        },
-        "up": {
-          "uv": [
-            7.5,
-            7.5,
-            8.5,
-            8.5
-          ],
-          "texture": "#0"
-        },
-        "down": {
-          "uv": [
-            7.5,
-            7.5,
-            8.5,
-            8.5
-          ],
-          "texture": "#0"
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "SolartheDev",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "orexpansion:item/weapon/shattergem_satellites/texture_3d",
+		"particle": "orexpansion:item/weapon/shattergem_satellites/texture_3d"
+	},
+	"elements": [
+		{
+			"name": "shard_1",
+			"from": [7.5, 6, 7.5],
+			"to": [8.5, 7, 8.5],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [15, 12.5, 16, 16], "texture": "#0"},
+				"east": {"uv": [15, 12.5, 16, 16], "texture": "#0"},
+				"south": {"uv": [15, 12.5, 16, 16], "texture": "#0"},
+				"west": {"uv": [15, 12.5, 16, 16], "texture": "#0"},
+				"up": {"uv": [15, 12.5, 16, 16], "texture": "#0"},
+				"down": {"uv": [15, 12.5, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "shard_2",
+			"from": [7, 7, 7],
+			"to": [9, 9, 9],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 5, 12.5], "texture": "#0"},
+				"east": {"uv": [12.5, 0, 16, 11.5], "texture": "#0"},
+				"south": {"uv": [0, 0, 4.5, 11.5], "texture": "#0"},
+				"west": {"uv": [0, 0, 4.5, 10], "texture": "#0"},
+				"up": {"uv": [12.5, 0, 16, 1], "texture": "#0"},
+				"down": {"uv": [10, 9.5, 12, 11.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "shard_3",
+			"from": [7.5, 9, 7.5],
+			"to": [8.5, 10, 8.5],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [13, 0, 16, 2.5], "texture": "#0"},
+				"east": {"uv": [0, 0, 3, 2.5], "texture": "#0"},
+				"south": {"uv": [4, 0.5, 5, 1.5], "texture": "#0"},
+				"west": {"uv": [15, 0, 16, 1], "texture": "#0"},
+				"up": {"uv": [0, 0, 2.5, 2], "texture": "#0"},
+				"down": {"uv": [6.5, 0.5, 7.5, 1.5], "texture": "#0"}
+			}
+		}
+	],
+	"display": {}
 }

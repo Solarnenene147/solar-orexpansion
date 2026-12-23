@@ -2,6 +2,7 @@
 package com.orexpansion;
 
 import com.mojang.logging.LogUtils;
+import com.orexpansion.network.RifleNetwork;
 import com.orexpansion.network.WhipNetwork;
 import com.orexpansion.registry.ModBlocks;
 import com.orexpansion.registry.ModCreativeTabs;
@@ -24,6 +25,7 @@ public class OrExpansion {
     public OrExpansion() {
         // Đăng ký mạng ngay khi mod khởi tạo
         WhipNetwork.register();
+        RifleNetwork.register();
 
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();

@@ -1,0 +1,28 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "orexpansion:item/weapon/orichalcum_fate_rifle/model_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/orichalcum_fate_rifle/icon_2d"
+      },
+      "gui_light": "front"
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/orichalcum_fate_rifle/icon_2d"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/orichalcum_fate_rifle/icon_2d"
+      }
+    }
+  }
+}

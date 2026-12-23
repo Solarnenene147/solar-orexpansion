@@ -98,6 +98,11 @@ public class WhipNetwork {
                     return;
                 }
 
+                // Dây chưa thu về hết thì không quất / móc tiếp được
+                if (msg.pressed && VerdigrisiteWhipEntity.isOut(player)) {
+                    return;
+                }
+
                 if (msg.rightButton) {
 
                     if (msg.pressed) {
@@ -107,33 +112,24 @@ public class WhipNetwork {
                             return;
                         }
 
-                        boolean exists = !player.level().getEntitiesOfClass(
-                                VerdigrisiteWhipEntity.class,
-                                player.getBoundingBox().inflate(32),
-                                e -> e.getOwner() == player && e.isGrapple()
-                        ).isEmpty();
+                        VerdigrisiteWhipEntity whip =
+                                new VerdigrisiteWhipEntity(
+                                        player.level(),
+                                        player,
+                                        player.getMainHandItem(),
+                                        true
+                                );
 
-                        if (!exists) {
+                        whip.shootFromRotation(
+                                player,
+                                player.getXRot(),
+                                player.getYRot(),
+                                0.0F,
+                                VerdigrisiteWhipEntity.SPEED,
+                                0.0F
+                        );
 
-                            VerdigrisiteWhipEntity whip =
-                                    new VerdigrisiteWhipEntity(
-                                            player.level(),
-                                            player,
-                                            player.getMainHandItem(),
-                                            true
-                                    );
-
-                            whip.shootFromRotation(
-                                    player,
-                                    player.getXRot(),
-                                    player.getYRot(),
-                                    0.0F,
-                                    VerdigrisiteWhipEntity.SPEED,
-                                    0.0F
-                            );
-
-                            player.level().addFreshEntity(whip);
-                        }
+                        player.level().addFreshEntity(whip);
 
                     } else {
 

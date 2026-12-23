@@ -2,6 +2,7 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorItem;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.orichalcumrifle.FateRifleItem;
 import com.orexpansion.item.GradientItem;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.item.MaulItem;
@@ -117,6 +118,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> SHATTERGEM_SATELLITES =
             weapon("shattergem_satellites", () -> new ShattergemSatellitesItem(new Item.Properties().stacksTo(4)));
+
+    public static final RegistryObject<Item> ORICHALCUM_FATE_RIFLE =
+            weapon("orichalcum_fate_rifle", () -> new FateRifleItem(new Item.Properties().stacksTo(1)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

@@ -102,5 +102,10 @@
   "tooltip.orexpansion.shattergem_satellites.time": "\u00a77Lasts 30s. Cooldown 20s, also when the shield breaks.",
   "tooltip.orexpansion.shattergem_satellites.lore": "\u00a78\u00a7oBroken stones that refuse to drift apart.",
   "message.orexpansion.satellites.attack": "\u00a7bAttack mode",
-  "message.orexpansion.satellites.defense": "\u00a7aDefense mode"
+  "message.orexpansion.satellites.defense": "\u00a7aDefense mode",
+  "item.orexpansion.orichalcum_fate_rifle": "Orichalcum Fate Rifle",
+  "entity.orexpansion.fate_bullet": "Fate Bullet",
+  "tooltip.orexpansion.orichalcum_fate_rifle": "\u00a7eLeft-click: \u00a7fFire \u00a7eRight-click: \u00a7fAim / reload (gold nuggets in off hand)",
+  "tooltip.orexpansion.orichalcum_fate_rifle.desc": "\u00a77Every shot deals a random affliction. The 4th is Fate.",
+  "tooltip.orexpansion.orichalcum_fate_rifle.lore": "\u00a78\u00a7oThree chances to run. Never a fourth."
 }

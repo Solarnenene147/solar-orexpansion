@@ -2,8 +2,10 @@ package com.orexpansion.item.weapon.verdigrisitewhip;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.orexpansion.OrExpansion;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -12,6 +14,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 
 /** Draws the lash as a wavy braided cord from the owner's hand to the tip. Client side only. */
@@ -19,6 +22,9 @@ public class VerdigrisiteWhipRenderer extends EntityRenderer<VerdigrisiteWhipEnt
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(OrExpansion.MOD_ID,
             "textures/entity/weapon/verdigrisite_whip/whip.png");
+
+    public static final ResourceLocation HOOK = new ResourceLocation(OrExpansion.MOD_ID,
+            "item/weapon/verdigrisite_whip/hook");
 
     private static final double HALF_WIDTH = 0.05; // cord thickness
 
@@ -46,9 +52,25 @@ public class VerdigrisiteWhipRenderer extends EntityRenderer<VerdigrisiteWhipEnt
         pose.pushPose();
         pose.translate(0.0, entity.getBbHeight() * 0.5, 0.0); // origin = the tip
         renderWhip(pose, buffer, light, Vec3.ZERO, hand.subtract(tip), entity.tickCount + partialTick);
+        renderHook(entity, pose, buffer, light, tip.subtract(hand));
         pose.popPose();
 
         super.render(entity, yaw, partialTick, pose, buffer, light);
+    }
+
+    /** Đầu móc ở mũi dây, chĩa theo hướng từ tay ra. */
+    private void renderHook(VerdigrisiteWhipEntity entity, PoseStack pose, MultiBufferSource buffer,
+                            int light, Vec3 direction) {
+        if (direction.lengthSqr() < 1.0E-4) return;
+        Vec3 d = direction.normalize();
+        Minecraft mc = Minecraft.getInstance();
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotation((float) Math.atan2(d.x, d.z)));
+        pose.mulPose(Axis.XP.rotation((float) Math.acos(d.y)));
+        pose.translate(0.0, 0.125, 0.0); // đáy móc nối vào đầu dây
+        mc.getItemRenderer().render(entity.getItem(), ItemDisplayContext.NONE, false, pose, buffer,
+                light, OverlayTexture.NO_OVERLAY, mc.getModelManager().getModel(HOOK));
+        pose.popPose();
     }
 
     private void renderWhip(PoseStack pose, MultiBufferSource buffer, int light,

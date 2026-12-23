@@ -25,7 +25,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
 
     // ==============================
@@ -36,7 +38,7 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
 
     public static final int POISON_TICKS = 5 * 20;
 
-    private static final float RETURN_SPEED = 4.0F;
+    private static final float RETURN_SPEED = 2.0F;
 
     // Maximum lash distance
     private static final double LASH_RANGE = 10.0;
@@ -49,8 +51,6 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
     // Player pull speed
     private static final double PULL_SPEED = 0.8;
 
-    private static final double CATCH_DISTANCE = 1.5;
-
     // ==============================
     // STATE
     // ==============================
@@ -60,6 +60,9 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
         PULL_SELF,
         RETURNING
     }
+
+    private static final EntityDataAccessor<Boolean> RETURNING_SYNC =
+        SynchedEntityData.defineId(VerdigrisiteWhipEntity.class, EntityDataSerializers.BOOLEAN);
 
     private State state = State.OUT;
 
@@ -124,6 +127,15 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
         }
     }
 
+    /** Dây còn đang bay / móc: chưa thu về hết. */
+    public static boolean isOut(Player player) {
+        return !player.level().getEntitiesOfClass(
+                VerdigrisiteWhipEntity.class,
+                player.getBoundingBox().inflate(48),
+                e -> e.getOwner() == player && !e.isRemoved()
+        ).isEmpty();
+    }
+
     // ==============================
     // ENTITY COLLISION
     // ==============================
@@ -138,48 +150,69 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
     // ==============================
 
     @Override
-    public void tick() {
-
-        if (!level().isClientSide) {
-
+        public void tick() {
             Entity ownerEntity = getOwner();
 
-            if (!(ownerEntity instanceof Player owner)
-                    || !owner.isAlive()
-                    || (state != State.PULL_SELF && tickCount > 80)) {
+            if (!level().isClientSide) {
+                if (!(ownerEntity instanceof Player owner)
+                        || !owner.isAlive()
+                        || (state == State.OUT && tickCount > 80)) {
+                    discard();
+                    return;
+                }
 
-                discard();
+                // Đổi sang item khác thì tự thu dây về
+                if (!owner.getMainHandItem().is(ModItems.VERDIGRISITE_WHIP.get())) {
+                    state = State.RETURNING;
+                }
+
+                if (state == State.OUT) tickOut(owner);
+                else if (state == State.PULL_SELF) tickPull(owner);
+
+                // Báo cho client biết dây đang thu về
+                if (state == State.RETURNING) entityData.set(RETURNING_SYNC, true);
+            }
+
+            if (entityData.get(RETURNING_SYNC)) {
+                tickReturn(ownerEntity);
                 return;
             }
 
-            switch (state) {
+            super.tick();
+        }
 
-                case OUT -> tickOut(owner);
+        // Server và client cùng tính một kiểu nên dây thu về mượt
+        private void tickReturn(Entity owner) {
+            if (owner == null) return;
 
-                case PULL_SELF -> tickPull(owner);
+            Vec3 target = owner.position().add(0, owner.getBbHeight() * 0.6, 0);
+            Vec3 toOwner = target.subtract(position());
+            double distance = toOwner.length();
 
-                case RETURNING -> {
+            if (distance < 0.5) {
+                if (!level().isClientSide) discard();
+                return;
+            }
 
-                    Vec3 toOwner = owner.position()
-                            .add(0, owner.getBbHeight() * 0.6, 0)
-                            .subtract(position());
+            // Không bao giờ đi quá người chơi
+            Vec3 next = position().add(toOwner.normalize().scale(Math.min(RETURN_SPEED, distance)));
+            setPos(next.x, next.y, next.z);
+        }
 
-                    if (toOwner.lengthSqr()
-                            < CATCH_DISTANCE * CATCH_DISTANCE) {
-
-                        discard();
-                        return;
-                    }
-
-                    setDeltaMovement(
-                            toOwner.normalize().scale(RETURN_SPEED)
-                    );
-                }
+        @Override
+        public void lerpTo(double x, double y, double z, float yaw, float pitch,
+                        int steps, boolean teleport) {
+            // Khi đang thu về, bỏ qua vị trí server gửi xuống để không bị giật
+            if (!entityData.get(RETURNING_SYNC)) {
+                super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
             }
         }
 
-        super.tick();
-    }
+        @Override
+        protected void defineSynchedData() {
+            super.defineSynchedData();
+            entityData.define(RETURNING_SYNC, false);
+        }
 
     // ==============================
     // OUTWARD MOVEMENT

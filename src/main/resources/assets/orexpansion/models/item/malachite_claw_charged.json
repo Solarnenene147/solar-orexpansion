@@ -23,6 +23,12 @@
       "textures": {
         "layer0": "orexpansion:item/weapon/malachite_claw/icon_2d"
       }
+    },
+    "firstperson_lefthand": {
+      "parent": "orexpansion:item/weapon/malachite_claw/model_3d_charged_left"
+    },
+    "thirdperson_lefthand": {
+      "parent": "orexpansion:item/weapon/malachite_claw/model_3d_charged_left"
     }
   }
 }

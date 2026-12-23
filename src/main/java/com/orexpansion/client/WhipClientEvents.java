@@ -56,7 +56,9 @@ public class WhipClientEvents {
                 leftHeld = true;
 
                 // Normal whip attack animation.
-                mc.player.swing(InteractionHand.MAIN_HAND);
+                if (!com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity.isOut(mc.player)) {
+                    mc.player.swing(InteractionHand.MAIN_HAND);
+                }
 
                 // Send lash request.
                 WhipNetwork.send(false, true);

@@ -33,6 +33,8 @@ public class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.DEMON_SEED.get(),
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.FATE_BULLET.get(),
+                net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.VOLTAITE_DISC.get(), VoltaiteDiscRenderer::new);
         event.registerEntityRenderer(ModEntities.HELD_BLOCK.get(), HeldBlockRenderer::new);
         event.registerEntityRenderer(ModEntities.AZURITE_LANTERN.get(), AzuriteLanternRenderer::new);
@@ -51,7 +53,18 @@ public class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void registerWhipProperty(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.VERDIGRISITE_WHIP.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "thrown"),
+                (stack, level, entity, seed) -> entity instanceof net.minecraft.world.entity.player.Player player
+                        && stack == player.getMainHandItem()
+                        && com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity.isOut(player)
+                        ? 1.0F : 0.0F));
+    }
+
+    @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
+        event.register(VerdigrisiteWhipRenderer.HOOK);
         event.register(AetherstoneProjectorRenderer.BASE);
         event.register(AetherstoneProjectorRenderer.HEAD);
         event.register(SatellitesItemRenderer.CORE);

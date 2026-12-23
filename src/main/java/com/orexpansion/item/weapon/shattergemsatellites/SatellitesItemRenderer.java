@@ -30,6 +30,10 @@ public class SatellitesItemRenderer extends BlockEntityWithoutLevelRenderer {
         float time = (Util.getMillis() % 18000L) / 50.0F; // 360 tick một vòng
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
+        if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
+            pose.translate(0, Math.sin(time * Math.PI / 30) * 0.08, 0); // nhấp nhô
+        }
 
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(time * 2));
