@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "orexpansion:vitalstone_ingot"
+    }
+  ],
+  "result": {
+    "item": "orexpansion:demon_seed",
+    "count": 12
+  }
+}

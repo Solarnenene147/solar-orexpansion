@@ -1,6 +1,11 @@
 package com.orexpansion.client;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.malachiteclaw.MalachiteClawItem;
+import com.orexpansion.registry.ModItems;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternRenderer;
 import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorRenderer;
 import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockRenderer;
@@ -23,12 +28,21 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.DEMON_SEED.get(),
+                net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.VOLTAITE_DISC.get(), VoltaiteDiscRenderer::new);
         event.registerEntityRenderer(ModEntities.HELD_BLOCK.get(), HeldBlockRenderer::new);
         event.registerEntityRenderer(ModEntities.AZURITE_LANTERN.get(), AzuriteLanternRenderer::new);
         event.registerEntityRenderer(ModEntities.COBALTITE_ANCHOR.get(), CobaltiteAnchorRenderer::new);
         event.registerEntityRenderer(ModEntities.VERDIGRISITE_WHIP.get(), VerdigrisiteWhipRenderer::new);
         event.registerEntityRenderer(ModEntities.AETHERSTONE_PROJECTOR.get(),AetherstoneProjectorRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerItemProperties(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.MALACHITE_CLAW.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "charged"),
+                (stack, level, entity, seed) -> MalachiteClawItem.isCharged(stack) ? 1.0F : 0.0F));
     }
 
     @SubscribeEvent

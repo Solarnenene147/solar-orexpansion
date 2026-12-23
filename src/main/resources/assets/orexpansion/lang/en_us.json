@@ -78,5 +78,17 @@
   "tooltip.orexpansion.verdigrisite_whip": "\u00a7eRight-click: \u00a7fLash",
   "tooltip.orexpansion.verdigrisite_whip.grapple": "\u00a7eShift + Right-click: \u00a7fGrapple",
   "tooltip.orexpansion.verdigrisite_whip.desc": "\u00a77A gravity-free lash reaching 8 blocks: 5 damage and Poison I for 5s. The grapple hooks terrain and hauls you up it.",
-  "tooltip.orexpansion.verdigrisite_whip.lore": "\u00a78\u00a7oPatina is only rust that learned to bite."
+  "tooltip.orexpansion.verdigrisite_whip.lore": "\u00a78\u00a7oPatina is only rust that learned to bite.",
+  "item.orexpansion.malachite_claw": "Malachite Claw",
+  "tooltip.orexpansion.malachite_claw": "\u00a7eDual wield: \u00a7fPounce",
+  "tooltip.orexpansion.malachite_claw.desc": "\u00a775 quick hits light the claws; the next one deals 10 damage.",
+  "tooltip.orexpansion.malachite_claw.lore": "\u00a78\u00a7oThe green only wakes once it tastes the hunt.",
+  "item.orexpansion.vitalstone_seed_launcher": "Vitalstone Seed Launcher",
+  "item.orexpansion.demon_seed": "Demon Seed",
+  "item.orexpansion.vital_fruit": "Vital Fruit",
+  "entity.orexpansion.demon_seed": "Demon Seed",
+  "block.orexpansion.vital_plant": "Vital Plant",
+  "tooltip.orexpansion.vitalstone_seed_launcher": "\u00a7eRight-click: \u00a7fFire / reload (seeds in off hand)",
+  "tooltip.orexpansion.vitalstone_seed_launcher.desc": "\u00a77Seeds drain 2 health per second and bloom when the host dies.",
+  "tooltip.orexpansion.vitalstone_seed_launcher.lore": "\u00a78\u00a7oEvery garden remembers what it was fed."
 }

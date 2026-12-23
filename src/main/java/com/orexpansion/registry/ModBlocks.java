@@ -1,0 +1,22 @@
+package com.orexpansion.registry;
+
+import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.vitalstonelauncher.VitalPlantBlock;
+
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class ModBlocks {
+
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, OrExpansion.MOD_ID);
+
+    public static final RegistryObject<Block> VITAL_PLANT = BLOCKS.register("vital_plant",
+            () -> new VitalPlantBlock(BlockBehaviour.Properties.of()
+                    .noCollission().instabreak().noLootTable()
+                    .sound(SoundType.SWEET_BERRY_BUSH).lightLevel(s -> 5)));
+}

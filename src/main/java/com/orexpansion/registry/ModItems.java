@@ -8,8 +8,11 @@ import com.orexpansion.item.MaulItem;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
 import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorItem;
 import com.orexpansion.item.weapon.magnetitegauntlet.MagnetiteGauntletItem;
+import com.orexpansion.item.weapon.malachiteclaw.MalachiteClawItem;
 import com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipItem;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItem;
+import com.orexpansion.item.weapon.vitalstonelauncher.SeedLauncherItem;
+import com.orexpansion.item.weapon.vitalstonelauncher.VitalFruitItem;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -98,6 +101,18 @@ public class ModItems {
 
     public static final RegistryObject<Item> VERDIGRISITE_WHIP =
             weapon("verdigrisite_whip", () -> new VerdigrisiteWhipItem(new Item.Properties().durability(300)));
+
+    public static final RegistryObject<Item> MALACHITE_CLAW =
+            weapon("malachite_claw", () -> new MalachiteClawItem(new Item.Properties().durability(250)));
+
+    public static final RegistryObject<Item> VITALSTONE_SEED_LAUNCHER =
+            weapon("vitalstone_seed_launcher", () -> new SeedLauncherItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> DEMON_SEED =
+            weapon("demon_seed", () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> VITAL_FRUIT =
+            ITEMS.register("vital_fruit", () -> new VitalFruitItem(new Item.Properties().stacksTo(16)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

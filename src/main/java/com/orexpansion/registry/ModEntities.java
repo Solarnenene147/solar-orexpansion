@@ -2,6 +2,7 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorEntity;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.vitalstonelauncher.SeedEntity;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternEntity;
 import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockEntity;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscEntity;
@@ -19,6 +20,14 @@ public class ModEntities {
 
         public static final DeferredRegister<EntityType<?>> ENTITIES =
                 DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, OrExpansion.MOD_ID);
+
+        public static final RegistryObject<EntityType<SeedEntity>> DEMON_SEED =
+                ENTITIES.register("demon_seed",
+                        () -> EntityType.Builder.<SeedEntity>of(SeedEntity::new, MobCategory.MISC)
+                                .sized(0.25F, 0.25F)
+                                .clientTrackingRange(4)
+                                .updateInterval(10)
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "demon_seed").toString()));
 
         public static final RegistryObject<EntityType<VoltaiteDiscEntity>> VOLTAITE_DISC =
                 ENTITIES.register("voltaite_disc",
