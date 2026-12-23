@@ -12,7 +12,7 @@ from pathlib import Path
 # key: (label, done, total)
 PROGRESS = {
     "ores":    ("Ores",     36, 36),
-    "weapons": ("Weapons",   6, 36),
+    "weapons": ("Weapons",   7, 36),
     "armor":   ("Armor",     0, 36),
 }
 
