@@ -1,6 +1,9 @@
 package com.orexpansion.client;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.shattergemsatellites.SatelliteBoltRenderer;
+import com.orexpansion.item.weapon.shattergemsatellites.SatelliteSwarmRenderer;
+import com.orexpansion.item.weapon.shattergemsatellites.SatellitesItemRenderer;
 import com.orexpansion.item.weapon.malachiteclaw.MalachiteClawItem;
 import com.orexpansion.registry.ModItems;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -36,6 +39,8 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.COBALTITE_ANCHOR.get(), CobaltiteAnchorRenderer::new);
         event.registerEntityRenderer(ModEntities.VERDIGRISITE_WHIP.get(), VerdigrisiteWhipRenderer::new);
         event.registerEntityRenderer(ModEntities.AETHERSTONE_PROJECTOR.get(),AetherstoneProjectorRenderer::new);
+        event.registerEntityRenderer(ModEntities.SATELLITE_SWARM.get(), SatelliteSwarmRenderer::new);
+        event.registerEntityRenderer(ModEntities.SATELLITE_BOLT.get(), SatelliteBoltRenderer::new);
     }
 
     @SubscribeEvent
@@ -49,6 +54,8 @@ public class ClientSetup {
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(AetherstoneProjectorRenderer.BASE);
         event.register(AetherstoneProjectorRenderer.HEAD);
+        event.register(SatellitesItemRenderer.CORE);
+        event.register(SatellitesItemRenderer.SHARD);
     }
 
     @SubscribeEvent

@@ -90,5 +90,17 @@
   "block.orexpansion.vital_plant": "Vital Plant",
   "tooltip.orexpansion.vitalstone_seed_launcher": "\u00a7eRight-click: \u00a7fFire / reload (seeds in off hand)",
   "tooltip.orexpansion.vitalstone_seed_launcher.desc": "\u00a77Seeds drain 2 health per second and bloom when the host dies.",
-  "tooltip.orexpansion.vitalstone_seed_launcher.lore": "\u00a78\u00a7oEvery garden remembers what it was fed."
+  "tooltip.orexpansion.vitalstone_seed_launcher.lore": "\u00a78\u00a7oEvery garden remembers what it was fed.",
+  "item.orexpansion.shattergem_satellites": "Shattergem Satellites",
+  "entity.orexpansion.satellite_swarm": "Shattergem Satellites",
+  "entity.orexpansion.satellite_bolt": "Light Bolt",
+  "tooltip.orexpansion.shattergem_satellites.summon": "\u00a7eRight-click: \u00a7fSummon crystals / Use current mode",
+  "tooltip.orexpansion.shattergem_satellites.toggle": "\u00a7eShift + Right-click: \u00a7fSwitch Attack / Defense",
+  "tooltip.orexpansion.shattergem_satellites.attack": "\u00a77Attack: every crystal fires a straight shard (2-8 damage each), once per second.",
+  "tooltip.orexpansion.shattergem_satellites.defense": "\u00a77Defense: hold to raise a front shield that blocks 10-20 damage in total.",
+  "tooltip.orexpansion.shattergem_satellites.stack": "\u00a77Each satellite in the stack adds 4 crystals (max 16) and more power.",
+  "tooltip.orexpansion.shattergem_satellites.time": "\u00a77Lasts 30s. Cooldown 20s, also when the shield breaks.",
+  "tooltip.orexpansion.shattergem_satellites.lore": "\u00a78\u00a7oBroken stones that refuse to drift apart.",
+  "message.orexpansion.satellites.attack": "\u00a7bAttack mode",
+  "message.orexpansion.satellites.defense": "\u00a7aDefense mode"
 }

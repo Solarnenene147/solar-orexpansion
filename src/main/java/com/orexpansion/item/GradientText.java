@@ -53,6 +53,7 @@ public final class GradientText {
         Map.entry("aetherstone_projector", new int[]{0xFF3B2F, 0x3F6FE8}),
         Map.entry("verdigrisite_whip", new int[]{0xE77C56, 0x2EDB6A}),
         Map.entry("vitalstone_seed_launcher", new int[]{0xFF3B2F, 0x2EDB6A}),
+        Map.entry("shattergem_satellites", new int[]{0x3F6FE8, 0x2EDB6A}),
         Map.entry("malachite_claw", new int[]{0xD8D8D8, 0x2EDB6A})
     );
 

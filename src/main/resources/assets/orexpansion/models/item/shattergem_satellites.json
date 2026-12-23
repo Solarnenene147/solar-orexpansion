@@ -1,0 +1,56 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "builtin/entity",
+    "textures": {
+      "particle": "orexpansion:item/weapon/shattergem_satellites/icon_2d"
+    },
+    "display": {
+      "thirdperson_righthand": {
+        "translation": [
+          0,
+          3,
+          1
+        ],
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "firstperson_righthand": {
+        "translation": [
+          1,
+          3,
+          0
+        ],
+        "scale": [
+          0.45,
+          0.45,
+          0.45
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/shattergem_satellites/icon_2d"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/shattergem_satellites/icon_2d"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/shattergem_satellites/icon_2d"
+      }
+    }
+  }
+}

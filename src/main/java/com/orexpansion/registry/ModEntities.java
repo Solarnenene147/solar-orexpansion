@@ -2,6 +2,8 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorEntity;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.shattergemsatellites.SatelliteBoltEntity;
+import com.orexpansion.item.weapon.shattergemsatellites.SatelliteSwarmEntity;
 import com.orexpansion.item.weapon.vitalstonelauncher.SeedEntity;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternEntity;
 import com.orexpansion.item.weapon.magnetitegauntlet.HeldBlockEntity;
@@ -76,4 +78,22 @@ public class ModEntities {
                             .clientTrackingRange(10)
                             .updateInterval(1)
                             .build(new ResourceLocation(OrExpansion.MOD_ID, "verdigrisite_whip").toString()));
+
+    public static final RegistryObject<EntityType<SatelliteSwarmEntity>> SATELLITE_SWARM =
+            ENTITIES.register("satellite_swarm",
+                    () -> EntityType.Builder.<SatelliteSwarmEntity>of(SatelliteSwarmEntity::new, MobCategory.MISC)
+                            .sized(0.1F, 0.1F)
+                            .clientTrackingRange(8)
+                            .updateInterval(2)
+                            .noSave()
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "satellite_swarm").toString()));
+
+    public static final RegistryObject<EntityType<SatelliteBoltEntity>> SATELLITE_BOLT =
+            ENTITIES.register("satellite_bolt",
+                    () -> EntityType.Builder.<SatelliteBoltEntity>of(SatelliteBoltEntity::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .noSave()
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "satellite_bolt").toString()));
 }

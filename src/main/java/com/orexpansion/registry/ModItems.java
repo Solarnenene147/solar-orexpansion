@@ -5,6 +5,7 @@ import com.orexpansion.OrExpansion;
 import com.orexpansion.item.GradientItem;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.item.MaulItem;
+import com.orexpansion.item.weapon.shattergemsatellites.ShattergemSatellitesItem;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
 import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorItem;
 import com.orexpansion.item.weapon.magnetitegauntlet.MagnetiteGauntletItem;
@@ -113,6 +114,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> VITAL_FRUIT =
             ITEMS.register("vital_fruit", () -> new VitalFruitItem(new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> SHATTERGEM_SATELLITES =
+            weapon("shattergem_satellites", () -> new ShattergemSatellitesItem(new Item.Properties().stacksTo(4)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);
