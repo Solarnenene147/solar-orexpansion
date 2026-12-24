@@ -7,8 +7,6 @@ import com.orexpansion.network.CannonNetwork;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,10 +28,6 @@ public class SunstoneCannonClient {
     private static final int FLASH_TICKS = 80;
 
     private static int flash;
-
-    // ENERGY FULL TEXT
-    private static boolean energyFullShown = false;
-    private static int energyFullTextTimer = 0;
 
     // ==========================================
     // FLASH BANG
@@ -94,37 +88,6 @@ public class SunstoneCannonClient {
 
         if (flash > 0) {
             flash--;
-        }
-
-        if (energyFullTextTimer > 0) {
-            energyFullTextTimer--;
-        }
-
-        if (mc.player == null) {
-            energyFullShown = false;
-            energyFullTextTimer = 0;
-            return;
-        }
-
-        ItemStack stack = mc.player.getMainHandItem();
-
-        if (!(stack.getItem() instanceof SunstoneCannonItem)) {
-            return;
-        }
-
-        boolean full =
-                SunstoneCannonItem.bars(stack)
-                        >= SunstoneCannonItem.MAX_BARS;
-
-        // Show only once when energy becomes full
-        if (full && !energyFullShown) {
-            energyFullShown = true;
-            energyFullTextTimer = 55;
-        }
-
-        // Allow another notification after energy is consumed
-        if (!full) {
-            energyFullShown = false;
         }
     }
 
@@ -337,42 +300,6 @@ public class SunstoneCannonClient {
                     );
                 }
             }
-        }
-
-        // ======================================
-        // ENERGY FULL TEXT
-        // ======================================
-
-        if (energyFullTextTimer > 0) {
-
-            String message = "Energy is full";
-
-            int textWidth = mc.font.width(message);
-
-            int textX = screenWidth / 2 - textWidth / 2;
-            int textY = y - 11;
-
-            // Fade during the last 15 ticks
-            float alpha = energyFullTextTimer > 15
-                    ? 1.0F
-                    : energyFullTextTimer / 15.0F;
-
-            int alphaValue = Mth.clamp(
-                    (int) (alpha * 255),
-                    0,
-                    255
-            );
-
-            int textColor = (alphaValue << 24) | 0x00FFB52E;
-
-            graphics.drawString(
-                    mc.font,
-                    Component.literal(message),
-                    textX,
-                    textY,
-                    textColor,
-                    false
-            );
         }
     }
 
