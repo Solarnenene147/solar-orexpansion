@@ -1,6 +1,7 @@
 
 package com.orexpansion.item.weapon.cobaltiteanchor;
 
+import com.orexpansion.registry.ModSounds;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
@@ -108,7 +109,7 @@ public class CobaltiteAnchorItem extends Item {
                         player.getX(),
                         player.getY(),
                         player.getZ(),
-                        SoundEvents.CHAIN_PLACE,
+                        ModSounds.ANCHOR_THROW.get(),
                         SoundSource.PLAYERS,
                         1.0F,
                         0.8F
@@ -195,7 +196,7 @@ public class CobaltiteAnchorItem extends Item {
                 origin.x,
                 origin.y,
                 origin.z,
-                SoundEvents.GENERIC_EXPLODE,
+                ModSounds.ANCHOR_TREMOR.get(),
                 SoundSource.PLAYERS,
                 0.8F,
                 0.7F

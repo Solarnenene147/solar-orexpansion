@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.azuritelantern;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.registry.ModEntities;
@@ -66,6 +67,8 @@ public class AzuriteLanternItem extends Item {
             lantern.setOwner(player.getUUID());
             data(player).putUUID(ACTIVE, lantern.getUUID());
             level.addFreshEntity(lantern);
+            level.playSound(null, lantern.blockPosition(), ModSounds.LANTERN_PLACE.get(),
+                    net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
             player.getCooldowns().addCooldown(this, 40);
             ctx.getItemInHand().hurtAndBreak(1, player,
                     p -> p.broadcastBreakEvent(ctx.getHand()));

@@ -1,6 +1,7 @@
 
 package com.orexpansion.item.weapon.verdigrisitewhip;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
 
@@ -333,7 +334,7 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
                 target.getX(),
                 target.getY(),
                 target.getZ(),
-                SoundEvents.PLAYER_ATTACK_CRIT,
+                ModSounds.WHIP_CRACK.get(),
                 SoundSource.PLAYERS,
                 1.0F,
                 1.4F
@@ -379,7 +380,7 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
                     getX(),
                     getY(),
                     getZ(),
-                    SoundEvents.PLAYER_ATTACK_CRIT,
+                    ModSounds.WHIP_CRACK.get(),
                     SoundSource.PLAYERS,
                     0.5F,
                     1.8F
@@ -438,7 +439,7 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
                 getX(),
                 getY(),
                 getZ(),
-                SoundEvents.LEASH_KNOT_PLACE,
+                ModSounds.WHIP_HOOK.get(),
                 SoundSource.PLAYERS,
                 1.0F,
                 1.0F
@@ -497,5 +498,10 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
         owner.fallDistance = 0;
 
         owner.hurtMarked = true;
+    }
+
+    /** Bị Celestium Gate chặn: quay về chủ. */
+    public void repelByGate() {
+        state = State.RETURNING;
     }
 }

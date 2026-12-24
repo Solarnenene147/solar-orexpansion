@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.aetherstoneprojector;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.registry.ModEntities;
 import java.util.List;
@@ -36,7 +37,7 @@ public class AetherstoneProjectorItem extends Item {
             projector.setOwner(player.getUUID());
             player.getPersistentData().putUUID(ACTIVE, projector.getUUID()); // mỗi người 1 máy
             level.addFreshEntity(projector);
-            level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.6F);
+            level.playSound(null, pos, ModSounds.PROJECTOR_DEPLOY.get(), SoundSource.PLAYERS, 1.0F, 1.6F);
             player.getCooldowns().addCooldown(this, 40);
             ctx.getItemInHand().hurtAndBreak(1, player, p -> p.broadcastBreakEvent(ctx.getHand()));
         }

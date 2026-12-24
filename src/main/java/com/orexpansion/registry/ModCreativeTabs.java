@@ -29,4 +29,15 @@ public class ModCreativeTabs {
                     .displayItems((params, output) ->
                             ModItems.WEAPONS.forEach(item -> output.accept(item.get())))
                     .build());
+
+    public static final RegistryObject<CreativeModeTab> SUPPLIES = TABS.register("supplies",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.orexpansion.supplies"))
+                    .icon(() -> new ItemStack(ModItems.FATE_BULLET.get()))
+                    .displayItems((params, output) -> {
+                        output.accept(ModItems.DEMON_SEED.get());
+                        output.accept(ModItems.VITAL_FRUIT.get());
+                        output.accept(ModItems.FATE_BULLET.get());
+                    })
+                    .build());
 }

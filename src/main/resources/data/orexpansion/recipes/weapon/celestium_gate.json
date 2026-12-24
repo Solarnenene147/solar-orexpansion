@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": { "item": "orexpansion:celestium_ingot" },
+    "G": { "item": "minecraft:gold_block" },
+    "S": { "item": "minecraft:shield" }
+  },
+  "pattern": ["CGC", "CSC", " C "],
+  "result": { "item": "orexpansion:celestium_gate" }
+}

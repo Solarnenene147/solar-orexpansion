@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.magnetitegauntlet;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.registry.ModItems;
 
@@ -160,7 +161,7 @@ public class GauntletManager {
     }
 
     private static void grabEffects(ServerLevel level, Vec3 at) {
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.RESPAWN_ANCHOR_CHARGE,
+        level.playSound(null, at.x, at.y, at.z, ModSounds.GAUNTLET_GRAB.get(),
                 SoundSource.PLAYERS, 0.8F, 1.4F);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 12, 0.3, 0.3, 0.3, 0.05);
     }
@@ -198,7 +199,7 @@ public class GauntletManager {
             FLYING.put(target.getUUID(), new Flying(owner.getUUID(), owner.level().dimension()));
         }
         owner.serverLevel().playSound(null, owner.getX(), owner.getY(), owner.getZ(),
-                SoundEvents.IRON_GOLEM_ATTACK, SoundSource.PLAYERS, 0.8F, 1.6F);
+                ModSounds.GAUNTLET_THROW.get(), SoundSource.PLAYERS, 0.8F, 1.6F);
     }
 
     // ---------------------------------------------------------------- queries used by HeldBlockEntity
@@ -309,7 +310,7 @@ public class GauntletManager {
         thrown.hurtMarked = true;
 
         level.playSound(null, victim.getX(), victim.getY(), victim.getZ(),
-                SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.6F, 1.5F);
+                ModSounds.GAUNTLET_SLAM.get(), SoundSource.PLAYERS, 0.6F, 1.5F);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY() + victim.getBbHeight() * 0.5,
                 victim.getZ(), 16, 0.3, 0.3, 0.3, 0.1);
     }

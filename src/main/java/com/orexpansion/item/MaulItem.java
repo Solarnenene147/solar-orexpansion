@@ -1,5 +1,6 @@
 package com.orexpansion.item;
 
+import com.orexpansion.registry.ModSounds;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -89,7 +90,7 @@ public class MaulItem extends SwordItem {
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8F, 1.2F);
+                ModSounds.MAUL_SLAM.get(), SoundSource.PLAYERS, 0.8F, 1.2F);
 
         if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.EXPLOSION,

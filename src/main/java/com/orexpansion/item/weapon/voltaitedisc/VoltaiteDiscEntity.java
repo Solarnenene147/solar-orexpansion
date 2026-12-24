@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.voltaitedisc;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
 
@@ -200,7 +201,7 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
                 level().playSound(
                         null,
                         getX(), getY(), getZ(),
-                        SoundEvents.TRIDENT_RETURN,
+                        ModSounds.DISC_RETURN.get(),
                         SoundSource.PLAYERS,
                         0.8F,
                         1.6F
@@ -285,7 +286,7 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
         level().playSound(
                 null,
                 getX(), getY(), getZ(),
-                SoundEvents.COPPER_HIT,
+                ModSounds.DISC_HIT.get(),
                 SoundSource.PLAYERS,
                 0.6F,
                 1.5F
@@ -422,10 +423,17 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
         server.playSound(
                 null,
                 b.getX(), b.getY(), b.getZ(),
-                SoundEvents.LIGHTNING_BOLT_IMPACT,
+                ModSounds.DISC_SHOCK.get(),
                 SoundSource.PLAYERS,
                 0.3F,
                 1.8F
         );
+    }
+
+    /** Bị Celestium Gate chặn: quay về chủ. */
+    public void repelByGate() {
+        if (!returning && getOwner() != null) {
+            startReturning(ownerTarget(getOwner()));
+        }
     }
 }

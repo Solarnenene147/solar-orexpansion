@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.vitalstonelauncher;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.registry.ModItems;
 import java.util.List;
@@ -50,7 +51,7 @@ public class SeedLauncherItem extends Item {
             if (!level.isClientSide) {
                 if (!player.getAbilities().instabuild) ammo.shrink(1); // mỗi lần nạp tốn 1 hạt
                 stack.getOrCreateTag().putInt(SHOTS_TAG, SHOTS_PER_SEED);
-                level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_LOADING_END,
+                level.playSound(null, player.blockPosition(), ModSounds.SEED_LOAD.get(),
                         SoundSource.PLAYERS, 1.0F, 0.8F);
                 show(player, SHOTS_PER_SEED);
             }
@@ -61,7 +62,7 @@ public class SeedLauncherItem extends Item {
                 seed.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.0F, 0.5F);
                 level.addFreshEntity(seed);
                 stack.getOrCreateTag().putInt(SHOTS_TAG, loaded - 1);
-                level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
+                level.playSound(null, player.blockPosition(), ModSounds.SEED_SHOOT.get(),
                         SoundSource.PLAYERS, 1.0F, 0.7F);
                 show(player, loaded - 1);
             }

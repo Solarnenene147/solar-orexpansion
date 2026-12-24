@@ -1,6 +1,11 @@
 package com.orexpansion.client;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.sunstonecannon.SunBeamRenderer;
+import com.orexpansion.item.weapon.electrumorbit.IceShellRenderer;
+import com.orexpansion.item.weapon.electrumorbit.ElectrumOrbitItem;
+import com.orexpansion.item.weapon.electrumorbit.ElectrumRingRenderer;
+import com.orexpansion.item.weapon.electrumorbit.OrbitBodyLayer;
 import com.orexpansion.item.weapon.shattergemsatellites.SatelliteBoltRenderer;
 import com.orexpansion.item.weapon.shattergemsatellites.SatelliteSwarmRenderer;
 import com.orexpansion.item.weapon.shattergemsatellites.SatellitesItemRenderer;
@@ -31,6 +36,9 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.ELECTRUM_RING.get(), ElectrumRingRenderer::new);
+        event.registerEntityRenderer(ModEntities.ICE_SHELL.get(), IceShellRenderer::new);
+        event.registerEntityRenderer(ModEntities.SUN_BEAM.get(), SunBeamRenderer::new);
         event.registerEntityRenderer(ModEntities.DEMON_SEED.get(),
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.FATE_BULLET.get(),
@@ -60,6 +68,43 @@ public class ClientSetup {
                         && stack == player.getMainHandItem()
                         && com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity.isOut(player)
                         ? 1.0F : 0.0F));
+    }
+
+    @SubscribeEvent
+    public static void registerOrbitProperty(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.ELECTRUM_ORBIT.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "thrown"),
+                (stack, level, entity, seed) -> ElectrumOrbitItem.isThrown(stack) ? 1.0F : 0.0F));
+    }
+
+    @SubscribeEvent
+    public static void registerGateProperty(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.CELESTIUM_GATE.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "raised"),
+                (stack, level, entity, seed) -> entity != null && entity.isUsingItem()
+                        && entity.getUseItem() == stack ? 1.0F : 0.0F));
+    }
+
+    // Vanilla giảm tốc còn 20% khi giữ vật phẩm; khiên này cho đi 60% để còn xoay chuyển.
+    @Mod.EventBusSubscriber(modid = OrExpansion.MOD_ID, value = Dist.CLIENT)
+    public static class GateMovement {
+        @SubscribeEvent
+        public static void onInput(net.minecraftforge.client.event.MovementInputUpdateEvent event) {
+            if (com.orexpansion.item.weapon.celestiumgate.CelestiumGateEvents.isRaised(event.getEntity())) {
+                event.getInput().leftImpulse *= 3.0F;
+                event.getInput().forwardImpulse *= 3.0F;
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void addLayers(EntityRenderersEvent.AddLayers event) {
+        for (String skin : event.getSkins()) {
+            net.minecraft.client.renderer.entity.player.PlayerRenderer renderer = event.getSkin(skin);
+            if (renderer != null) {
+                renderer.addLayer(new OrbitBodyLayer(renderer));
+            }
+        }
     }
 
     @SubscribeEvent

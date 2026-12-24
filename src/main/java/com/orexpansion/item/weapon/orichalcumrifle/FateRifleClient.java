@@ -9,7 +9,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.orexpansion.registry.ModItems;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
@@ -56,7 +56,7 @@ public class FateRifleClient {
         boolean down = mc.options.keyUse.isDown() && mc.screen == null;
         if (down && !wasDown) {
             reloadPress = holding && FateRifleItem.ammo(stack) == 0
-                    && player.getOffhandItem().is(Items.GOLD_NUGGET);
+                    && player.getOffhandItem().is(ModItems.FATE_BULLET.get());
         }
         wasDown = down;
 

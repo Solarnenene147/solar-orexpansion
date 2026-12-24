@@ -45,6 +45,8 @@ public final class GradientText {
         Map.entry("chronium", new int[]{0xFFD83D, 0x8A6F78}), // Gold + Netherite
         Map.entry("phantomite", new int[]{0xB57BFF, 0x8A6F78}), // Amethyst + Netherite
         Map.entry("singularium", new int[]{0x5DF0E0, 0x8A6F78}), // Diamond + Netherite
+        Map.entry("electrum_orbit", new int[]{0xD8D8D8, 0xFFD83D}),
+        Map.entry("sunstone_cannon", new int[]{0xFF3B2F, 0xFFD83D}),
         Map.entry("ferrumite_maul", new int[]{0xE77C56, 0xD8D8D8}),
         Map.entry("voltaite_disc", new int[]{0xE77C56, 0xFF3B2F}),
         Map.entry("magnetite_gauntlet", new int[]{0xD8D8D8, 0xFF3B2F}),
@@ -55,6 +57,7 @@ public final class GradientText {
         Map.entry("vitalstone_seed_launcher", new int[]{0xFF3B2F, 0x2EDB6A}),
         Map.entry("shattergem_satellites", new int[]{0x3F6FE8, 0x2EDB6A}),
         Map.entry("orichalcum_fate_rifle", new int[]{0xE77C56, 0xFFD83D}),
+        Map.entry("celestium_gate", new int[]{0x3F6FE8, 0xFFD83D}),
         Map.entry("malachite_claw", new int[]{0xD8D8D8, 0x2EDB6A})
     );
 

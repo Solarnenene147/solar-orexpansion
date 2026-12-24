@@ -1,6 +1,7 @@
 
 package com.orexpansion.item.weapon.shattergemsatellites;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
 
@@ -151,7 +152,7 @@ public class SatelliteSwarmEntity extends Entity {
         player.level().addFreshEntity(swarm);
 
         swarm.sound(
-                SoundEvents.AMETHYST_BLOCK_CHIME,
+                ModSounds.SATELLITE_CHIME.get(),
                 1.0F,
                 1.2F
         );
@@ -266,7 +267,7 @@ public class SatelliteSwarmEntity extends Entity {
         );
 
         sound(
-                SoundEvents.AMETHYST_BLOCK_CHIME,
+                ModSounds.SATELLITE_CHIME.get(),
                 1.0F,
                 isDefense() ? 0.7F : 1.5F
         );
@@ -337,7 +338,7 @@ public class SatelliteSwarmEntity extends Entity {
         }
 
         sound(
-                SoundEvents.AMETHYST_BLOCK_HIT,
+                ModSounds.SATELLITE_HIT.get(),
                 1.0F,
                 1.6F
         );
@@ -378,7 +379,7 @@ public class SatelliteSwarmEntity extends Entity {
         );
 
         sound(
-                SoundEvents.SHIELD_BLOCK,
+                ModSounds.SATELLITE_BLOCK.get(),
                 0.8F,
                 1.3F
         );
@@ -386,7 +387,7 @@ public class SatelliteSwarmEntity extends Entity {
         if (left <= 0.0F) {
 
             sound(
-                    SoundEvents.GLASS_BREAK,
+                    ModSounds.SATELLITE_BREAK.get(),
                     1.0F,
                     0.8F
             );

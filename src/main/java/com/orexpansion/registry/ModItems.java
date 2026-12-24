@@ -2,10 +2,13 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorItem;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.sunstonecannon.SunstoneCannonItem;
+import com.orexpansion.item.weapon.electrumorbit.ElectrumOrbitItem;
 import com.orexpansion.item.weapon.orichalcumrifle.FateRifleItem;
 import com.orexpansion.item.GradientItem;
 import com.orexpansion.item.GradientText;
 import com.orexpansion.item.MaulItem;
+import com.orexpansion.item.weapon.celestiumgate.CelestiumGateItem;
 import com.orexpansion.item.weapon.shattergemsatellites.ShattergemSatellitesItem;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
 import com.orexpansion.item.weapon.cobaltiteanchor.CobaltiteAnchorItem;
@@ -111,7 +114,7 @@ public class ModItems {
             weapon("vitalstone_seed_launcher", () -> new SeedLauncherItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> DEMON_SEED =
-            weapon("demon_seed", () -> new Item(new Item.Properties()));
+            ITEMS.register("demon_seed", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> VITAL_FRUIT =
             ITEMS.register("vital_fruit", () -> new VitalFruitItem(new Item.Properties().stacksTo(16)));
@@ -121,6 +124,18 @@ public class ModItems {
 
     public static final RegistryObject<Item> ORICHALCUM_FATE_RIFLE =
             weapon("orichalcum_fate_rifle", () -> new FateRifleItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> ELECTRUM_ORBIT =
+            weapon("electrum_orbit", () -> new ElectrumOrbitItem(new Item.Properties().durability(500)));
+
+    public static final RegistryObject<Item> FATE_BULLET =
+            ITEMS.register("fate_bullet", () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> SUNSTONE_CANNON =
+            weapon("sunstone_cannon", () -> new SunstoneCannonItem(new Item.Properties().durability(100)));
+
+    public static final RegistryObject<Item> CELESTIUM_GATE =
+            weapon("celestium_gate", () -> new CelestiumGateItem(new Item.Properties().durability(350)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

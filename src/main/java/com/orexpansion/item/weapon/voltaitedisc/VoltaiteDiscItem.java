@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.voltaitedisc;
 
+import com.orexpansion.registry.ModSounds;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
@@ -72,7 +73,7 @@ public class VoltaiteDiscItem extends Item {
             level.addFreshEntity(disc);
 
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 0.8F, 1.4F);
+                    ModSounds.DISC_THROW.get(), SoundSource.PLAYERS, 0.8F, 1.4F);
 
             // Locked until the disc comes back (the disc shortens this when it is caught).
             player.getCooldowns().addCooldown(this, VoltaiteDiscEntity.MAX_FLIGHT_TICKS + 20);

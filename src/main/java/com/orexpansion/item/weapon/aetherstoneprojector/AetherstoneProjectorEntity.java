@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.aetherstoneprojector;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.registry.ModParticles;
 import java.util.UUID;
@@ -64,7 +65,7 @@ public class AetherstoneProjectorEntity extends Entity {
 
         if (age % 10 == 1) reveal(level);
         if (age % 40 == 1) {
-            level.playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 1.0F, 0.6F);
+            level.playSound(null, blockPosition(), ModSounds.PROJECTOR_PULSE.get(), SoundSource.PLAYERS, 1.0F, 0.6F);
         }
     }
 

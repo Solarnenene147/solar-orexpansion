@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.cobaltiteanchor;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
@@ -234,7 +235,7 @@ public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
                 target.getX(),
                 target.getY(),
                 target.getZ(),
-                SoundEvents.CHAIN_HIT,
+                ModSounds.ANCHOR_CHAIN.get(),
                 SoundSource.PLAYERS,
                 1.0F,
                 0.7F
@@ -348,7 +349,7 @@ public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
                     getX(),
                     getY(),
                     getZ(),
-                    SoundEvents.CHAIN_BREAK,
+                    ModSounds.ANCHOR_BREAK.get(),
                     SoundSource.PLAYERS,
                     0.8F,
                     1.2F
@@ -373,12 +374,19 @@ public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
                 getX(),
                 getY(),
                 getZ(),
-                SoundEvents.ANVIL_LAND,
+                ModSounds.ANCHOR_LAND.get(),
                 SoundSource.PLAYERS,
                 0.5F,
                 1.6F
         );
 
         startReturning();
+    }
+
+    /** Bị Celestium Gate chặn: quay về chủ. */
+    public void repelByGate() {
+        if (state == State.OUT) {
+            startReturning();
+        }
     }
 }

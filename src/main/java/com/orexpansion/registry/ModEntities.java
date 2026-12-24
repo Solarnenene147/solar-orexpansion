@@ -2,6 +2,9 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorEntity;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.sunstonecannon.SunBeamEntity;
+import com.orexpansion.item.weapon.electrumorbit.ElectrumRingEntity;
+import com.orexpansion.item.weapon.electrumorbit.IceShellEntity;
 import com.orexpansion.item.weapon.orichalcumrifle.FateBulletEntity;
 import com.orexpansion.item.weapon.shattergemsatellites.SatelliteBoltEntity;
 import com.orexpansion.item.weapon.shattergemsatellites.SatelliteSwarmEntity;
@@ -105,4 +108,30 @@ public class ModEntities {
                                 .clientTrackingRange(4)
                                 .updateInterval(2)
                                 .build(new ResourceLocation(OrExpansion.MOD_ID, "fate_bullet").toString()));
+
+    public static final RegistryObject<EntityType<ElectrumRingEntity>> ELECTRUM_RING =
+            ENTITIES.register("electrum_ring",
+                    () -> EntityType.Builder.<ElectrumRingEntity>of(ElectrumRingEntity::new, MobCategory.MISC)
+                            .sized(0.9F, 0.25F)
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .noSave()
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "electrum_ring").toString()));
+
+    public static final RegistryObject<EntityType<IceShellEntity>> ICE_SHELL =
+            ENTITIES.register("ice_shell",
+                    () -> EntityType.Builder.<IceShellEntity>of(IceShellEntity::new, MobCategory.MISC)
+                            .sized(0.1F, 0.1F)
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .noSave()
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "ice_shell").toString()));
+
+    public static final RegistryObject<EntityType<SunBeamEntity>> SUN_BEAM =
+            ENTITIES.register("sun_beam",
+                    () -> EntityType.Builder.<SunBeamEntity>of(SunBeamEntity::new, MobCategory.MISC)
+                            .sized(0.1F, 0.1F)
+                            .clientTrackingRange(8)
+                            .noSave()
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "sun_beam").toString()));
 }

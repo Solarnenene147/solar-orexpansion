@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.malachiteclaw;
 
+import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -80,7 +81,7 @@ public class MalachiteClawEvents {
         level.sendParticles(ParticleTypes.SWEEP_ATTACK,
                 target.getX(), target.getY(0.6), target.getZ(), 3, 0.3, 0.3, 0.3, 0);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
-                SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 0.8F);
+                ModSounds.CLAW_CRIT.get(), SoundSource.PLAYERS, 1.0F, 0.8F);
     }
 
     @SubscribeEvent
