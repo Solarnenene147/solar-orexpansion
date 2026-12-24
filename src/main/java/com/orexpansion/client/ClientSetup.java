@@ -39,6 +39,8 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.ELECTRUM_RING.get(), ElectrumRingRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_SHELL.get(), IceShellRenderer::new);
         event.registerEntityRenderer(ModEntities.SUN_BEAM.get(), SunBeamRenderer::new);
+        event.registerEntityRenderer(ModEntities.RESONANCE_NOTE.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.DEMON_SEED.get(),
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.FATE_BULLET.get(),

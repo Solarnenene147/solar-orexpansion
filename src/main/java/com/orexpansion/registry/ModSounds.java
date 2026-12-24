@@ -54,6 +54,11 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> CANNON_CHARGE = register("cannon_charge");
     public static final RegistryObject<SoundEvent> CANNON_READY = register("cannon_ready");
 
+    public static final RegistryObject<SoundEvent> BLASTER_SHOOT = register("blaster_shoot");
+    public static final RegistryObject<SoundEvent> BLASTER_BOUNCE = register("blaster_bounce");
+    public static final RegistryObject<SoundEvent> BLASTER_CHARGE = register("blaster_charge");
+    public static final RegistryObject<SoundEvent> BLASTER_WAVE = register("blaster_wave");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
                 new ResourceLocation(OrExpansion.MOD_ID, name)));

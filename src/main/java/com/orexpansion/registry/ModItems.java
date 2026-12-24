@@ -2,6 +2,7 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorItem;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.resonacopperblaster.ResonacopperBlasterItem;
 import com.orexpansion.item.weapon.sunstonecannon.SunstoneCannonItem;
 import com.orexpansion.item.weapon.electrumorbit.ElectrumOrbitItem;
 import com.orexpansion.item.weapon.orichalcumrifle.FateRifleItem;
@@ -136,6 +137,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> CELESTIUM_GATE =
             weapon("celestium_gate", () -> new CelestiumGateItem(new Item.Properties().durability(350)));
+
+    public static final RegistryObject<Item> RESONACOPPER_BLASTER =
+            weapon("resonacopper_blaster", () -> new ResonacopperBlasterItem(new Item.Properties().durability(250)));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

@@ -181,5 +181,16 @@
   "subtitles.orexpansion.ice_shatter": "Ice shatters",
   "subtitles.orexpansion.cannon_beam": "Sun beam roars",
   "subtitles.orexpansion.cannon_charge": "Sunlight gathers",
-  "subtitles.orexpansion.cannon_ready": "Sunstone Cannon is full"
+  "subtitles.orexpansion.cannon_ready": "Sunstone Cannon is full",
+  "item.orexpansion.resonacopper_blaster": "Resonacopper Blaster",
+  "tooltip.orexpansion.resonacopper_blaster": "\u00a7eRight-click: \u00a7fFire \u00a7eHold 5s: \u00a7fResonance wave",
+  "tooltip.orexpansion.resonacopper_blaster.desc": "\u00a77Sound shot bounces off terrain, 5 damage.",
+  "tooltip.orexpansion.resonacopper_blaster.charge": "\u00a7dWave: 13 damage, knockback, launch and 3s stun.",
+  "tooltip.orexpansion.resonacopper_blaster.lore": "\u00a78\u00a7oOne blue note, and the whole cave swings along.",
+  "effect.orexpansion.resonance_stun": "Resonance Stun",
+  "entity.orexpansion.resonance_note": "Resonance Note",
+  "subtitles.orexpansion.blaster_shoot": "Jazz horn plays",
+  "subtitles.orexpansion.blaster_bounce": "Note bounces",
+  "subtitles.orexpansion.blaster_charge": "Resonance builds",
+  "subtitles.orexpansion.blaster_wave": "Resonance wave bursts"
 }

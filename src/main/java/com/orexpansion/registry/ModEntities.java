@@ -2,6 +2,7 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorEntity;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.resonacopperblaster.ResonanceNoteEntity;
 import com.orexpansion.item.weapon.sunstonecannon.SunBeamEntity;
 import com.orexpansion.item.weapon.electrumorbit.ElectrumRingEntity;
 import com.orexpansion.item.weapon.electrumorbit.IceShellEntity;
@@ -126,6 +127,15 @@ public class ModEntities {
                             .updateInterval(1)
                             .noSave()
                             .build(new ResourceLocation(OrExpansion.MOD_ID, "ice_shell").toString()));
+
+    public static final RegistryObject<EntityType<ResonanceNoteEntity>> RESONANCE_NOTE =
+            ENTITIES.register("resonance_note",
+                    () -> EntityType.Builder.<ResonanceNoteEntity>of(ResonanceNoteEntity::new, MobCategory.MISC)
+                            .sized(0.3F, 0.3F)
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .noSave()
+                            .build(new ResourceLocation(OrExpansion.MOD_ID, "resonance_note").toString()));
 
     public static final RegistryObject<EntityType<SunBeamEntity>> SUN_BEAM =
             ENTITIES.register("sun_beam",

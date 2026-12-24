@@ -238,5 +238,29 @@
     "sounds": [
       "orexpansion:cannon_ready"
     ]
+  },
+  "blaster_shoot": {
+    "subtitle": "subtitles.orexpansion.blaster_shoot",
+    "sounds": [
+      "orexpansion:blaster_shoot"
+    ]
+  },
+  "blaster_bounce": {
+    "subtitle": "subtitles.orexpansion.blaster_bounce",
+    "sounds": [
+      "orexpansion:blaster_bounce"
+    ]
+  },
+  "blaster_charge": {
+    "subtitle": "subtitles.orexpansion.blaster_charge",
+    "sounds": [
+      "orexpansion:blaster_charge"
+    ]
+  },
+  "blaster_wave": {
+    "subtitle": "subtitles.orexpansion.blaster_wave",
+    "sounds": [
+      "orexpansion:blaster_wave"
+    ]
   }
 }
