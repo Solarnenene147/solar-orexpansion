@@ -1,0 +1,59 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/sunforged_executioner/model_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sunforged_executioner/icon_0"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sunforged_executioner/icon_0"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sunforged_executioner/icon_0"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:heat": 1
+   },
+   "model": "orexpansion:item/weapon/sunforged_executioner/heat_1"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 2
+   },
+   "model": "orexpansion:item/weapon/sunforged_executioner/heat_2"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 3
+   },
+   "model": "orexpansion:item/weapon/sunforged_executioner/heat_3"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 4
+   },
+   "model": "orexpansion:item/weapon/sunforged_executioner/heat_4"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 5
+   },
+   "model": "orexpansion:item/weapon/sunforged_executioner/heat_5"
+  }
+ ]
+}

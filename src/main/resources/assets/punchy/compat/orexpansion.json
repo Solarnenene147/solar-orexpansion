@@ -1,0 +1,40 @@
+{
+ "itemSpecific": {
+  "orexpansion:sapphirite_ballista": {
+   "kind": "BOW"
+  },
+  "orexpansion:ferrumite_maul": {
+   "kind": "AXE"
+  },
+  "orexpansion:cobaltite_anchor": {
+   "kind": "AXE"
+  },
+  "orexpansion:sunforged_executioner": {
+   "kind": "AXE"
+  },
+  "orexpansion:crysteel_scythe": {
+   "kind": "SWORD"
+  },
+  "orexpansion:malachite_claw": {
+   "kind": "SWORD"
+  },
+  "orexpansion:prismatcite_trinity": {
+   "kind": "SWORD"
+  },
+  "orexpansion:celestium_gate": {
+   "kind": "SHIELD"
+  },
+  "orexpansion:magmarite_launcher": {
+   "kind": "SWORD"
+  },
+  "orexpansion:chronium_requiem": {
+   "kind": "SWORD"
+  },
+  "orexpansion:imperialite_scepter": {
+   "kind": "SWORD"
+  },
+  "orexpansion:phantomite_reaper": {
+   "kind": "SWORD"
+  }
+ }
+}

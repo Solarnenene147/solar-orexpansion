@@ -1,7 +1,8 @@
 package com.orexpansion.item.weapon.vitalstonelauncher;
 
+import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModItems;
 import java.util.List;
 import java.util.function.Consumer;
@@ -72,7 +73,7 @@ public class SeedLauncherItem extends Item {
     }
 
     private static void show(Player player, int count) {
-        player.displayClientMessage(Component.literal("Shots: " + count + "/" + SHOTS_PER_SEED), true);
+        WeaponMessage.show(player, "vitalstone_seed_launcher", Component.literal("Shots: " + count + "/" + SHOTS_PER_SEED));
     }
 
     @Override

@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Vẽ tinh thể hình bát diện. */
 final class CrystalMesh {
     static final ResourceLocation TEXTURE =
-            new ResourceLocation(OrExpansion.MOD_ID, "textures/entity/shattergem_crystal.png");
+            new ResourceLocation(OrExpansion.MOD_ID, "textures/entity/weapon/shattergem_satellites/crystal.png");
 
     static void draw(PoseStack pose, VertexConsumer out, float width, float height, float alpha) {
         float[][] side = {{width, 0}, {0, width}, {-width, 0}, {0, -width}};

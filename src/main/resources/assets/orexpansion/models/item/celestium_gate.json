@@ -29,7 +29,7 @@
       "predicate": {
         "orexpansion:raised": 1
       },
-      "model": "orexpansion:item/celestium_gate_raised"
+      "model": "orexpansion:item/weapon/celestium_gate/raised"
     }
   ]
 }

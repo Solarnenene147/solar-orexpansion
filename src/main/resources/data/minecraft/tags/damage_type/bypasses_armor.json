@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "orexpansion:sun_pierce"
+    "orexpansion:sun_pierce",
+    "orexpansion:railgun",
+    "orexpansion:prismatcite_pierce",
+    "orexpansion:magmarite_burn",
+    "orexpansion:phantom_strike",
+    "orexpansion:phantom_echo"
   ]
 }

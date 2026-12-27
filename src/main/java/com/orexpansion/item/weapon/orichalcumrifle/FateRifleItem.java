@@ -1,7 +1,8 @@
 package com.orexpansion.item.weapon.orichalcumrifle;
 
+import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
@@ -91,7 +92,8 @@ public class FateRifleItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(stack);
         ItemStack bullets = player.getOffhandItem();
-        if (ammo(stack) == 0 && bullets.is(ModItems.FATE_BULLET.get()) && !level.isClientSide) {
+        boolean reload = ammo(stack) == 0 && bullets.is(ModItems.FATE_BULLET.get());
+        if (reload && !level.isClientSide) {
             int count = player.getAbilities().instabuild ? MAGAZINE : Math.min(MAGAZINE, bullets.getCount());
             if (!player.getAbilities().instabuild) bullets.shrink(count);
             stack.getOrCreateTag().putInt(AMMO, count);
@@ -100,12 +102,13 @@ public class FateRifleItem extends Item {
                     SoundSource.PLAYERS, 1.0F, 1.2F);
             show(player, count);
         }
-        return InteractionResultHolder.consume(stack);
+        // Chỉ consume khi nạp đạn. Trả consume lúc giữ chuột để ngắm sẽ làm tay hạ/nâng liên tục.
+        return reload ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
     }
 
     private static void show(Player player, int count) {
-        player.displayClientMessage(Component.literal("Ammo: " + count + "/" + MAGAZINE)
-                .withStyle(ChatFormatting.GOLD), true);
+        WeaponMessage.show(player, "orichalcum_fate_rifle", Component.literal("Ammo: " + count + "/" + MAGAZINE)
+                .withStyle(ChatFormatting.GOLD));
     }
 
     @Override

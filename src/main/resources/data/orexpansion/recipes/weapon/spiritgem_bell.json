@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "minecraft:emerald"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "D": {
+      "item": "orexpansion:spiritgem_ingot"
+    }
+  },
+  "pattern": [
+    " C ",
+    "BDB",
+    "AAA"
+  ],
+  "result": {
+    "item": "orexpansion:spiritgem_bell"
+  }
+}

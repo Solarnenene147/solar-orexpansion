@@ -2,13 +2,18 @@ package com.orexpansion.registry;
 
 import com.orexpansion.item.weapon.aetherstoneprojector.AetherstoneProjectorItem;
 import com.orexpansion.OrExpansion;
+import com.orexpansion.item.weapon.railgun.RailgunItem;
+import com.orexpansion.item.weapon.mithrilblades.MithrilBladesItem;
+import com.orexpansion.item.weapon.adamantitedrill.AdamantiteDrillItem;
+import com.orexpansion.item.weapon.echostonegrenade.EchostoneGrenadeItem;
+import com.orexpansion.item.weapon.crysteelscythe.CrysteelScytheItem;
 import com.orexpansion.item.weapon.resonacopperblaster.ResonacopperBlasterItem;
 import com.orexpansion.item.weapon.sunstonecannon.SunstoneCannonItem;
 import com.orexpansion.item.weapon.electrumorbit.ElectrumOrbitItem;
 import com.orexpansion.item.weapon.orichalcumrifle.FateRifleItem;
-import com.orexpansion.item.GradientItem;
-import com.orexpansion.item.GradientText;
-import com.orexpansion.item.MaulItem;
+import com.orexpansion.item.ingot.GradientItem;
+import com.orexpansion.util.GradientText;
+import com.orexpansion.item.weapon.ferrumitemaul.MaulItem;
 import com.orexpansion.item.weapon.celestiumgate.CelestiumGateItem;
 import com.orexpansion.item.weapon.shattergemsatellites.ShattergemSatellitesItem;
 import com.orexpansion.item.weapon.azuritelantern.AzuriteLanternItem;
@@ -17,6 +22,7 @@ import com.orexpansion.item.weapon.magnetitegauntlet.MagnetiteGauntletItem;
 import com.orexpansion.item.weapon.malachiteclaw.MalachiteClawItem;
 import com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipItem;
 import com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItem;
+import com.orexpansion.item.weapon.voidquartzmirror.VoidquartzMirrorItem;
 import com.orexpansion.item.weapon.vitalstonelauncher.SeedLauncherItem;
 import com.orexpansion.item.weapon.vitalstonelauncher.VitalFruitItem;
 
@@ -47,7 +53,7 @@ public class ModItems {
         "sunstone", "celestium", "imperialite", "resonacopper",
         "crysteel", "echostone", "voidquartz", "spiritgem",
         "solarite", "adamantite", "mithril", "hyperionite",
-        "sapphirite", "prismant", "sunforged", "astralite",
+        "sapphirite", "prismatcite", "sunforged", "astralite",
         "pyrochalcum", "dreadsteel", "magmarite", "abyssalite",
         "blightite", "chronium", "phantomite", "singularium"
     };
@@ -140,6 +146,87 @@ public class ModItems {
 
     public static final RegistryObject<Item> RESONACOPPER_BLASTER =
             weapon("resonacopper_blaster", () -> new ResonacopperBlasterItem(new Item.Properties().durability(250)));
+
+    public static final RegistryObject<Item> CRYSTEEL_SCYTHE =
+            weapon("crysteel_scythe", () -> new CrysteelScytheItem(new Item.Properties().durability(400)));
+
+    public static final RegistryObject<Item> ECHOSTONE_GRENADE =
+            weapon("echostone_grenade", () -> new EchostoneGrenadeItem(new Item.Properties().stacksTo(8)));
+
+    public static final RegistryObject<Item> VOIDQUARTZ_MIRROR =
+            weapon("voidquartz_mirror", () -> new VoidquartzMirrorItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> SPIRITGEM_BELL =
+            weapon("spiritgem_bell", () -> new com.orexpansion.item.weapon.spiritgembell.SpiritgemBellItem(
+                    new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> SOLARITE_FLARE_DISC =
+            weapon("solarite_flare_disc", () -> new com.orexpansion.item.weapon.solariteflaredisc.SolariteFlareDiscItem(
+                    new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> ADAMANTITE_DRILL =
+            weapon("adamantite_drill", () -> new AdamantiteDrillItem(new Item.Properties().durability(1800)));
+
+    public static final RegistryObject<Item> MITHRIL_THOUSANDS_BLADES =
+            weapon("mithril_thousands_blades", () -> new MithrilBladesItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> HYPERIONITE_RAILGUN =
+            weapon("hyperionite_railgun", () -> new RailgunItem(new Item.Properties().durability(150)));
+
+    public static final RegistryObject<Item> SAPPHIRITE_BALLISTA =
+            weapon("sapphirite_ballista", () -> new com.orexpansion.item.weapon.sapphiriteballista.SapphiriteBallistaItem(
+                    new Item.Properties().durability(500)));
+
+    public static final RegistryObject<Item> PRISMATCITE_TRINITY =
+            weapon("prismatcite_trinity", () -> new com.orexpansion.item.weapon.prismatcitetrinity.PrismatciteTrinityItem(
+                    new Item.Properties()));
+
+    public static final RegistryObject<Item> SUNFORGED_EXECUTIONER =
+            weapon("sunforged_executioner", () -> new com.orexpansion.item.weapon.sunforgedexecutioner.SunforgedExecutionerItem(
+                    new Item.Properties().durability(1561)));
+
+    public static final RegistryObject<Item> ASTRALITE_COMPASS =
+            weapon("astralite_compass", () -> new com.orexpansion.item.weapon.astralitecompass.AstraliteCompassItem(
+                    new Item.Properties().durability(1561)));
+
+    public static final RegistryObject<Item> PYROCHALCUM_SAW =
+            weapon("pyrochalcum_saw", () -> new com.orexpansion.item.weapon.pyrochalcumsaw.PyrochalcumSawItem(
+                    new Item.Properties().durability(2031).fireResistant()));
+
+    public static final RegistryObject<Item> DREADSTEEL_TURRET =
+            weapon("dreadsteel_turret", () -> new com.orexpansion.item.weapon.dreadsteelturret.DreadsteelTurretItem(
+                    new Item.Properties()));
+
+    public static final RegistryObject<Item> MAGMARITE_LAUNCHER =
+            weapon("magmarite_launcher", () -> new com.orexpansion.item.weapon.magmaritelauncher.MagmariteLauncherItem(
+                    new Item.Properties().durability(2031).fireResistant()));
+
+    public static final RegistryObject<Item> ABYSSALITE_HARPOON =
+            weapon("abyssalite_harpoon", () -> new com.orexpansion.item.weapon.abyssaliteharpoon.AbyssaliteHarpoonItem(
+                    new Item.Properties().durability(2031).fireResistant()));
+
+    public static final RegistryObject<Item> PHANTOMITE_REAPER =
+            weapon("phantomite_reaper", () -> new com.orexpansion.item.weapon.phantomitereaper.PhantomiteReaperItem(
+                    new Item.Properties().durability(2031).fireResistant()));
+
+    public static final RegistryObject<Item> CHRONIUM_REQUIEM =
+            weapon("chronium_requiem", () -> new com.orexpansion.item.weapon.chroniumrequiem.ChroniumRequiemItem(
+                    new Item.Properties().durability(2031).fireResistant()));
+
+    public static final RegistryObject<Item> IMPERIALITE_SCEPTER =
+            weapon("imperialite_scepter", () -> new com.orexpansion.item.weapon.imperialitescepter.ImperialiteScepterItem(
+                    new Item.Properties().durability(1561)));
+
+    public static final RegistryObject<Item> BLIGHTITE_SWARM =
+            weapon("blightite_swarm", () -> new com.orexpansion.item.weapon.blightiteswarm.BlightiteSwarmItem(
+                    new Item.Properties().durability(2031).fireResistant()));
+
+    public static final RegistryObject<Item> DIAMOND_STRING =
+            ITEMS.register("diamond_string", () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> SINGULARIUM_EXCALIBUR =
+            weapon("singularium_excalibur", () -> new com.orexpansion.item.weapon.singulariumexcalibur.ExcaliburItem(
+                    new Item.Properties().durability(2031).fireResistant()));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

@@ -39,10 +39,17 @@ public class IceShellEntity extends Entity {
         this.noCulling = true;
     }
 
+    private int duration = DURATION;
+
     public static void encase(ServerLevel level, LivingEntity target) {
+        encase(level, target, DURATION);
+    }
+
+    public static void encase(ServerLevel level, LivingEntity target, int ticks) {
         if (isEncased(target)) return;
         IceShellEntity shell = new IceShellEntity(ModEntities.ICE_SHELL.get(), level);
         shell.entityData.set(TARGET, target.getId());
+        shell.duration = ticks;
         shell.setPos(target.position());
         level.addFreshEntity(shell);
 
@@ -76,7 +83,7 @@ public class IceShellEntity extends Entity {
         if (target != null) setPos(target.position());
         if (level().isClientSide) return;
 
-        if (target == null || !target.isAlive() || tickCount > DURATION) {
+        if (target == null || !target.isAlive() || tickCount > duration) {
             shatter();
             return;
         }

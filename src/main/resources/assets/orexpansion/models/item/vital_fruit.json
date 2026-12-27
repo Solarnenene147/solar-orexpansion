@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "orexpansion:item/vital_fruit"
+    "layer0": "orexpansion:item/material/vital_fruit"
   }
 }

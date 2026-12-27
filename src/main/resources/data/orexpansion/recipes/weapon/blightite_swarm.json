@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "A": {
+   "item": "orexpansion:blightite_ingot"
+  },
+  "B": {
+   "item": "minecraft:emerald"
+  }
+ },
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "result": {
+  "item": "orexpansion:blightite_swarm"
+ }
+}

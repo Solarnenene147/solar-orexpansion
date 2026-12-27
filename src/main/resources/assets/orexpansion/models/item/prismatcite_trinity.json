@@ -1,0 +1,41 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/prismatcite_trinity/model_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/prismatcite_trinity/icon_melee"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/prismatcite_trinity/icon_melee"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/prismatcite_trinity/icon_melee"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:form": 1
+   },
+   "model": "orexpansion:item/weapon/prismatcite_trinity/mid"
+  },
+  {
+   "predicate": {
+    "orexpansion:form": 2
+   },
+   "model": "orexpansion:item/weapon/prismatcite_trinity/far"
+  }
+ ]
+}

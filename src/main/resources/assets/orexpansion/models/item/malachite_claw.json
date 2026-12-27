@@ -36,7 +36,7 @@
       "predicate": {
         "orexpansion:charged": 1
       },
-      "model": "orexpansion:item/malachite_claw_charged"
+      "model": "orexpansion:item/weapon/malachite_claw/charged"
     }
   ]
 }

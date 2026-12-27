@@ -51,8 +51,6 @@ public class SatelliteBoltEntity extends Projectile {
                 onHit(hit);
                 if (isRemoved()) return;
             }
-            ((ServerLevel) level()).sendParticles(ParticleTypes.END_ROD,
-                    getX(), getY(), getZ(), 1, 0, 0, 0, 0);
         }
         Vec3 next = position().add(getDeltaMovement());
         setPos(next.x, next.y, next.z);
@@ -82,7 +80,6 @@ public class SatelliteBoltEntity extends Projectile {
 
     private void burst() {
         if (level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.END_ROD, getX(), getY(), getZ(), 3, 0, 0, 0, 0.08);
         }
         discard();
     }

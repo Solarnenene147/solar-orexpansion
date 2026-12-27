@@ -1,6 +1,6 @@
 package com.orexpansion.item.weapon.resonacopperblaster;
 
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModSounds;
 import java.util.List;
 import javax.annotation.Nullable;

@@ -1,5 +1,7 @@
 package com.orexpansion.client;
 
+import com.orexpansion.item.weapon.aetherstoneprojector.SignalRingParticle;
+
 import com.orexpansion.OrExpansion;
 import com.orexpansion.item.weapon.sunstonecannon.SunBeamRenderer;
 import com.orexpansion.item.weapon.electrumorbit.IceShellRenderer;
@@ -36,6 +38,26 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.BLIGHT_NEST.get(),
+                com.orexpansion.item.weapon.blightiteswarm.BlightNestRenderer::new);
+        event.registerEntityRenderer(ModEntities.BLIGHT_BUG.get(),
+                com.orexpansion.item.weapon.blightiteswarm.BlightBugRenderer::new);
+        event.registerEntityRenderer(ModEntities.AREA_FX.get(),
+                com.orexpansion.client.render.AreaFxRenderer::new);
+        event.registerEntityRenderer(ModEntities.MITHRIL_BLADE.get(),
+                com.orexpansion.item.weapon.mithrilblades.MithrilBladeRenderer::new);
+        event.registerEntityRenderer(ModEntities.RAIL_BEAM.get(),
+                com.orexpansion.item.weapon.railgun.RailBeamRenderer::new);
+        event.registerEntityRenderer(ModEntities.CAPTURED_SOUL.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.LIGHT_CLONE.get(),
+                com.orexpansion.item.weapon.solariteflaredisc.LightCloneRenderer::new);
+        event.registerEntityRenderer(ModEntities.CRYSTAL_GROWTH.get(),
+                com.orexpansion.item.weapon.crysteelscythe.CrystalGrowthRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROCK_DIVE.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.ECHOSTONE_GRENADE.get(),
+                com.orexpansion.item.weapon.echostonegrenade.EchostoneGrenadeRenderer::new);
         event.registerEntityRenderer(ModEntities.ELECTRUM_RING.get(), ElectrumRingRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_SHELL.get(), IceShellRenderer::new);
         event.registerEntityRenderer(ModEntities.SUN_BEAM.get(), SunBeamRenderer::new);
@@ -53,6 +75,10 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.AETHERSTONE_PROJECTOR.get(),AetherstoneProjectorRenderer::new);
         event.registerEntityRenderer(ModEntities.SATELLITE_SWARM.get(), SatelliteSwarmRenderer::new);
         event.registerEntityRenderer(ModEntities.SATELLITE_BOLT.get(), SatelliteBoltRenderer::new);
+        event.registerEntityRenderer(ModEntities.ABYSSALITE_HARPOON.get(),
+                com.orexpansion.item.weapon.abyssaliteharpoon.HarpoonRenderer::new);
+        event.registerEntityRenderer(ModEntities.ABYSS_VORTEX.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     @SubscribeEvent
@@ -66,10 +92,49 @@ public class ClientSetup {
     public static void registerWhipProperty(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ItemProperties.register(ModItems.VERDIGRISITE_WHIP.get(),
                 new ResourceLocation(OrExpansion.MOD_ID, "thrown"),
-                (stack, level, entity, seed) -> entity instanceof net.minecraft.world.entity.player.Player player
-                        && stack == player.getMainHandItem()
-                        && com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity.isOut(player)
-                        ? 1.0F : 0.0F));
+                (stack, level, entity, seed) -> {
+                    if (com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipItem.isMarkedOut(stack)) {
+                        return 1.0F;
+                    }
+                    // Dự phòng ngay lúc vừa quăng, khi server chưa kịp gửi đánh dấu
+                    net.minecraft.world.entity.LivingEntity holder = entity != null
+                            ? entity : net.minecraft.client.Minecraft.getInstance().player;
+                    return holder instanceof net.minecraft.world.entity.player.Player player
+                            && net.minecraft.world.item.ItemStack.matches(stack, player.getMainHandItem())
+                            && com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity.isOut(player)
+                            ? 1.0F : 0.0F;
+                }));
+    }
+
+    @SubscribeEvent
+    public static void registerHarpoonProperty(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.ABYSSALITE_HARPOON.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "thrown"),
+                (stack, level, entity, seed) -> com.orexpansion.item.weapon.abyssaliteharpoon
+                        .AbyssaliteHarpoonItem.isOut(stack) ? 1.0F : 0.0F));
+    }
+
+    @SubscribeEvent
+    public static void registerHarpoonThrowing(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.ABYSSALITE_HARPOON.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "throwing"),
+                (stack, level, entity, seed) -> entity != null && entity.isUsingItem()
+                        && entity.getUseItem() == stack ? 1.0F : 0.0F));
+    }
+
+    @SubscribeEvent
+    public static void registerChronium(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.CHRONIUM_REQUIEM.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "form"),
+                (stack, level, entity, seed) -> com.orexpansion.item.weapon.chroniumrequiem
+                        .ChroniumRequiemItem.form(stack) / 4.0F));
+    }
+
+    @SubscribeEvent
+    public static void registerChroniumModels(ModelEvent.RegisterAdditional event) {
+        for (ResourceLocation model : com.orexpansion.item.weapon.chroniumrequiem.ChroniumRenderer.ALL) {
+            event.register(model);
+        }
     }
 
     @SubscribeEvent
@@ -77,6 +142,18 @@ public class ClientSetup {
         event.enqueueWork(() -> ItemProperties.register(ModItems.ELECTRUM_ORBIT.get(),
                 new ResourceLocation(OrExpansion.MOD_ID, "thrown"),
                 (stack, level, entity, seed) -> ElectrumOrbitItem.isThrown(stack) ? 1.0F : 0.0F));
+        // Góc nhìn thứ nhất: dùng model luôn hiện, kể cả khi mod khác (Punchy!) vẽ tay kiểu góc nhìn thứ ba
+        event.enqueueWork(() -> ItemProperties.register(ModItems.ELECTRUM_ORBIT.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "first_person"),
+                (stack, level, entity, seed) -> {
+                    net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                    if (mc.player == null || !mc.options.getCameraType().isFirstPerson()
+                            || mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen) {
+                        return 0.0F;
+                    }
+                    return entity == mc.player || (entity == null && stack == mc.player.getMainHandItem())
+                            ? 1.0F : 0.0F;
+                }));
     }
 
     @SubscribeEvent
@@ -99,6 +176,18 @@ public class ClientSetup {
         }
     }
 
+    // Đang giữ khoan thì không bị giảm còn 20% tốc độ như các vật phẩm khác.
+    @Mod.EventBusSubscriber(modid = OrExpansion.MOD_ID, value = Dist.CLIENT)
+    public static class DrillMovement {
+        @SubscribeEvent
+        public static void onInput(net.minecraftforge.client.event.MovementInputUpdateEvent event) {
+            if (com.orexpansion.item.weapon.adamantitedrill.AdamantiteDrillItem.isDrilling(event.getEntity())) {
+                event.getInput().leftImpulse *= 5.0F;
+                event.getInput().forwardImpulse *= 5.0F;
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         for (String skin : event.getSkins()) {
@@ -112,10 +201,38 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(VerdigrisiteWhipRenderer.HOOK);
+        event.register(com.orexpansion.item.weapon.abyssaliteharpoon.HarpoonRenderer.MODEL);
         event.register(AetherstoneProjectorRenderer.BASE);
         event.register(AetherstoneProjectorRenderer.HEAD);
         event.register(SatellitesItemRenderer.CORE);
         event.register(SatellitesItemRenderer.SHARD);
+        event.register(com.orexpansion.item.weapon.mithrilblades.MithrilBladeRenderer.MODEL);
+        event.register(com.orexpansion.item.weapon.adamantitedrill.AdamantiteDrillRenderer.BODY);
+        event.register(com.orexpansion.item.weapon.adamantitedrill.AdamantiteDrillRenderer.BODY_ARM);
+        event.register(com.orexpansion.item.weapon.adamantitedrill.AdamantiteDrillRenderer.BIT);
+    }
+
+    @SubscribeEvent
+    public static void registerBlightModels(ModelEvent.RegisterAdditional event) {
+        event.register(com.orexpansion.item.weapon.blightiteswarm.BlightBugRenderer.BODY);
+        event.register(com.orexpansion.item.weapon.blightiteswarm.BlightBugRenderer.WING);
+    }
+
+    @SubscribeEvent
+    public static void registerSaw(ModelEvent.RegisterAdditional event) {
+        event.register(com.orexpansion.item.weapon.pyrochalcumsaw.PyrochalcumSawRenderer.BODY);
+        event.register(com.orexpansion.item.weapon.pyrochalcumsaw.PyrochalcumSawRenderer.BLADE);
+        for (ResourceLocation teeth : com.orexpansion.item.weapon.pyrochalcumsaw.PyrochalcumSawRenderer.TEETH) {
+            event.register(teeth);
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerSawHeat(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.PYROCHALCUM_SAW.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "heat"),
+                (stack, level, entity, seed) -> com.orexpansion.item.weapon.pyrochalcumsaw.PyrochalcumSawItem
+                        .heat(stack) / 4.0F));
     }
 
     @SubscribeEvent

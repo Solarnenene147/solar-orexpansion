@@ -1,0 +1,50 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "builtin/entity",
+  "textures": {
+   "particle": "orexpansion:item/weapon/chronium_requiem/icon_0"
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/chronium_requiem/icon_0"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/chronium_requiem/icon_0"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/chronium_requiem/icon_0"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:form": 0.25
+   },
+   "model": "orexpansion:item/weapon/chronium_requiem/form_1"
+  },
+  {
+   "predicate": {
+    "orexpansion:form": 0.5
+   },
+   "model": "orexpansion:item/weapon/chronium_requiem/form_2"
+  },
+  {
+   "predicate": {
+    "orexpansion:form": 0.75
+   },
+   "model": "orexpansion:item/weapon/chronium_requiem/form_3"
+  }
+ ]
+}

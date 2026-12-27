@@ -103,7 +103,6 @@ public class CelestiumGateEvents {
             p.discard();
             ExperienceOrb.award(level, at, XP_PER_PROJECTILE);
         }
-        level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 8, 0.1, 0.1, 0.1, 0.08);
         level.playSound(null, at.x, at.y, at.z, ModSounds.GATE_BLOCK.get(), SoundSource.PLAYERS, 1.0F,
                 0.9F + level.random.nextFloat() * 0.2F);
         damageGate(player);

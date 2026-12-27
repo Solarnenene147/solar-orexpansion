@@ -1,0 +1,7 @@
+{
+ "parent": "orexpansion:item/weapon/pyrochalcum_saw/blade_0",
+ "textures": {
+  "particle": "orexpansion:item/weapon/pyrochalcum_saw/blade_1",
+  "t": "orexpansion:item/weapon/pyrochalcum_saw/blade_1"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": {
+      "item": "orexpansion:dreadsteel_ingot"
+    },
+    "C": {
+      "item": "minecraft:crossbow"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    " C ",
+    "DID",
+    "D D"
+  ],
+  "result": {
+    "item": "orexpansion:dreadsteel_turret"
+  }
+}

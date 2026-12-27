@@ -22,6 +22,11 @@ public class ModBlocks {
                     .noCollission().instabreak().noLootTable()
                     .sound(SoundType.SWEET_BERRY_BUSH).lightLevel(s -> 5)));
 
+    public static final RegistryObject<Block> MAGMA_POOL = BLOCKS.register("magma_pool",
+            () -> new com.orexpansion.item.weapon.magmaritelauncher.MagmaPoolBlock(BlockBehaviour.Properties.of()
+                    .replaceable().noCollission().instabreak().noLootTable()
+                    .sound(SoundType.BASALT).lightLevel(s -> 15)));
+
     public static final RegistryObject<Block> SUN_GLOW = BLOCKS.register("sun_glow",
             () -> new SunGlowBlock(BlockBehaviour.Properties.of()
                     .replaceable().noCollission().noLootTable()

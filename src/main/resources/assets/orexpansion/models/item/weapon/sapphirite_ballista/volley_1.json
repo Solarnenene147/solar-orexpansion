@@ -1,0 +1,27 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/sapphirite_ballista/model_3d_volley_1"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sapphirite_ballista/icon_volley_1"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sapphirite_ballista/icon_volley_1"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sapphirite_ballista/icon_volley_1"
+   }
+  }
+ }
+}

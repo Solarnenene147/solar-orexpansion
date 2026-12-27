@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "orexpansion:item/echostone_ingot"
+    "layer0": "orexpansion:item/ingot/echostone_ingot"
   }
 }

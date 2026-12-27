@@ -38,6 +38,7 @@ public class ModCreativeTabs {
                         output.accept(ModItems.DEMON_SEED.get());
                         output.accept(ModItems.VITAL_FRUIT.get());
                         output.accept(ModItems.FATE_BULLET.get());
+                        output.accept(ModItems.DIAMOND_STRING.get());
                     })
                     .build());
 }

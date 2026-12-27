@@ -59,7 +59,6 @@ public class FateBulletEntity extends ThrowableItemProjectile {
             if (origin == null || tickCount > 40 || position().distanceTo(origin) >= RANGE) {
                 discard();
             } else {
-                server.sendParticles(ParticleTypes.WAX_ON, getX(), getY(), getZ(), 2, 0.02, 0.02, 0.02, 0);
             }
         }
     }

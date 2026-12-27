@@ -1,7 +1,7 @@
 package com.orexpansion.item.weapon.aetherstoneprojector;
 
 import com.orexpansion.registry.ModSounds;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModEntities;
 import java.util.List;
 import javax.annotation.Nullable;

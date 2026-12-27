@@ -83,7 +83,7 @@ public class CobaltiteAnchorRenderer extends EntityRenderer<CobaltiteAnchorEntit
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(CHAIN_TEXTURE));
         PoseStack.Pose last = pose.last();
 
-        int segments = Math.min(120, (int) Math.ceil(length / SEGMENT));
+        int segments = Math.min(200, (int) Math.ceil(length / SEGMENT));
         for (int i = 0; i < segments; i++) {
             double t0 = i * SEGMENT / length;
             double t1 = Math.min(1.0, (i + 1) * SEGMENT / length);

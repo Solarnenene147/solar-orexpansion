@@ -1,7 +1,8 @@
 package com.orexpansion.item.weapon.sunstonecannon;
 
+import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
@@ -59,8 +60,8 @@ public class SunstoneCannonItem extends Item {
 
     private static void message(LivingEntity entity, String key) {
         if (entity instanceof Player player) {
-            player.displayClientMessage(Component.translatable("message.orexpansion.sunstone." + key)
-                    .withStyle(ChatFormatting.GOLD), true);
+            WeaponMessage.show(player, "sunstone_cannon", Component.translatable("message.orexpansion.sunstone." + key)
+                    .withStyle(ChatFormatting.GOLD));
         }
     }
 
@@ -100,8 +101,6 @@ public class SunstoneCannonItem extends Item {
         }
         stack.getOrCreateTag().putInt(PROGRESS, progress);
         if (entity.tickCount % 4 == 0 && level instanceof ServerLevel server) {
-            server.sendParticles(net.minecraft.core.particles.ParticleTypes.WAX_ON,
-                    entity.getX(), entity.getY(1.0), entity.getZ(), 3, 0.5, 0.4, 0.5, 0.0);
         }
         if (bars >= MAX_BARS) entity.stopUsingItem();
     }

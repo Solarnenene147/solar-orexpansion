@@ -1,0 +1,72 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/sapphirite_ballista/model_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sapphirite_ballista/icon_idle"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sapphirite_ballista/icon_idle"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/sapphirite_ballista/icon_idle"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:pulling": 1
+   },
+   "model": "orexpansion:item/weapon/sapphirite_ballista/pull_0"
+  },
+  {
+   "predicate": {
+    "orexpansion:pulling": 1,
+    "orexpansion:pull": 0.65
+   },
+   "model": "orexpansion:item/weapon/sapphirite_ballista/pull_1"
+  },
+  {
+   "predicate": {
+    "orexpansion:pulling": 1,
+    "orexpansion:pull": 0.9
+   },
+   "model": "orexpansion:item/weapon/sapphirite_ballista/pull_2"
+  },
+  {
+   "predicate": {
+    "orexpansion:pulling": 1,
+    "orexpansion:volley": 1
+   },
+   "model": "orexpansion:item/weapon/sapphirite_ballista/volley_0"
+  },
+  {
+   "predicate": {
+    "orexpansion:pulling": 1,
+    "orexpansion:pull": 0.65,
+    "orexpansion:volley": 1
+   },
+   "model": "orexpansion:item/weapon/sapphirite_ballista/volley_1"
+  },
+  {
+   "predicate": {
+    "orexpansion:pulling": 1,
+    "orexpansion:pull": 0.9,
+    "orexpansion:volley": 1
+   },
+   "model": "orexpansion:item/weapon/sapphirite_ballista/volley_2"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/magmarite_launcher/model_3d_cannon"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/magmarite_launcher/icon_cannon",
+    "layer1": "orexpansion:item/weapon/magmarite_launcher/icon_cannon_glow"
+   },
+   "loader": "forge:item_layers",
+   "forge_data": {
+    "layers": {
+     "1": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/magmarite_launcher/icon_cannon",
+    "layer1": "orexpansion:item/weapon/magmarite_launcher/icon_cannon_glow"
+   },
+   "loader": "forge:item_layers",
+   "forge_data": {
+    "layers": {
+     "1": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/magmarite_launcher/icon_cannon",
+    "layer1": "orexpansion:item/weapon/magmarite_launcher/icon_cannon_glow"
+   },
+   "loader": "forge:item_layers",
+   "forge_data": {
+    "layers": {
+     "1": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ }
+}

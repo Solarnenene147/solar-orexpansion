@@ -2,7 +2,7 @@ package com.orexpansion.item.weapon.celestiumgate;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.registry.ModSounds;
 

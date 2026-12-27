@@ -1,0 +1,143 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "builtin/entity",
+  "textures": {
+   "particle": "orexpansion:item/weapon/pyrochalcum_saw/icon_2d"
+  },
+  "display": {
+   "thirdperson_righthand": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "translation": [
+     0,
+     -1,
+     -5.5
+    ],
+    "scale": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "thirdperson_lefthand": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "translation": [
+     0,
+     -1,
+     -5.5
+    ],
+    "scale": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "firstperson_righthand": {
+    "rotation": [
+     2,
+     14,
+     0
+    ],
+    "translation": [
+     0,
+     2.5,
+     -1
+    ],
+    "scale": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "firstperson_lefthand": {
+    "rotation": [
+     2,
+     14,
+     0
+    ],
+    "translation": [
+     0,
+     2.5,
+     -1
+    ],
+    "scale": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "head": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "translation": [
+     0,
+     10,
+     0
+    ],
+    "scale": [
+     0.6,
+     0.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/pyrochalcum_saw/icon_2d"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/pyrochalcum_saw/icon_2d"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/pyrochalcum_saw/icon_2d"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:heat": 0.25
+   },
+   "model": "orexpansion:item/pyrochalcum_saw_heat1"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 0.5
+   },
+   "model": "orexpansion:item/pyrochalcum_saw_heat2"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 0.75
+   },
+   "model": "orexpansion:item/pyrochalcum_saw_heat3"
+  },
+  {
+   "predicate": {
+    "orexpansion:heat": 1.0
+   },
+   "model": "orexpansion:item/pyrochalcum_saw_heat4"
+  }
+ ]
+}

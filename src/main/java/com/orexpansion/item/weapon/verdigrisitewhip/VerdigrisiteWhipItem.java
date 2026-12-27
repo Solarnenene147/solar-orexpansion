@@ -1,7 +1,7 @@
 
 package com.orexpansion.item.weapon.verdigrisitewhip;
 
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 
 import java.util.List;
 
@@ -40,6 +40,34 @@ public class VerdigrisiteWhipItem extends Item {
         }
 
         return super.getDefaultAttributeModifiers(slot);
+    }
+
+    /** Đánh dấu trên item khi dây đang văng ra, để mọi nơi vẽ item (kể cả Punchy!) đều ẩn đầu dây. */
+    public static final String OUT_TAG = "WhipOut";
+
+    public static boolean isMarkedOut(ItemStack stack) {
+        return stack.hasTag() && stack.getTag().getBoolean(OUT_TAG);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity,
+                              int slot, boolean selected) {
+        // Dây bị mất (thoát game, unload chunk...) thì trả lại đầu dây
+        if (!level.isClientSide && isMarkedOut(stack)
+                && entity instanceof net.minecraft.world.entity.player.Player player
+                && !VerdigrisiteWhipEntity.isOut(player)) {
+            stack.removeTagKey(OUT_TAG);
+        }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
+
+    @Override
+    public boolean canContinueUsing(ItemStack oldStack, ItemStack newStack) {
+        return oldStack.is(newStack.getItem());
     }
 
     // Bow-like holding animation.

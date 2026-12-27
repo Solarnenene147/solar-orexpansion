@@ -2,7 +2,7 @@ package com.orexpansion.item.weapon.sunstonecannon;
 
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.network.CannonNetwork;
+import com.orexpansion.item.weapon.sunstonecannon.CannonNetwork;
 import com.orexpansion.registry.ModBlocks;
 import com.orexpansion.registry.ModEntities;
 import net.minecraft.core.BlockPos;

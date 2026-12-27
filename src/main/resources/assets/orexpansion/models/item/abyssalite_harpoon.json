@@ -1,0 +1,41 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/abyssalite_harpoon/model_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/abyssalite_harpoon/icon_2d"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/abyssalite_harpoon/icon_2d"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/abyssalite_harpoon/icon_2d"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:throwing": 1
+   },
+   "model": "orexpansion:item/weapon/abyssalite_harpoon/throwing"
+  },
+  {
+   "predicate": {
+    "orexpansion:thrown": 1
+   },
+   "model": "orexpansion:item/weapon/abyssalite_harpoon/thrown"
+  }
+ ]
+}

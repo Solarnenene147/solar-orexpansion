@@ -25,13 +25,26 @@ public class SeedEvents {
     private static final String SEED_KEY = "orexpansion:seeded";
     private static final String OWNER_KEY = "orexpansion:seed_owner";
     private static final String TIMER_KEY = "orexpansion:seed_timer";
+    private static final int DURATION = 200; // hạt tồn tại 10s
 
     static void attach(LivingEntity target, Entity owner) {
         CompoundTag data = target.getPersistentData();
-        if (data.getBoolean(SEED_KEY)) return; // không cộng dồn
+        // không cộng dồn: bắn trúng lại chỉ làm mới 10s, giữ nguyên nhịp đốt
+        if (!data.getBoolean(SEED_KEY)) data.putInt(TIMER_KEY, 0);
+        else data.putInt(TIMER_KEY, data.getInt(TIMER_KEY) % 20);
         data.putBoolean(SEED_KEY, true);
-        data.putInt(TIMER_KEY, 0);
         if (owner instanceof Player player) data.putUUID(OWNER_KEY, player.getUUID());
+    }
+
+    static boolean isSeeded(LivingEntity target) {
+        return target.getPersistentData().getBoolean(SEED_KEY);
+    }
+
+    static void detach(LivingEntity target) {
+        CompoundTag data = target.getPersistentData();
+        data.remove(SEED_KEY);
+        data.remove(TIMER_KEY);
+        data.remove(OWNER_KEY);
     }
 
     @SubscribeEvent
@@ -41,10 +54,9 @@ public class SeedEvents {
         CompoundTag data = target.getPersistentData();
         if (!data.getBoolean(SEED_KEY)) return;
 
-        int timer = data.getInt(TIMER_KEY) + 1;
-        data.putInt(TIMER_KEY, timer % 20);
-        if (timer < 20) return;
-
+        int timer = data.getInt(TIMER_KEY) + 1; // số tick đã bám
+        data.putInt(TIMER_KEY, timer);
+        if (timer % 20 != 0) return;
         // Tính công giết cho người bắn (XP, đồ rơi).
         if (data.hasUUID(OWNER_KEY)) {
             Player owner = level.getPlayerByUUID(data.getUUID(OWNER_KEY));
@@ -55,11 +67,10 @@ public class SeedEvents {
         target.invulnerableTime = 0;
         target.hurt(level.damageSources().magic(), DRAIN);
         target.invulnerableTime = invulnerable;
+        if (timer >= DURATION && target.isAlive()) detach(target); // hết 10s thì hạt biến mất
 
         level.sendParticles(ParticleTypes.CRIMSON_SPORE, target.getX(), target.getY(0.7), target.getZ(),
                 12, 0.3, 0.3, 0.3, 0);
-        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY(0.7), target.getZ(),
-                3, 0.3, 0.3, 0.3, 0);
     }
 
     @SubscribeEvent

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "E": {
+      "item": "orexpansion:echostone_ingot"
+    }
+  },
+  "pattern": [
+    " N ",
+    "GEG",
+    " G "
+  ],
+  "result": {
+    "item": "orexpansion:echostone_grenade",
+    "count": 4
+  }
+}

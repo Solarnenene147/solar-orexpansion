@@ -1106,9 +1106,10 @@
 	],
 	"display": {
 		"thirdperson_righthand": {
-			"rotation": [47.03, -8.59, 0],
-			"translation": [-0.64, -0.83, -2.02],
-			"scale": [0.9, 0.9, 0.9]
+			"translation": [0, -8.25, 0]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0, -8.25, 0]
 		},
 		"firstperson_righthand": {
 			"rotation": [15, 0, 0],

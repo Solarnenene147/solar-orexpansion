@@ -1,6 +1,7 @@
 
 package com.orexpansion.item.weapon.shattergemsatellites;
 
+import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
@@ -256,14 +257,11 @@ public class SatelliteSwarmEntity extends Entity {
 
         entityData.set(DEFENSE, !isDefense());
 
-        player.displayClientMessage(
-                Component.translatable(
+        WeaponMessage.show(player, "shattergem_satellites", Component.translatable(
                         isDefense()
                                 ? "message.orexpansion.satellites.defense"
                                 : "message.orexpansion.satellites.attack"
-                ),
-                true
-        );
+                ));
 
         sound(
                 ModSounds.SATELLITE_CHIME.get(),

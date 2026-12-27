@@ -1,7 +1,7 @@
 package com.orexpansion.item.weapon.electrumorbit;
 
 import com.orexpansion.registry.ModSounds;
-import com.orexpansion.effect.FrozenEvents;
+import com.orexpansion.item.weapon.electrumorbit.FrozenEvents;
 import com.orexpansion.registry.ModEntities;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -131,7 +131,6 @@ public class ElectrumRingEntity extends Entity {
         }
 
         setPos(position().add(step));
-        server.sendParticles(element().particle, getX(), getY(), getZ(), 2, 0.25, 0.05, 0.25, 0.0);
     }
 
     private void strike(ServerLevel level, Player owner, LivingEntity target) {

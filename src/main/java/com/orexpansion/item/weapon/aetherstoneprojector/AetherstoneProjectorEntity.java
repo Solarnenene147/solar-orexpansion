@@ -3,6 +3,7 @@ package com.orexpansion.item.weapon.aetherstoneprojector;
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.registry.ModParticles;
+import com.orexpansion.util.DeployedDevice;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
-public class AetherstoneProjectorEntity extends Entity {
+public class AetherstoneProjectorEntity extends DeployedDevice {
     private static final int LIFETIME = 600;          // 30 giây
     private static final double RADIUS = 24.0;        // bán kính phát hiện
     private static final float SPIN_SPEED = 6.0F;     // độ/tick (1 vòng = 3 giây)
@@ -48,17 +49,18 @@ public class AetherstoneProjectorEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (isDying()) return;
         if (level().isClientSide) {
             emitSignal();
             return;
         }
         if (!(level() instanceof ServerLevel level) || owner == null) return;
-        if (++age > LIFETIME) { discard(); return; }
+        if (++age > LIFETIME) { startDying(); return; }
 
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
         if (player != null && player.getPersistentData().hasUUID(AetherstoneProjectorItem.ACTIVE)
                 && !player.getPersistentData().getUUID(AetherstoneProjectorItem.ACTIVE).equals(getUUID())) {
-            discard();
+            startDying();
             return;
         }
 
@@ -104,14 +106,14 @@ public class AetherstoneProjectorEntity extends Entity {
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (!player.getUUID().equals(owner)) return InteractionResult.PASS;
+        if (isDying() || !player.getUUID().equals(owner)) return InteractionResult.PASS;
         if (!level().isClientSide) discard();
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
 
     @Override
-    public boolean isPickable() {
-        return true;
+    protected UUID ownerId() {
+        return owner;
     }
 
     public ItemStack getItem() {
@@ -126,12 +128,15 @@ public class AetherstoneProjectorEntity extends Entity {
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.hasUUID("Owner")) owner = tag.getUUID("Owner");
         age = tag.getInt("Age");
+        if (tag.contains("Health")) health = tag.getFloat("Health");
+        if (health <= 0) deathTime = 1;
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         if (owner != null) tag.putUUID("Owner", owner);
         tag.putInt("Age", age);
+        tag.putFloat("Health", health);
     }
 
     @Override

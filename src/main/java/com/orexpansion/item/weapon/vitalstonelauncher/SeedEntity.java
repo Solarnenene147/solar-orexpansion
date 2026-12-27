@@ -14,6 +14,8 @@ import net.minecraftforge.entity.PartEntity;
 
 public class SeedEntity extends ThrowableItemProjectile {
 
+    private static final float HIT_DAMAGE = 3.0F;
+
     public SeedEntity(EntityType<? extends SeedEntity> type, Level level) {
         super(type, level);
     }
@@ -32,7 +34,11 @@ public class SeedEntity extends ThrowableItemProjectile {
         var hit = result.getEntity() instanceof PartEntity<?> part ? part.getParent() : result.getEntity();
         if (!level().isClientSide && hit instanceof LivingEntity target
                 && !(target instanceof ArmorStand) && target != getOwner()) {
-            SeedEvents.attach(target, getOwner());
+            boolean seeded = SeedEvents.isSeeded(target);
+            SeedEvents.attach(target, getOwner()); // gắn trước, để chết vì phát này vẫn mọc cây
+            if (!target.hurt(damageSources().thrown(this, getOwner()), HIT_DAMAGE) && !seeded && target.isAlive()) {
+                SeedEvents.detach(target); // bị đỡ khiên hoặc miễn nhiễm thì hạt không bám
+            }
         }
     }
 

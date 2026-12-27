@@ -1,0 +1,47 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "orexpansion:item/weapon/magmarite_launcher/model_3d_idle"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/magmarite_launcher/icon_idle"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/magmarite_launcher/icon_idle"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/magmarite_launcher/icon_idle"
+   }
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:magma_form": 0.25
+   },
+   "model": "orexpansion:item/weapon/magmarite_launcher/blade"
+  },
+  {
+   "predicate": {
+    "orexpansion:magma_form": 0.5
+   },
+   "model": "orexpansion:item/weapon/magmarite_launcher/cannon"
+  },
+  {
+   "predicate": {
+    "orexpansion:magma_form": 0.75
+   },
+   "model": "orexpansion:item/weapon/magmarite_launcher/both"
+  }
+ ]
+}

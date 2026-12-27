@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "A": {
+   "item": "orexpansion:pyrochalcum_ingot"
+  },
+  "C": {
+   "item": "minecraft:copper_block"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  }
+ },
+ "pattern": [
+  " AN",
+  "CPA",
+  "AC "
+ ],
+ "result": {
+  "item": "orexpansion:pyrochalcum_saw"
+ }
+}

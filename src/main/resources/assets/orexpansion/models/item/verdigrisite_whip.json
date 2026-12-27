@@ -29,7 +29,7 @@
       "predicate": {
         "orexpansion:thrown": 1
       },
-      "model": "orexpansion:item/verdigrisite_whip_thrown"
+      "model": "orexpansion:item/weapon/verdigrisite_whip/thrown"
     }
   ]
 }

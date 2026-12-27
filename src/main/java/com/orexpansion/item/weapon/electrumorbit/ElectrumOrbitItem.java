@@ -1,9 +1,10 @@
 package com.orexpansion.item.weapon.electrumorbit;
 
+import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModEffects;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -95,17 +96,10 @@ public class ElectrumOrbitItem extends Item {
         Element element = miss ? Element.WIND : Element.of(level, hit.getBlockPos());
         stack.getOrCreateTag().putInt(ELEMENT, element.ordinal());
 
-        // Luồng hạt bay từ nguồn về người chơi
-        Vec3 from = miss ? eye.add(player.getLookAngle().scale(3)) : hit.getLocation();
-        Vec3 to = player.position().add(0, 1.0, 0);
-        for (int i = 0; i <= 16; i++) {
-            Vec3 p = from.lerp(to, i / 16.0);
-            level.sendParticles(element.particle, p.x, p.y, p.z, 2, 0.08, 0.08, 0.08, 0.01);
-        }
         level.playSound(null, player.blockPosition(), ModSounds.ORBIT_ABSORB.get(),
                 SoundSource.PLAYERS, 1.5F, 1.2F);
-        player.displayClientMessage(Component.translatable("element.orexpansion."
-                + element.name().toLowerCase(java.util.Locale.ROOT)).withStyle(element.color), true);
+        WeaponMessage.show(player, "electrum_orbit", Component.translatable("element.orexpansion."
+                + element.name().toLowerCase(java.util.Locale.ROOT)).withStyle(element.color));
     }
 
     /** Chuột phải: ném vòng. Có nguyên tố thì thành đòn đặc biệt và tiêu hao nguyên tố. */

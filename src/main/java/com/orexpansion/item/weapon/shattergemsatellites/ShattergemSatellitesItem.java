@@ -1,7 +1,7 @@
 
 package com.orexpansion.item.weapon.shattergemsatellites;
 
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;

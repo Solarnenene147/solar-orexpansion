@@ -2,9 +2,9 @@
 package com.orexpansion;
 
 import com.mojang.logging.LogUtils;
-import com.orexpansion.network.CannonNetwork;
-import com.orexpansion.network.RifleNetwork;
-import com.orexpansion.network.WhipNetwork;
+import com.orexpansion.item.weapon.sunstonecannon.CannonNetwork;
+import com.orexpansion.item.weapon.orichalcumrifle.RifleNetwork;
+import com.orexpansion.item.weapon.verdigrisitewhip.WhipNetwork;
 import com.orexpansion.registry.ModBlocks;
 import com.orexpansion.registry.ModCreativeTabs;
 import com.orexpansion.registry.ModEffects;
@@ -27,9 +27,20 @@ public class OrExpansion {
 
     public OrExpansion() {
         // Đăng ký mạng ngay khi mod khởi tạo
+        com.orexpansion.network.CooldownNetwork.register();
+        com.orexpansion.network.HudNetwork.register();
+        com.orexpansion.item.weapon.pyrochalcumsaw.SawNetwork.register();
         WhipNetwork.register();
+        com.orexpansion.item.weapon.abyssaliteharpoon.HarpoonNetwork.register();
         RifleNetwork.register();
         CannonNetwork.register();
+        com.orexpansion.item.weapon.sapphiriteballista.BallistaNetwork.register();
+        com.orexpansion.item.weapon.spiritgembell.BellNetwork.register();
+        com.orexpansion.item.weapon.astralitecompass.CompassNetwork.register();
+
+        com.orexpansion.item.weapon.magmaritelauncher.MagmaNetwork.register();
+
+        com.orexpansion.item.weapon.phantomitereaper.PhantomNetwork.register();
 
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "orexpansion:item/cobaltite_ingot"
+    "layer0": "orexpansion:item/ingot/cobaltite_ingot"
   }
 }

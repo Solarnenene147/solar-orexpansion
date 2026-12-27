@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "orexpansion:item/demon_seed"
+    "layer0": "orexpansion:item/material/demon_seed"
   }
 }

@@ -49,7 +49,6 @@ public class ResonanceNoteEntity extends ThrowableProjectile {
             // count = 0: tham số dx là màu của nốt nhạc
             server.sendParticles(ParticleTypes.NOTE, getX(), getY(), getZ(), 0,
                     (tickCount % 8) / 24.0 + 0.55, 0, 0, 1);
-            server.sendParticles(ParticleTypes.WAX_ON, getX(), getY(), getZ(), 2, 0.08, 0.08, 0.08, 0);
             if (tickCount >= LIFETIME) discard();
         }
     }

@@ -5,7 +5,7 @@ import com.orexpansion.registry.ModSounds;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 
 import java.util.List;
 

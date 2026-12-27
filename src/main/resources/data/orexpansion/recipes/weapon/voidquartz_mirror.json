@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "V": {
+      "item": "orexpansion:voidquartz_ingot"
+    }
+  },
+  "pattern": [
+    "LAL",
+    "AVA",
+    "LAL"
+  ],
+  "result": {
+    "item": "orexpansion:voidquartz_mirror"
+  }
+}

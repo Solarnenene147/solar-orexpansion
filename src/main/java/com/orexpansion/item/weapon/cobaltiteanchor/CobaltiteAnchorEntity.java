@@ -6,6 +6,7 @@ import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
 
 import java.util.List;
+import java.util.Optional;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -22,24 +23,27 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
 
     // ---- Tunable settings ----
-    public static final float SPEED = 0.8F;
+    public static final float SPEED = 2.0F;
     public static final int MAX_FLIGHT_TICKS = 300;
 
-    private static final float RETURN_SPEED = 2.6F;
-    private static final double MAX_RANGE = 30.0;
-    private static final double MAX_GRAVITY = 0.3;
+    private static final float RETURN_SPEED = 3.5F;
+    private static final double MAX_RANGE = 60.0;
+    private static final double MAX_GRAVITY = 0.04;
 
     private static final float HIT_DAMAGE = 6.0F;
     private static final double PULL_SPEED = 1.2;
     private static final double PULL_STOP_DISTANCE = 2.5;
-    private static final int PULL_MAX_TICKS = 40;
+    private static final int PULL_MAX_TICKS = 70;
     private static final int FINISH_COOLDOWN = 20;
     private static final double CATCH_DISTANCE = 1.5;
     private static final float HEAVY_HEALTH = 150.0F;
@@ -134,8 +138,9 @@ public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
 
                     Vec3 toOwner = ownerPos.subtract(position());
 
-                    if (toOwner.lengthSqr()
-                            < CATCH_DISTANCE * CATCH_DISTANCE) {
+                    // Bay nhanh: bắt lại khi chỉ còn cách một bước bay để không vượt qua chủ
+                    if (toOwner.length()
+                            < Math.max(CATCH_DISTANCE, RETURN_SPEED)) {
 
                         finish(owner);
                         return;
@@ -188,9 +193,18 @@ public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
     // ---- Target detection ----
     private LivingEntity findTarget(Player owner, Vec3 motion) {
 
+        // Đoạn đường bay trong tick này, dừng lại ở tường
+        Vec3 from = position().add(0, getBbHeight() * 0.5, 0);
+        Vec3 to = from.add(motion);
+        BlockHitResult wall = level().clip(new ClipContext(
+                from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        if (wall.getType() != HitResult.Type.MISS) {
+            to = wall.getLocation();
+        }
+
         List<LivingEntity> candidates = level().getEntitiesOfClass(
                 LivingEntity.class,
-                getBoundingBox().expandTowards(motion),
+                getBoundingBox().expandTowards(motion).inflate(0.5),
                 e -> e != owner
                         && e.isAlive()
                         && !e.isSpectator()
@@ -203,7 +217,12 @@ public class CobaltiteAnchorEntity extends ThrowableItemProjectile {
 
         for (LivingEntity e : candidates) {
 
-            double d = e.distanceToSqr(this);
+            // Hitbox neo chỉ cần chạm nhẹ hitbox mục tiêu
+            AABB box = e.getBoundingBox().inflate(getBbWidth() * 0.5);
+            Optional<Vec3> point = box.clip(from, to);
+            if (point.isEmpty() && !box.contains(from)) continue;
+
+            double d = from.distanceToSqr(point.orElse(from));
 
             if (d < bestDist) {
                 best = e;

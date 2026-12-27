@@ -2,7 +2,7 @@ package com.orexpansion.item.weapon.orichalcumrifle;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.network.RifleNetwork;
+import com.orexpansion.item.weapon.orichalcumrifle.RifleNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -82,6 +82,15 @@ public class FateRifleClient {
         if (player.getCooldowns().isOnCooldown(stack.getItem())) return;
         if (FateRifleItem.ammo(stack) > 0) shotTimer = FateRifleItem.SHOT_POSE_TICKS;
         RifleNetwork.send(RifleNetwork.FIRE);
+    }
+
+    /** Đang ngắm thì tay còn lại không dùng đồ (khiên, thức ăn...). */
+    @SubscribeEvent
+    public static void onOffhandUse(InputEvent.InteractionKeyMappingTriggered event) {
+        if (aiming && event.isUseItem() && event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+        }
     }
 
     @SubscribeEvent

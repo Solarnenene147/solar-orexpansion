@@ -2,265 +2,265 @@
   "gate_raise": {
     "subtitle": "subtitles.orexpansion.gate_raise",
     "sounds": [
-      "orexpansion:gate_raise"
+      "orexpansion:weapon/celestium_gate/gate_raise"
     ]
   },
   "gate_lower": {
     "subtitle": "subtitles.orexpansion.gate_lower",
     "sounds": [
-      "orexpansion:gate_lower"
+      "orexpansion:weapon/celestium_gate/gate_lower"
     ]
   },
   "gate_block": {
     "subtitle": "subtitles.orexpansion.gate_block",
     "sounds": [
-      "orexpansion:gate_block"
+      "orexpansion:weapon/celestium_gate/gate_block"
     ]
   },
   "gate_repel": {
     "subtitle": "subtitles.orexpansion.gate_repel",
     "sounds": [
-      "orexpansion:gate_repel"
+      "orexpansion:weapon/celestium_gate/gate_repel"
     ]
   },
   "gate_bash": {
     "subtitle": "subtitles.orexpansion.gate_bash",
     "sounds": [
-      "orexpansion:gate_bash"
+      "orexpansion:weapon/celestium_gate/gate_bash"
     ]
   },
   "maul_slam": {
     "subtitle": "subtitles.orexpansion.maul_slam",
     "sounds": [
-      "orexpansion:maul_slam"
+      "orexpansion:weapon/ferrumite_maul/maul_slam"
     ]
   },
   "disc_throw": {
     "subtitle": "subtitles.orexpansion.disc_throw",
     "sounds": [
-      "orexpansion:disc_throw"
+      "orexpansion:weapon/voltaite_disc/disc_throw"
     ]
   },
   "disc_return": {
     "subtitle": "subtitles.orexpansion.disc_return",
     "sounds": [
-      "orexpansion:disc_return"
+      "orexpansion:weapon/voltaite_disc/disc_return"
     ]
   },
   "disc_hit": {
     "subtitle": "subtitles.orexpansion.disc_hit",
     "sounds": [
-      "orexpansion:disc_hit"
+      "orexpansion:weapon/voltaite_disc/disc_hit"
     ]
   },
   "disc_shock": {
     "subtitle": "subtitles.orexpansion.disc_shock",
     "sounds": [
-      "orexpansion:disc_shock"
+      "orexpansion:weapon/voltaite_disc/disc_shock"
     ]
   },
   "gauntlet_grab": {
     "subtitle": "subtitles.orexpansion.gauntlet_grab",
     "sounds": [
-      "orexpansion:gauntlet_grab"
+      "orexpansion:weapon/magnetite_gauntlet/gauntlet_grab"
     ]
   },
   "gauntlet_throw": {
     "subtitle": "subtitles.orexpansion.gauntlet_throw",
     "sounds": [
-      "orexpansion:gauntlet_throw"
+      "orexpansion:weapon/magnetite_gauntlet/gauntlet_throw"
     ]
   },
   "gauntlet_slam": {
     "subtitle": "subtitles.orexpansion.gauntlet_slam",
     "sounds": [
-      "orexpansion:gauntlet_slam"
+      "orexpansion:weapon/magnetite_gauntlet/gauntlet_slam"
     ]
   },
   "lantern_place": {
     "subtitle": "subtitles.orexpansion.lantern_place",
     "sounds": [
-      "orexpansion:lantern_place"
+      "orexpansion:weapon/azurite_lantern/lantern_place"
     ]
   },
   "anchor_throw": {
     "subtitle": "subtitles.orexpansion.anchor_throw",
     "sounds": [
-      "orexpansion:anchor_throw"
+      "orexpansion:weapon/cobaltite_anchor/anchor_throw"
     ]
   },
   "anchor_tremor": {
     "subtitle": "subtitles.orexpansion.anchor_tremor",
     "sounds": [
-      "orexpansion:anchor_tremor"
+      "orexpansion:weapon/cobaltite_anchor/anchor_tremor"
     ]
   },
   "anchor_chain": {
     "subtitle": "subtitles.orexpansion.anchor_chain",
     "sounds": [
-      "orexpansion:anchor_chain"
+      "orexpansion:weapon/cobaltite_anchor/anchor_chain"
     ]
   },
   "anchor_break": {
     "subtitle": "subtitles.orexpansion.anchor_break",
     "sounds": [
-      "orexpansion:anchor_break"
+      "orexpansion:weapon/cobaltite_anchor/anchor_break"
     ]
   },
   "anchor_land": {
     "subtitle": "subtitles.orexpansion.anchor_land",
     "sounds": [
-      "orexpansion:anchor_land"
+      "orexpansion:weapon/cobaltite_anchor/anchor_land"
     ]
   },
   "projector_deploy": {
     "subtitle": "subtitles.orexpansion.projector_deploy",
     "sounds": [
-      "orexpansion:projector_deploy"
+      "orexpansion:weapon/aetherstone_projector/projector_deploy"
     ]
   },
   "projector_pulse": {
     "subtitle": "subtitles.orexpansion.projector_pulse",
     "sounds": [
-      "orexpansion:projector_pulse"
+      "orexpansion:weapon/aetherstone_projector/projector_pulse"
     ]
   },
   "whip_crack": {
     "subtitle": "subtitles.orexpansion.whip_crack",
     "sounds": [
-      "orexpansion:whip_crack"
+      "orexpansion:weapon/verdigrisite_whip/whip_crack"
     ]
   },
   "whip_hook": {
     "subtitle": "subtitles.orexpansion.whip_hook",
     "sounds": [
-      "orexpansion:whip_hook"
+      "orexpansion:weapon/verdigrisite_whip/whip_hook"
     ]
   },
   "claw_crit": {
     "subtitle": "subtitles.orexpansion.claw_crit",
     "sounds": [
-      "orexpansion:claw_crit"
+      "orexpansion:weapon/malachite_claw/claw_crit"
     ]
   },
   "seed_load": {
     "subtitle": "subtitles.orexpansion.seed_load",
     "sounds": [
-      "orexpansion:seed_load"
+      "orexpansion:weapon/vitalstone_seed_launcher/seed_load"
     ]
   },
   "seed_shoot": {
     "subtitle": "subtitles.orexpansion.seed_shoot",
     "sounds": [
-      "orexpansion:seed_shoot"
+      "orexpansion:weapon/vitalstone_seed_launcher/seed_shoot"
     ]
   },
   "satellite_chime": {
     "subtitle": "subtitles.orexpansion.satellite_chime",
     "sounds": [
-      "orexpansion:satellite_chime"
+      "orexpansion:weapon/shattergem_satellites/satellite_chime"
     ]
   },
   "satellite_hit": {
     "subtitle": "subtitles.orexpansion.satellite_hit",
     "sounds": [
-      "orexpansion:satellite_hit"
+      "orexpansion:weapon/shattergem_satellites/satellite_hit"
     ]
   },
   "satellite_block": {
     "subtitle": "subtitles.orexpansion.satellite_block",
     "sounds": [
-      "orexpansion:satellite_block"
+      "orexpansion:weapon/shattergem_satellites/satellite_block"
     ]
   },
   "satellite_break": {
     "subtitle": "subtitles.orexpansion.satellite_break",
     "sounds": [
-      "orexpansion:satellite_break"
+      "orexpansion:weapon/shattergem_satellites/satellite_break"
     ]
   },
   "rifle_fire": {
     "subtitle": "subtitles.orexpansion.rifle_fire",
     "sounds": [
-      "orexpansion:rifle_fire"
+      "orexpansion:weapon/orichalcum_fate_rifle/rifle_fire"
     ]
   },
   "rifle_reload": {
     "subtitle": "subtitles.orexpansion.rifle_reload",
     "sounds": [
-      "orexpansion:rifle_reload"
+      "orexpansion:weapon/orichalcum_fate_rifle/rifle_reload"
     ]
   },
   "orbit_absorb": {
     "subtitle": "subtitles.orexpansion.orbit_absorb",
     "sounds": [
-      "orexpansion:orbit_absorb"
+      "orexpansion:weapon/electrum_orbit/orbit_absorb"
     ]
   },
   "orbit_throw": {
     "subtitle": "subtitles.orexpansion.orbit_throw",
     "sounds": [
-      "orexpansion:orbit_throw"
+      "orexpansion:weapon/electrum_orbit/orbit_throw"
     ]
   },
   "orbit_catch": {
     "subtitle": "subtitles.orexpansion.orbit_catch",
     "sounds": [
-      "orexpansion:orbit_catch"
+      "orexpansion:weapon/electrum_orbit/orbit_catch"
     ]
   },
   "ice_freeze": {
     "subtitle": "subtitles.orexpansion.ice_freeze",
     "sounds": [
-      "orexpansion:ice_freeze"
+      "orexpansion:common/ice_freeze"
     ]
   },
   "ice_shatter": {
     "subtitle": "subtitles.orexpansion.ice_shatter",
     "sounds": [
-      "orexpansion:ice_shatter"
+      "orexpansion:common/ice_shatter"
     ]
   },
   "cannon_beam": {
     "subtitle": "subtitles.orexpansion.cannon_beam",
     "sounds": [
-      "orexpansion:cannon_beam"
+      "orexpansion:weapon/sunstone_cannon/cannon_beam"
     ]
   },
   "cannon_charge": {
     "subtitle": "subtitles.orexpansion.cannon_charge",
     "sounds": [
-      "orexpansion:cannon_charge"
+      "orexpansion:weapon/sunstone_cannon/cannon_charge"
     ]
   },
   "cannon_ready": {
     "subtitle": "subtitles.orexpansion.cannon_ready",
     "sounds": [
-      "orexpansion:cannon_ready"
+      "orexpansion:weapon/sunstone_cannon/cannon_ready"
     ]
   },
   "blaster_shoot": {
     "subtitle": "subtitles.orexpansion.blaster_shoot",
     "sounds": [
-      "orexpansion:blaster_shoot"
+      "orexpansion:weapon/resonacopper_blaster/blaster_shoot"
     ]
   },
   "blaster_bounce": {
     "subtitle": "subtitles.orexpansion.blaster_bounce",
     "sounds": [
-      "orexpansion:blaster_bounce"
+      "orexpansion:weapon/resonacopper_blaster/blaster_bounce"
     ]
   },
   "blaster_charge": {
     "subtitle": "subtitles.orexpansion.blaster_charge",
     "sounds": [
-      "orexpansion:blaster_charge"
+      "orexpansion:weapon/resonacopper_blaster/blaster_charge"
     ]
   },
   "blaster_wave": {
     "subtitle": "subtitles.orexpansion.blaster_wave",
     "sounds": [
-      "orexpansion:blaster_wave"
+      "orexpansion:weapon/resonacopper_blaster/blaster_wave"
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "orexpansion:item/resonacopper_ingot"
+    "layer0": "orexpansion:item/ingot/resonacopper_ingot"
   }
 }

@@ -1,6 +1,7 @@
 package com.orexpansion.item.weapon.azuritelantern;
 
 import com.orexpansion.registry.ModItems;
+import com.orexpansion.util.DeployedDevice;
 import java.util.*;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkHooks;
 import org.joml.Vector3f;
 
-public class AzuriteLanternEntity extends Entity implements ItemSupplier {
+public class AzuriteLanternEntity extends DeployedDevice implements ItemSupplier {
     private static final double RADIUS = 8.0;
     private static final int LIFETIME = 600; // 30 giây
     private static final UUID SLOW_ID = UUID.fromString("6f1d2b8e-3c44-4a57-9d0e-2a7b5c1e9f31");
@@ -41,12 +42,13 @@ public class AzuriteLanternEntity extends Entity implements ItemSupplier {
     @Override
     public void tick() {
         super.tick();
+        if (isDying()) { clearSlow(); return; }
         if (!(level() instanceof ServerLevel level) || owner == null) return;
-        if (++age > LIFETIME) { discard(); return; }
+        if (++age > LIFETIME) { startDying(); return; }
 
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
         if (player == null) { clearSlow(); return; }
-        if (!getUUID().equals(AzuriteLanternItem.activeLantern(player))) { discard(); return; }
+        if (!getUUID().equals(AzuriteLanternItem.activeLantern(player))) { startDying(); return; }
 
         Set<LivingEntity> now = new HashSet<>(level.getEntitiesOfClass(LivingEntity.class,
                 getBoundingBox().inflate(RADIUS),
@@ -108,14 +110,14 @@ public class AzuriteLanternEntity extends Entity implements ItemSupplier {
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (!player.getUUID().equals(owner)) return InteractionResult.PASS;
+        if (isDying() || !player.getUUID().equals(owner)) return InteractionResult.PASS;
         if (!level().isClientSide) discard();
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
 
     @Override
-    public boolean isPickable() {
-        return true;
+    protected UUID ownerId() {
+        return owner;
     }
 
     @Override
@@ -131,12 +133,15 @@ public class AzuriteLanternEntity extends Entity implements ItemSupplier {
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.hasUUID("Owner")) owner = tag.getUUID("Owner");
         age = tag.getInt("Age");
+        if (tag.contains("Health")) health = tag.getFloat("Health");
+        if (health <= 0) deathTime = 1;
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         if (owner != null) tag.putUUID("Owner", owner);
         tag.putInt("Age", age);
+        tag.putFloat("Health", health);
     }
 
     @Override

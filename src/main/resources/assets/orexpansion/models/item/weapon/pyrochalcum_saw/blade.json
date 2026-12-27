@@ -1,0 +1,44 @@
+{
+ "texture_size": [
+  32,
+  32
+ ],
+ "textures": {
+  "particle": "orexpansion:item/weapon/pyrochalcum_saw/blade",
+  "t": "orexpansion:item/weapon/pyrochalcum_saw/blade"
+ },
+ "elements": [
+  {
+   "from": [
+    8,
+    -1,
+    -11
+   ],
+   "to": [
+    8,
+    17,
+    7
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

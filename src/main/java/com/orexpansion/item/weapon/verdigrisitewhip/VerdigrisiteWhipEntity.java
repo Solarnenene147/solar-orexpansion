@@ -136,6 +136,20 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
         ).isEmpty();
     }
 
+    /** Dây thu về xong: bỏ đánh dấu để đầu dây hiện lại. */
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        if (!level().isClientSide && getOwner() instanceof Player player) {
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                ItemStack stack = player.getInventory().getItem(i);
+                if (stack.is(ModItems.VERDIGRISITE_WHIP.get())) {
+                    stack.removeTagKey(VerdigrisiteWhipItem.OUT_TAG);
+                }
+            }
+        }
+        super.remove(reason);
+    }
+
     // ==============================
     // ENTITY COLLISION
     // ==============================
@@ -164,6 +178,11 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
                 // Đổi sang item khác thì tự thu dây về
                 if (!owner.getMainHandItem().is(ModItems.VERDIGRISITE_WHIP.get())) {
                     state = State.RETURNING;
+                }
+
+                ItemStack held = owner.getMainHandItem();
+                if (held.is(ModItems.VERDIGRISITE_WHIP.get()) && !VerdigrisiteWhipItem.isMarkedOut(held)) {
+                    held.getOrCreateTag().putBoolean(VerdigrisiteWhipItem.OUT_TAG, true);
                 }
 
                 if (state == State.OUT) tickOut(owner);
@@ -239,17 +258,6 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
 
         if (level() instanceof ServerLevel server) {
 
-            server.sendParticles(
-                    ParticleTypes.HAPPY_VILLAGER,
-                    getX(),
-                    getY(),
-                    getZ(),
-                    1,
-                    0.05,
-                    0.05,
-                    0.05,
-                    0.0
-            );
         }
 
         // Only lash mode can hit creatures.
@@ -341,17 +349,6 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
 
         if (level() instanceof ServerLevel server) {
 
-            server.sendParticles(
-                    ParticleTypes.HAPPY_VILLAGER,
-                    target.getX(),
-                    target.getY() + target.getBbHeight() * 0.5,
-                    target.getZ(),
-                    10,
-                    0.3,
-                    0.3,
-                    0.3,
-                    0.1
-            );
         }
     }
 

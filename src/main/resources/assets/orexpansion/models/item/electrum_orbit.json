@@ -27,9 +27,15 @@
   "overrides": [
     {
       "predicate": {
+        "orexpansion:first_person": 1
+      },
+      "model": "orexpansion:item/weapon/electrum_orbit/fp"
+    },
+    {
+      "predicate": {
         "orexpansion:thrown": 1
       },
-      "model": "orexpansion:item/electrum_orbit_thrown"
+      "model": "orexpansion:item/weapon/electrum_orbit/thrown"
     }
   ]
 }

@@ -2,7 +2,7 @@ package com.orexpansion.item.weapon.malachiteclaw;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.orexpansion.item.GradientText;
+import com.orexpansion.util.GradientText;
 
 import java.util.List;
 import javax.annotation.Nullable;
