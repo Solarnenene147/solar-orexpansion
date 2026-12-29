@@ -68,6 +68,13 @@ public final class ScepterPower {
 
     static void toggleMark(ServerPlayer owner, LivingEntity target) {
         ListTag list = marks(owner);
+        if (target == owner) {
+            // Người cầm tự động được đánh dấu (không tính vào số dấu); ném đi là mất.
+            list.remove(StringTag.valueOf(owner.getStringUUID()));
+            data(owner).put(MARKS, list);
+            message(owner, "You are always marked while holding the Scepter");
+            return;
+        }
         StringTag id = StringTag.valueOf(target.getStringUUID());
         boolean removed = list.remove(id);
         if (!removed) {
@@ -89,11 +96,7 @@ public final class ScepterPower {
         ListTag list = marks(player);
         var targets = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(RADIUS),
                 e -> e.isAlive() && e.distanceToSqr(player) <= RADIUS * RADIUS
-                        && list.contains(StringTag.valueOf(e.getStringUUID())));
-        if (targets.isEmpty()) {
-            message(player, "No marked ally in range");
-            return;
-        }
+                        && (e == player || list.contains(StringTag.valueOf(e.getStringUUID()))));
         for (LivingEntity target : targets) {
             target.heal(target.getMaxHealth() * HEAL);
             target.getPersistentData().putLong(END, level.getGameTime() + BUFF_TICKS);
@@ -117,6 +120,17 @@ public final class ScepterPower {
         if (player instanceof ServerPlayer server) toggleMark(server, target);
         event.setCancellationResult(InteractionResult.sidedSuccess(player.level().isClientSide));
         event.setCanceled(true);
+    }
+
+    /** Ném cây trượng đi thì mất dấu của chính người ném (và buff đang có từ trượng). */
+    @SubscribeEvent
+    public static void onToss(net.minecraftforge.event.entity.item.ItemTossEvent event) {
+        if (!event.getEntity().getItem().is(ModItems.IMPERIALITE_SCEPTER.get())
+                || !(event.getPlayer() instanceof ServerPlayer owner)) return;
+        ListTag list = marks(owner);
+        list.remove(StringTag.valueOf(owner.getStringUUID()));
+        data(owner).put(MARKS, list);
+        owner.getPersistentData().remove(END);
     }
 
     @SubscribeEvent

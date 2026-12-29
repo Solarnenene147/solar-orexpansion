@@ -9,7 +9,11 @@ import com.orexpansion.OrExpansion;
 
 import java.util.List;
 
+import com.orexpansion.registry.ModSounds;
 import net.minecraft.client.Minecraft;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraftforge.event.TickEvent;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.language.I18n;
@@ -162,6 +166,32 @@ public class CompassClient {
             RenderSystem.depthMask(true);
             RenderSystem.disableBlend();
         }
+    }
+
+    private static int lastWheel = -1;
+
+    /** Âm thanh cho người đang chọn: mở vòng, mỗi lần sang chòm sao khác. */
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.isPaused() || !choosing(player)) {
+            lastWheel = -1;
+            return;
+        }
+        int wheel = AstraliteCompassItem.wheelIndex(player.getUseItem(), player.getTicksUsingItem());
+        if (lastWheel == -1) {
+            ui(mc, ModSounds.COMPASS_OPEN.get(), 1.0F, 0.6F);
+        } else if (wheel != lastWheel) {
+            // càng đi xa trên vòng, cao độ nhích lên nhẹ cho đỡ đơn điệu
+            ui(mc, ModSounds.COMPASS_TICK.get(), 0.9F + (wheel % 4) * 0.06F, 0.5F);
+        }
+        lastWheel = wheel;
+    }
+
+    private static void ui(Minecraft mc, SoundEvent sound, float pitch, float volume) {
+        mc.player.playSound(sound, volume, pitch);
     }
 
     private static boolean choosing(Player player) {

@@ -13,6 +13,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -34,15 +36,16 @@ public class VoidquartzMirrorEvents {
     // ---- Chỉ số (sửa ở đây) ----
     private static final int   COOLDOWN = 25 * 20;          // 25 giây
     private static final int   COOLDOWN_REFUND = 8;         // 0.4 giây
-    private static final int   EMPOWER_TIME = 5 * 20;       // 5 giây sau khi hoán đổi
-    private static final float EMPOWER_BONUS = 1.5F;        // +1.5 sát thương
+    private static final float EMPOWER_MULT = 1.5F;         // đòn kế tiếp sau hoán đổi: x1.5 sát thương
+    private static final int   EMPOWER_SLOW_TICKS = 5 * 20; // và làm chậm 5 giây
+    private static final int   EMPOWER_SLOW_LEVEL = 2;      // Slowness III
     private static final float EXECUTE = 0.10F;
     private static final float EXECUTE_EMPOWERED = 0.25F;
     private static final int   MAX_BONUS_HEALTH = 10;       // 5 tim
     private static final int   XP_REWARD = 3;
 
     private static final String COOLDOWN_KEY = "orexpansion:mirror_ready_at";
-    private static final String EMPOWER_KEY = "orexpansion:mirror_empowered_until";
+    private static final String EMPOWER_KEY = "orexpansion:mirror_empowered";
     private static final String HEALTH_KEY = "orexpansion:mirror_bonus_health";
     private static final String MARK_KEY = "orexpansion:mirror_absorbed_by";
     private static final UUID HEALTH_UUID = UUID.fromString("6f1c3b8e-52d4-4a8f-9c1e-7b2a9d4e0f31");
@@ -72,11 +75,11 @@ public class VoidquartzMirrorEvents {
 
     static void onSwapped(ServerPlayer player) {
         setCooldown(player, COOLDOWN);
-        player.getPersistentData().putLong(EMPOWER_KEY, player.level().getGameTime() + EMPOWER_TIME);
+        player.getPersistentData().putBoolean(EMPOWER_KEY, true); // chỉ 1 đòn đánh kế tiếp
     }
 
     private static boolean empowered(Player player) {
-        return player.level().getGameTime() < player.getPersistentData().getLong(EMPOWER_KEY);
+        return player.getPersistentData().getBoolean(EMPOWER_KEY);
     }
 
     /** Người chơi nếu đây là đòn đánh thường bằng gương, ngược lại null. */
@@ -98,7 +101,9 @@ public class VoidquartzMirrorEvents {
     public static void onHurt(LivingHurtEvent event) {
         Player player = mirrorAttacker(event.getSource());
         if (player != null && empowered(player)) {
-            event.setAmount(event.getAmount() + EMPOWER_BONUS);
+            event.setAmount(event.getAmount() * EMPOWER_MULT);
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                    EMPOWER_SLOW_TICKS, EMPOWER_SLOW_LEVEL), player);
         }
     }
 
@@ -108,9 +113,12 @@ public class VoidquartzMirrorEvents {
         LivingEntity target = event.getEntity();
         target.getPersistentData().remove(MARK_KEY);
         Player player = mirrorAttacker(event.getSource());
-        if (player == null || event.getAmount() <= 0 || !isEnemy(target, player)) return;
+        if (player == null || event.getAmount() <= 0) return;
+        boolean empoweredHit = empowered(player);
+        if (empoweredHit) player.getPersistentData().remove(EMPOWER_KEY); // dùng hết đòn cường hóa
+        if (!isEnemy(target, player)) return;
 
-        float threshold = target.getMaxHealth() * (empowered(player) ? EXECUTE_EMPOWERED : EXECUTE);
+        float threshold = target.getMaxHealth() * (empoweredHit ? EXECUTE_EMPOWERED : EXECUTE);
         if (target.getHealth() - event.getAmount() < threshold) {
             event.setAmount(Math.max(event.getAmount(), target.getHealth() + 1.0F));
             target.getPersistentData().putUUID(MARK_KEY, player.getUUID());

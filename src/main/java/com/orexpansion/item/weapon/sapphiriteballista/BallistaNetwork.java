@@ -1,6 +1,5 @@
 package com.orexpansion.item.weapon.sapphiriteballista;
 
-import com.orexpansion.item.weapon.sapphiriteballista.SapphiriteBallistaItem;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;

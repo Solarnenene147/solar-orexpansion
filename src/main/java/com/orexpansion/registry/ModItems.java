@@ -100,7 +100,6 @@ public class ModItems {
                     return GradientText.name(stack);
                 }
             });
-            
 
     public static final RegistryObject<Item> AZURITE_LANTERN =
             weapon("azurite_lantern", () -> new AzuriteLanternItem(new Item.Properties().stacksTo(1)));
@@ -142,7 +141,11 @@ public class ModItems {
             weapon("sunstone_cannon", () -> new SunstoneCannonItem(new Item.Properties().durability(100)));
 
     public static final RegistryObject<Item> CELESTIUM_GATE =
-            weapon("celestium_gate", () -> new CelestiumGateItem(new Item.Properties().durability(350)));
+            weapon("celestium_gate", () -> new CelestiumGateItem(new Item.Properties().durability(600)));
+
+    public static final RegistryObject<Item> IMPERIALITE_SCEPTER =
+            weapon("imperialite_scepter", () -> new com.orexpansion.item.weapon.imperialitescepter.ImperialiteScepterItem(
+                    new Item.Properties().durability(1561)));
 
     public static final RegistryObject<Item> RESONACOPPER_BLASTER =
             weapon("resonacopper_blaster", () -> new ResonacopperBlasterItem(new Item.Properties().durability(250)));
@@ -171,7 +174,7 @@ public class ModItems {
             weapon("mithril_thousands_blades", () -> new MithrilBladesItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> HYPERIONITE_RAILGUN =
-            weapon("hyperionite_railgun", () -> new RailgunItem(new Item.Properties().durability(150)));
+            weapon("hyperionite_railgun", () -> new RailgunItem(new Item.Properties().durability(400)));
 
     public static final RegistryObject<Item> SAPPHIRITE_BALLISTA =
             weapon("sapphirite_ballista", () -> new com.orexpansion.item.weapon.sapphiriteballista.SapphiriteBallistaItem(
@@ -205,20 +208,16 @@ public class ModItems {
             weapon("abyssalite_harpoon", () -> new com.orexpansion.item.weapon.abyssaliteharpoon.AbyssaliteHarpoonItem(
                     new Item.Properties().durability(2031).fireResistant()));
 
-    public static final RegistryObject<Item> PHANTOMITE_REAPER =
-            weapon("phantomite_reaper", () -> new com.orexpansion.item.weapon.phantomitereaper.PhantomiteReaperItem(
+    public static final RegistryObject<Item> BLIGHTITE_SWARM =
+            weapon("blightite_swarm", () -> new com.orexpansion.item.weapon.blightiteswarm.BlightiteSwarmItem(
                     new Item.Properties().durability(2031).fireResistant()));
 
     public static final RegistryObject<Item> CHRONIUM_REQUIEM =
             weapon("chronium_requiem", () -> new com.orexpansion.item.weapon.chroniumrequiem.ChroniumRequiemItem(
                     new Item.Properties().durability(2031).fireResistant()));
 
-    public static final RegistryObject<Item> IMPERIALITE_SCEPTER =
-            weapon("imperialite_scepter", () -> new com.orexpansion.item.weapon.imperialitescepter.ImperialiteScepterItem(
-                    new Item.Properties().durability(1561)));
-
-    public static final RegistryObject<Item> BLIGHTITE_SWARM =
-            weapon("blightite_swarm", () -> new com.orexpansion.item.weapon.blightiteswarm.BlightiteSwarmItem(
+    public static final RegistryObject<Item> PHANTOMITE_REAPER =
+            weapon("phantomite_reaper", () -> new com.orexpansion.item.weapon.phantomitereaper.PhantomiteReaperItem(
                     new Item.Properties().durability(2031).fireResistant()));
 
     public static final RegistryObject<Item> DIAMOND_STRING =
@@ -227,6 +226,21 @@ public class ModItems {
     public static final RegistryObject<Item> SINGULARIUM_EXCALIBUR =
             weapon("singularium_excalibur", () -> new com.orexpansion.item.weapon.singulariumexcalibur.ExcaliburItem(
                     new Item.Properties().durability(2031).fireResistant()));
+
+    // ---- Bàn đúc ----
+    public static final RegistryObject<Item> WEAPON_TEMPLATE =
+            ITEMS.register("weapon_template", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> FUSION_TABLE =
+            ITEMS.register("fusion_table", () -> new net.minecraft.world.item.BlockItem(
+                    ModBlocks.FUSION_TABLE.get(), new Item.Properties()) {
+                @Override
+                public Component getName(ItemStack stack) {
+                    return getBlock().getName();
+                }
+            });
+    public static final RegistryObject<Item> WEAPON_FORGE =
+            ITEMS.register("weapon_forge", () -> new net.minecraft.world.item.BlockItem(
+                    ModBlocks.WEAPON_FORGE.get(), new Item.Properties()));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

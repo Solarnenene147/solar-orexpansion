@@ -1,5 +1,9 @@
 {
  "itemSpecific": {
+    "orexpansion:abyssalite_harpoon": {
+      "kind": "TRIDENT",
+      "armKind": "TRIDENT"
+    },
   "orexpansion:sapphirite_ballista": {
    "kind": "BOW"
   },

@@ -39,6 +39,9 @@ public class ModCreativeTabs {
                         output.accept(ModItems.VITAL_FRUIT.get());
                         output.accept(ModItems.FATE_BULLET.get());
                         output.accept(ModItems.DIAMOND_STRING.get());
+                        output.accept(ModItems.WEAPON_TEMPLATE.get());
+                        output.accept(ModItems.FUSION_TABLE.get());
+                        output.accept(ModItems.WEAPON_FORGE.get());
                     })
                     .build());
 }

@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.magmaritelauncher;
 
+import net.minecraftforge.fml.ModList;
 import com.orexpansion.OrExpansion;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -30,7 +31,7 @@ public class MagmaEvents {
     private static final float SWEEP_DAMAGE = 9.0F;
     private static final double SWEEP_RADIUS = 3.0;
     private static final int BURN_TICKS = 200;          // 10s
-    private static final float BURN_PER_SECOND = 0.025F; // tổng 25% máu tối đa
+    private static final float BURN_PER_SECOND = 0.015F; // tổng 15% máu tối đa
 
     private static final ResourceKey<DamageType> BURN_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE,
             new ResourceLocation(OrExpansion.MOD_ID, "magmarite_burn"));
@@ -58,6 +59,8 @@ public class MagmaEvents {
     }
 
     static void sweep(Player player, LivingEntity main) {
+        // Better Combat đã tự đánh nhiều mục tiêu, không quét thêm.
+        if (ModList.get().isLoaded("bettercombat")) return;
         ServerLevel level = (ServerLevel) player.level();
         Vec3 look = Vec3.directionFromRotation(0, player.getYRot());
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
@@ -89,7 +92,6 @@ public class MagmaEvents {
         if (left % 4 == 0) {
             level.sendParticles(ParticleTypes.FLAME, e.getX(), e.getY(0.5), e.getZ(), 4,
                     e.getBbWidth() * 0.4, e.getBbHeight() * 0.3, e.getBbWidth() * 0.4, 0.01);
-            level.sendParticles(ParticleTypes.SMOKE, e.getX(), e.getY(0.7), e.getZ(), 2, 0.2, 0.3, 0.2, 0.01);
         }
         if (left % 20 == 0) {
             DamageSource source = new DamageSource(level.registryAccess()

@@ -1,7 +1,6 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
 import com.orexpansion.util.WeaponMessage;
-import com.orexpansion.item.weapon.spiritgembell.BellNetwork;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.railgun;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.util.Cooldowns;
 import com.orexpansion.util.CooldownBypass;
@@ -61,12 +62,12 @@ public class RailgunItem extends Item implements CooldownBypass {
             }
             stack.getOrCreateTag().putBoolean(CHARGING, true);
             player.startUsingItem(hand);
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
 
         if (player instanceof ServerPlayer shooter) fireNormal(shooter, stack, hand);
         player.getCooldowns().addCooldown(this, SHOT_COOLDOWN);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     private void fireNormal(ServerPlayer shooter, ItemStack stack, InteractionHand hand) {

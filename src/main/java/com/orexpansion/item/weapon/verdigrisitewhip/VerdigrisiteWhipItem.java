@@ -1,6 +1,7 @@
 
 package com.orexpansion.item.weapon.verdigrisitewhip;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 
 import java.util.List;
@@ -94,7 +95,7 @@ public class VerdigrisiteWhipItem extends Item {
 
         player.startUsingItem(hand);
 
-        return net.minecraft.world.InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override

@@ -2,7 +2,6 @@ package com.orexpansion.item.weapon.spiritgembell;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.spiritgembell.BellNetwork;
 
 import java.util.HashSet;
 import java.util.Set;

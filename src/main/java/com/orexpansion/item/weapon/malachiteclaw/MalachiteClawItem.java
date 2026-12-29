@@ -1,5 +1,7 @@
 package com.orexpansion.item.weapon.malachiteclaw;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.util.GradientText;
@@ -24,7 +26,7 @@ import net.minecraft.world.level.Level;
 public class MalachiteClawItem extends Item {
 
     // ---- Chỉ số (sửa ở đây) ----
-    private static final double DAMAGE = 2.0;
+    private static final double DAMAGE = 3.0;
     private static final double SPEED  = 2.5;
 
     static final String CHARGED_TAG = "Charged";
@@ -76,6 +78,8 @@ public class MalachiteClawItem extends Item {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.hurtAndBreak(1, attacker, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        target.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 1.7F);
         return true;
     }
 

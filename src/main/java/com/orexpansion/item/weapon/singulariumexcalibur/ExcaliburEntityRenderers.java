@@ -24,7 +24,8 @@ public final class ExcaliburEntityRenderers {
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.LIGHT_SHOT.get(), Shot::new);
+        event.registerEntityRenderer(ModEntities.LIGHT_SHOT.get(), context -> new com.orexpansion.client.mesh.MeshProjectileRenderer<>(context,
+                        e -> com.orexpansion.client.mesh.ProjectileMeshes.LIGHT_SHOT, 22F, 1.0F));
         event.registerEntityRenderer(ModEntities.RIFT.get(), Rift::new);
         event.registerEntityRenderer(ModEntities.VOID_SUMMON.get(), Summon::new);
     }
@@ -32,24 +33,6 @@ public final class ExcaliburEntityRenderers {
     @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
         ExcaliburRenderer.ALL.forEach(event::register);
-    }
-
-    static class Shot extends EntityRenderer<LightShotEntity> {
-        Shot(EntityRendererProvider.Context context) { super(context); }
-
-        @Override
-        public void render(LightShotEntity e, float yaw, float partial, PoseStack pose,
-                           MultiBufferSource buffers, int light) {
-            pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees((e.tickCount + partial) * 25));
-            pose.mulPose(Axis.XP.rotationDegrees((e.tickCount + partial) * 17));
-            GlowBox.draw(pose, buffers, -1.5F, -1.5F, -1.5F, 1.5F, 1.5F, 1.5F, 0.9F, 1.0F, 1.0F, 0.9F);
-            GlowBox.draw(pose, buffers, -3, -3, -3, 3, 3, 3, 0.2F, 0.8F, 1.0F, 0.3F);
-            pose.popPose();
-        }
-
-        @Override
-        public ResourceLocation getTextureLocation(LightShotEntity e) { return SolidBox.WHITE; }
     }
 
     static class Rift extends EntityRenderer<RiftEntity> {

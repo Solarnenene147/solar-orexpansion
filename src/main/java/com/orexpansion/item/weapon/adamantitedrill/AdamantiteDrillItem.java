@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.adamantitedrill;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModItems;
 
@@ -62,10 +63,10 @@ public class AdamantiteDrillItem extends PickaxeItem {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isSecondaryUseActive()) {
             AdamantiteDrillEvents.startDash(level, player, stack);
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override

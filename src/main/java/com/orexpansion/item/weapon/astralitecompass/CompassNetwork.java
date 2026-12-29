@@ -1,6 +1,8 @@
 package com.orexpansion.item.weapon.astralitecompass;
 
 import com.orexpansion.OrExpansion;
+import com.orexpansion.registry.ModSounds;
+import net.minecraft.sounds.SoundSource;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -61,6 +63,8 @@ public class CompassNetwork {
                     if (!AstraliteCompassItem.armed(stack)
                             && !player.getCooldowns().isOnCooldown(stack.getItem())) {
                         AstraliteCompassItem.select(stack, msg.index());
+                        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                                ModSounds.COMPASS_LOCK.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
                     }
                     return;
                 }

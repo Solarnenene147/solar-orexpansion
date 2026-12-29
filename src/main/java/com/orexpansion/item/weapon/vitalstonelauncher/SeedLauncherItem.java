@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.vitalstonelauncher;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.util.GradientText;
@@ -69,7 +70,7 @@ public class SeedLauncherItem extends Item {
             player.getCooldowns().addCooldown(this, FIRE_COOLDOWN);
         }
         // consume: không vung tay khi bắn
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     private static void show(Player player, int count) {

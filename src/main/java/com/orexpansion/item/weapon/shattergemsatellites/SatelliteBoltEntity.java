@@ -1,10 +1,8 @@
 package com.orexpansion.item.weapon.shattergemsatellites;
 
 import com.orexpansion.registry.ModEntities;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,8 +77,6 @@ public class SatelliteBoltEntity extends Projectile {
     }
 
     private void burst() {
-        if (level() instanceof ServerLevel server) {
-        }
         discard();
     }
 

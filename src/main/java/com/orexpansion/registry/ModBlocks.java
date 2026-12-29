@@ -17,6 +17,14 @@ public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, OrExpansion.MOD_ID);
 
+    public static final RegistryObject<Block> FUSION_TABLE = BLOCKS.register("fusion_table",
+            () -> new com.orexpansion.forge.FusionTableBlock(BlockBehaviour.Properties.of()
+                    .strength(3.5F).sound(SoundType.DEEPSLATE_BRICKS).noOcclusion()));
+
+    public static final RegistryObject<Block> WEAPON_FORGE = BLOCKS.register("weapon_forge",
+            () -> new com.orexpansion.forge.ForgeTableBlock(BlockBehaviour.Properties.of()
+                    .strength(3.5F).sound(SoundType.METAL).noOcclusion()));
+
     public static final RegistryObject<Block> VITAL_PLANT = BLOCKS.register("vital_plant",
             () -> new VitalPlantBlock(BlockBehaviour.Properties.of()
                     .noCollission().instabreak().noLootTable()

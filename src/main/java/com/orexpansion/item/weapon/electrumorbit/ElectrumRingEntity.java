@@ -1,7 +1,6 @@
 package com.orexpansion.item.weapon.electrumorbit;
 
 import com.orexpansion.registry.ModSounds;
-import com.orexpansion.item.weapon.electrumorbit.FrozenEvents;
 import com.orexpansion.registry.ModEntities;
 import java.util.HashMap;
 import java.util.HashSet;

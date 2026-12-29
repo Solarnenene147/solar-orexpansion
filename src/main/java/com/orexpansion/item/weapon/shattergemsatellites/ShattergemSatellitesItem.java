@@ -1,6 +1,7 @@
 
 package com.orexpansion.item.weapon.shattergemsatellites;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import java.util.List;
 import java.util.function.Consumer;
@@ -36,7 +37,7 @@ public class ShattergemSatellitesItem extends Item {
             if (!level.isClientSide) {
                 SatelliteSwarmEntity.summon(player, stack.getCount());
             }
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
 
         if (swarm.isFading()) {
@@ -47,19 +48,19 @@ public class ShattergemSatellitesItem extends Item {
             if (!level.isClientSide) {
                 swarm.toggleMode(player);
             }
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
 
         if (swarm.isDefense()) {
             player.startUsingItem(hand);
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
 
         if (!level.isClientSide) {
             swarm.fire(player);
         }
 
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -114,5 +115,15 @@ public class ShattergemSatellitesItem extends Item {
             tooltip.add(Component.translatable(
                     "tooltip.orexpansion.shattergem_satellites." + key));
         }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
+
+    @Override
+    public boolean canContinueUsing(ItemStack oldStack, ItemStack newStack) {
+        return oldStack.is(newStack.getItem());
     }
 }

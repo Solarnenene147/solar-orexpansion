@@ -3,7 +3,6 @@ package com.orexpansion.item.weapon.sunstonecannon;
 
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.sunstonecannon.CannonNetwork;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

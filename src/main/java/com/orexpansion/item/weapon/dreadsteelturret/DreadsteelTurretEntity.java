@@ -32,7 +32,7 @@ public class DreadsteelTurretEntity extends Mob {
 
     private static final double RANGE = 16.0;
     private static final int FLAME_WINDOW = 5 * 20;
-    private static final int NORMAL_INTERVAL = 2 * 20;
+    private static final int NORMAL_INTERVAL = 30;
     private static final int FLAME_INTERVAL = 20;
     private static final int MEMORY = 10 * 20; // nhớ kẻ địch của chủ trong 10s
 
@@ -86,8 +86,7 @@ public class DreadsteelTurretEntity extends Mob {
         super.tick();
         if (isDeadOrDying()) return; // đang chạy hoạt ảnh chết
         if (level().isClientSide) {
-            if (isFlame()) {
-                level().addParticle(ParticleTypes.LARGE_SMOKE, getRandomX(0.6), getRandomY(), getRandomZ(0.6), 0, 0.03, 0);
+            if (isFlame() && tickCount % 4 == 0) {
                 level().addParticle(ParticleTypes.FLAME, getRandomX(0.5), getRandomY(), getRandomZ(0.5), 0, 0.02, 0);
             }
             return;

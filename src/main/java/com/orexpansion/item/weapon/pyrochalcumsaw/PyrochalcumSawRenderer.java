@@ -59,7 +59,7 @@ public class PyrochalcumSawRenderer extends BlockEntityWithoutLevelRenderer {
                              MultiBufferSource buffers, int light, int overlay) {
         Player holder = holder(stack);
         int heat = Math.max(0, Math.min(4, PyrochalcumSawItem.heat(stack)));
-        float speed = holder != null && holder.isUsingItem() && holder.getUseItem() == stack
+        float speed = holder != null && holder.isUsingItem() && holder.getUseItem().is(stack.getItem())
                 ? 0.9F + heat * 0.2F : 0.0F;   // độ / mili giây
         Spin spin = spins.computeIfAbsent(holder == null ? -1 : holder.getId(), id -> new Spin());
         long now = Util.getMillis();
@@ -71,7 +71,9 @@ public class PyrochalcumSawRenderer extends BlockEntityWithoutLevelRenderer {
 
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
-        float lift = liftFor(context, holder) * spin.lift;
+        // Punchy!: lúc cưa vẫn cầm y như bình thường, chỉ có lưỡi cưa quay
+        float lift = liftFor(context, holder);
+        if (lift != LIFT_PUNCHY) lift *= spin.lift;
         if (lift != 0.0F) {
             pose.translate(0, GRIP_Y, GRIP_Z);
             pose.mulPose(Axis.XP.rotationDegrees(lift));

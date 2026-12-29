@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.imperialitescepter;
 
+import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.registry.ModItems;
@@ -48,7 +49,7 @@ public class ImperialiteScepterItem extends Item implements CooldownBypass {
             if (player.isShiftKeyDown()) ScepterPower.toggleMark(server, server);
             else ScepterPower.cast(server, stack, hand);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        return HoldUse.quiet(level, stack);
     }
 
     /** Đang hồi chiêu vẫn đánh dấu được. */
@@ -100,5 +101,10 @@ public class ImperialiteScepterItem extends Item implements CooldownBypass {
         for (String key : new String[]{"mark", "cast", "buff", "lore"}) {
             tooltip.add(Component.translatable("tooltip.orexpansion.imperialite_scepter." + key));
         }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
     }
 }

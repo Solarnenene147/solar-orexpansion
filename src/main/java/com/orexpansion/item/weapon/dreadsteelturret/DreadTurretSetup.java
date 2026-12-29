@@ -23,7 +23,9 @@ public class DreadTurretSetup {
         @SubscribeEvent
         public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(ModEntities.DREADSTEEL_TURRET.get(), DreadsteelTurretRenderer::new);
-            event.registerEntityRenderer(ModEntities.DREAD_BOLT.get(), DreadBoltRenderer::new);
+            event.registerEntityRenderer(ModEntities.DREAD_BOLT.get(), context -> new com.orexpansion.client.mesh.MeshProjectileRenderer<DreadBoltEntity>(context,
+                    bolt -> bolt.isFlame() ? com.orexpansion.client.mesh.ProjectileMeshes.DREAD_BOLT_FLAME
+                            : com.orexpansion.client.mesh.ProjectileMeshes.DREAD_BOLT, 30.0F, 1.0F));
         }
 
         @SubscribeEvent
@@ -32,8 +34,6 @@ public class DreadTurretSetup {
             event.register(DreadsteelTurretRenderer.HEAD);
             event.register(DreadsteelTurretRenderer.BASE_FLAME);
             event.register(DreadsteelTurretRenderer.HEAD_FLAME);
-            event.register(DreadBoltRenderer.BOLT);
-            event.register(DreadBoltRenderer.BOLT_FLAME);
         }
     }
 }

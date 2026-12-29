@@ -2,7 +2,6 @@ package com.orexpansion.item.weapon.orichalcumrifle;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.orichalcumrifle.RifleNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;

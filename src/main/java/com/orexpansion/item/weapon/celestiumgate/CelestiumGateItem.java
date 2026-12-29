@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.celestiumgate;
 
+import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.util.GradientText;
@@ -12,8 +13,11 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,11 +34,17 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 public class CelestiumGateItem extends Item {
 
-    private static final double MELEE_DAMAGE = 10.0;
-    private static final double MELEE_SPEED = 1.0;
+    private static final double MELEE_DAMAGE = 12.0;
+    private static final double MELEE_SPEED = 1.2;
     /** Thời gian giữ khiên tối đa và hồi chiêu sau khi hạ (tick). */
-    public static final int MAX_HOLD = 8 * 20;
-    public static final int COOLDOWN = 5 * 20;
+    public static final int MAX_HOLD = 10 * 20;
+    public static final int COOLDOWN = 4 * 20;
+    /** Đánh dấu lần giơ khiên hiện tại là khiên ĐẶC BIỆT (Shift + chuột phải). */
+    public static final String SPECIAL_TAG = "GateSpecial";
+
+    public static boolean isSpecial(ItemStack stack) {
+        return stack.hasTag() && stack.getTag().getBoolean(SPECIAL_TAG);
+    }
 
     private final Multimap<Attribute, AttributeModifier> modifiers;
 
@@ -56,7 +66,11 @@ public class CelestiumGateItem extends Item {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.hurtAndBreak(1, attacker, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-        target.knockback(0.6, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
+        // Nện khiên làm choáng nhẹ: làm chậm 2 giây
+        if (!target.level().isClientSide) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), attacker);
+        }
+        target.knockback(0.9, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
         target.level().playSound(null, target.getX(), target.getY(), target.getZ(),
                 ModSounds.GATE_BASH.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         return true;
@@ -65,17 +79,20 @@ public class CelestiumGateItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        // Chuột phải thường: chặn đòn kiểu khiên (mất độ bền). Shift + chuột phải: khiên đặc biệt.
+        stack.getOrCreateTag().putBoolean(SPECIAL_TAG, player.isShiftKeyDown());
         player.startUsingItem(hand);
         if (!level.isClientSide) {
+            CelestiumGateEvents.resetCharge(stack); // mỗi lần dựng khiên bắt đầu tích lại từ 0
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     ModSounds.GATE_RAISE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         }
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
     public int getUseDuration(ItemStack stack) {
-        return MAX_HOLD;
+        return isSpecial(stack) ? MAX_HOLD : 72000;
     }
 
     @Override
@@ -87,8 +104,15 @@ public class CelestiumGateItem extends Item {
     @Override
     public void onStopUsing(ItemStack stack, LivingEntity entity, int count) {
         if (entity instanceof Player player) {
-            player.getCooldowns().addCooldown(ModItems.CELESTIUM_GATE.get(), COOLDOWN);
-            if (!player.level().isClientSide) {
+            boolean special = isSpecial(stack);
+            if (special) player.getCooldowns().addCooldown(ModItems.CELESTIUM_GATE.get(), COOLDOWN);
+            if (!player.level().isClientSide && !special) {
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                        ModSounds.GATE_LOWER.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
+            } else if (!player.level().isClientSide) {
+                if (player instanceof ServerPlayer server && server.isAlive()) {
+                    CelestiumGateEvents.releaseBurst(server, stack); // hạ khiên -> xả năng lượng đã tích
+                }
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                         ModSounds.GATE_LOWER.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
             }

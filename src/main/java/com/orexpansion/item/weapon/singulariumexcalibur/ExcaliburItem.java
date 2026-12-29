@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.singulariumexcalibur;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.registry.ModItems;
@@ -63,7 +66,7 @@ public class ExcaliburItem extends Item {
 
         if (player.isShiftKeyDown()) {
             if (player instanceof ServerPlayer server) ExcaliburAbilities.awaken(server, stack);
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
 
         boolean airborne = !player.onGround() && !player.isInWater() && !player.onClimbable()
@@ -76,11 +79,11 @@ public class ExcaliburItem extends Item {
             } else {
                 DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ExcaliburDive.start());
             }
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
 
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -153,5 +156,16 @@ public class ExcaliburItem extends Item {
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new ExcaliburPose());
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
     }
 }

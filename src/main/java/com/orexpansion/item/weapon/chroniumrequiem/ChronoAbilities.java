@@ -64,7 +64,7 @@ public final class ChronoAbilities {
     private static final int GREEN = 0, BLUE = 1, RED = 2, ORANGE = 3;
 
     // ---- Chỉ số (sửa ở đây) ----
-    private static final int[] COOLDOWN = {200, 300, 400, 500};   // lá 10s, dương 15s, đỏ 20s, vàng 25s
+    private static final int[] COOLDOWN = {200, 460, 400, 500};   // lá 10s, dương 23s (vòm 15s + 8s), đỏ 20s, vàng 25s
     private static final int HASTE_TICKS = 200;                   // 10s
     private static final int FIELD_TICKS = 300;                   // 15s
     private static final double FIELD_HALF = 6.0;                 // vùng 12x12x12
@@ -144,7 +144,8 @@ public final class ChronoAbilities {
         };
         if (!done) return;
         player.getPersistentData().putLong(key, now + COOLDOWN[form]);
-        ChroniumRequiemItem.startGlow(stack, form, now);
+        // Dạng nào cũng vậy: đòn đánh kế tiếp x1.5 sát thương, và chỉ đòn đó thôi; lưỡi sáng cho tới khi đánh
+        stack.getOrCreateTag().putBoolean(ChroniumRequiemItem.EMPOWERED, true);
         showCooldown(player, stack);
         player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
     }
@@ -178,33 +179,17 @@ public final class ChronoAbilities {
         FIELDS.add(field);
         AreaFxEntity.spawn(level, AreaFxEntity.CUBE, from.add(player.getLookAngle()), center,
                 (float) FIELD_HALF, FIELD_TICKS);
-        stack.getOrCreateTag().putBoolean(ChroniumRequiemItem.EMPOWERED, true);
         sound(player, SoundEvents.BEACON_DEACTIVATE, 0.5F);
         return true;
     }
 
-    /** Mỗi lần đánh thì lưỡi đang sáng được gia hạn thêm 5s. */
-    @SubscribeEvent
-    public static void keepGlow(AttackEntityEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        ItemStack stack = player.getMainHandItem();
-        if (!stack.is(ModItems.CHRONIUM_REQUIEM.get())) return;
-        long now = player.level().getGameTime();
-        int form = ChroniumRequiemItem.form(stack);
-        if (ChroniumRequiemItem.glowing(stack, form, now)) ChroniumRequiemItem.startGlow(stack, form, now);
-    }
-
-    /** Đòn cận chiến đầu tiên sau chiêu xanh dương: x1.5 sát thương. */
+    /** Đòn cận chiến đầu tiên sau MỖI chiêu (mọi dạng): x1.5 sát thương, chỉ một đòn. */
     @SubscribeEvent
     public static void onEmpoweredHit(LivingHurtEvent event) {
         if (!(event.getSource().getDirectEntity() instanceof ServerPlayer player)
                 || !event.getSource().is(DamageTypes.PLAYER_ATTACK)) return;
         ItemStack stack = player.getMainHandItem();
         if (!stack.is(ModItems.CHRONIUM_REQUIEM.get()) || !ChroniumRequiemItem.empowered(stack)) return;
-        if (!ChroniumRequiemItem.glowing(stack, BLUE, player.level().getGameTime())) {
-            stack.getTag().remove(ChroniumRequiemItem.EMPOWERED); // lưỡi xanh đã tắt
-            return;
-        }
         event.setAmount(event.getAmount() * EMPOWER_MULT);
         stack.getTag().remove(ChroniumRequiemItem.EMPOWERED);
         sound(player, SoundEvents.AMETHYST_BLOCK_BREAK, 0.7F);

@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.sunstonecannon;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.util.GradientText;
@@ -9,7 +10,6 @@ import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -71,14 +71,14 @@ public class SunstoneCannonItem extends Item {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(stack);
         if (bars(stack) >= MAX_BARS) {
             if (!level.isClientSide) message(player, "full");
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
         if (!inSunlight(level, player)) {
             if (!level.isClientSide) message(player, "no_sun");
             return InteractionResultHolder.fail(stack);
         }
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -100,8 +100,6 @@ public class SunstoneCannonItem extends Item {
                     SoundSource.PLAYERS, 1.0F, 0.6F + bars * 0.2F);
         }
         stack.getOrCreateTag().putInt(PROGRESS, progress);
-        if (entity.tickCount % 4 == 0 && level instanceof ServerLevel server) {
-        }
         if (bars >= MAX_BARS) entity.stopUsingItem();
     }
 

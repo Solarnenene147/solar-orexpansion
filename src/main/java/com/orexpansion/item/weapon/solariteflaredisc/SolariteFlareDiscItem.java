@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.solariteflaredisc;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModEntities;
 
@@ -36,7 +37,7 @@ public class SolariteFlareDiscItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!(level instanceof ServerLevel server)) return InteractionResultHolder.consume(stack);
+        if (!(level instanceof ServerLevel server)) return HoldUse.quiet(level, stack);
 
         LightCloneEntity clone = ModEntities.LIGHT_CLONE.get().create(server);
         if (clone == null) return InteractionResultHolder.fail(stack);
@@ -56,7 +57,7 @@ public class SolariteFlareDiscItem extends Item {
 
         SolariteFlareDiscEvents.arm(player);
         player.getCooldowns().addCooldown(this, COOLDOWN);
-        return InteractionResultHolder.success(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -70,5 +71,10 @@ public class SolariteFlareDiscItem extends Item {
         for (String line : new String[] { "skill", "desc", "desc2", "lore" }) {
             tooltip.add(Component.translatable("tooltip.orexpansion.solarite_flare_disc." + line));
         }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
     }
 }

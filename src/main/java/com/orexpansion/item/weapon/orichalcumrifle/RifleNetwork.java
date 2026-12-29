@@ -1,6 +1,5 @@
 package com.orexpansion.item.weapon.orichalcumrifle;
 
-import com.orexpansion.item.weapon.orichalcumrifle.FateRifleItem;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;

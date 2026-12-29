@@ -2,7 +2,6 @@ package com.orexpansion.item.weapon.sapphiriteballista;
 
 
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.sapphiriteballista.BallistaNetwork;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
 
@@ -10,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;

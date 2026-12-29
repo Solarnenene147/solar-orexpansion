@@ -9,8 +9,6 @@ import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -256,10 +254,6 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
                 motion.normalize().scale(SPEED)
         );
 
-        if (level() instanceof ServerLevel server) {
-
-        }
-
         // Only lash mode can hit creatures.
         if (!grapple) {
 
@@ -347,9 +341,6 @@ public class VerdigrisiteWhipEntity extends ThrowableItemProjectile {
                 1.4F
         );
 
-        if (level() instanceof ServerLevel server) {
-
-        }
     }
 
     // ==============================

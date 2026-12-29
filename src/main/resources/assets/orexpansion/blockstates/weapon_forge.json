@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "orexpansion:block/weapon_forge"
+    },
+    "facing=east": {
+      "model": "orexpansion:block/weapon_forge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "orexpansion:block/weapon_forge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "orexpansion:block/weapon_forge",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "block.orexpansion.fusion_table": "The Fusioner",
+  "block.orexpansion.weapon_forge": "Fusion Forge",
+  "item.orexpansion.weapon_template": "Khuôn Vũ Khí",
+  "gui.orexpansion.fusion.need_lava": "Cần %s mB",
+  "gui.orexpansion.forge.confirm": "Xác nhận",
+  "gui.orexpansion.forge.space": "SPACE để đập · SHIFT để dừng",
+  "gui.orexpansion.forge.resume": "Tiếp tục",
+  "gui.orexpansion.forge.no_maul": "Cần có Ferrumite Maul trong túi đồ",
+  "gui.orexpansion.forge.busy": "Người khác đang dùng bàn này",
+  "gui.orexpansion.forge.success": "Rèn thành công!",
+  "gui.orexpansion.forge.fail": "Đúc thất bại",
+  "gui.orexpansion.fusion.lava_label": "Lava",
+  "gui.orexpansion.fusion.amount": "%s/%s mB",
+  "key.categories.orexpansion": "OrExpansion",
+  "gui.orexpansion.forge.use_maul": "Use Ferrumite Maul to forge",
+  "gui.orexpansion.forge.need_template": "Trải Weapon Template lên bàn trước",
+  "gui.orexpansion.forge.need_ingot": "Đặt fusioned ingot lên bàn trước",
+  "gui.orexpansion.forge.cannot_forge": "Ingot này không rèn được trên Fusion Forge",
+  "tooltip.orexpansion.behead": "§7Chém trúng đầu: 30% rơi đầu mục tiêu"
+}

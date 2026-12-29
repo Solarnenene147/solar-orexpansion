@@ -59,6 +59,10 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> BLASTER_CHARGE = register("blaster_charge");
     public static final RegistryObject<SoundEvent> BLASTER_WAVE = register("blaster_wave");
 
+    public static final RegistryObject<SoundEvent> COMPASS_OPEN = register("compass_open");
+    public static final RegistryObject<SoundEvent> COMPASS_TICK = register("compass_tick");
+    public static final RegistryObject<SoundEvent> COMPASS_LOCK = register("compass_lock");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
                 new ResourceLocation(OrExpansion.MOD_ID, name)));

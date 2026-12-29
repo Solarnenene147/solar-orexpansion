@@ -1,5 +1,7 @@
 package com.orexpansion.item.weapon.dreadsteelturret;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
 import com.orexpansion.registry.ModEntities;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,7 +22,7 @@ import net.minecraft.world.phys.EntityHitResult;
 /** Đạn của ụ: thường 2 dame; lửa đen 5 dame, cháy 3s, kết liễu mục tiêu dưới 33% máu. */
 public class DreadBoltEntity extends ThrowableProjectile {
 
-    private static final float DAMAGE = 2.0F;
+    private static final float DAMAGE = 5.0F;
     private static final float FLAME_DAMAGE = 5.0F;
     private static final int BURN_SECONDS = 3;
     private static final float EXECUTE_BELOW = 0.33F;
@@ -59,8 +61,6 @@ public class DreadBoltEntity extends ThrowableProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            level().addParticle(isFlame() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE,
-                    getX(), getY(), getZ(), 0, 0, 0);
             if (isFlame()) level().addParticle(ParticleTypes.SMALL_FLAME, getX(), getY(), getZ(), 0, 0, 0);
         } else if (tickCount > 30) {
             discard();
@@ -98,12 +98,12 @@ public class DreadBoltEntity extends ThrowableProjectile {
                     && living.getHealth() < living.getMaxHealth() * EXECUTE_BELOW) {
                 living.invulnerableTime = 0;
                 living.hurt(source, Float.MAX_VALUE);
-                server.sendParticles(ParticleTypes.LARGE_SMOKE, living.getX(), living.getY(0.5), living.getZ(),
-                        40, 0.4, 0.6, 0.4, 0.02);
-                server.sendParticles(ParticleTypes.FLAME, living.getX(), living.getY(0.5), living.getZ(),
-                        25, 0.3, 0.5, 0.3, 0.05);
+                server.playSound(null, living.getX(), living.getY(), living.getZ(),
+                        SoundEvents.WITHER_SKELETON_DEATH, SoundSource.PLAYERS, 0.7F, 0.8F);
             }
         }
+        server.playSound(null, getX(), getY(), getZ(), isFlame() ? SoundEvents.FIRECHARGE_USE : SoundEvents.ARROW_HIT,
+                SoundSource.PLAYERS, 0.5F, isFlame() ? 1.4F : 0.7F);
         discard();
     }
 

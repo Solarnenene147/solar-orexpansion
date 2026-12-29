@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.voidquartzmirror;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
@@ -18,6 +19,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -62,22 +64,22 @@ public class VoidquartzMirrorItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResultHolder.consume(stack);
+        if (!(player instanceof ServerPlayer serverPlayer)) return HoldUse.quiet(level, stack);
 
         if (VoidquartzMirrorEvents.cooldownLeft(player) > 0) {
             return InteractionResultHolder.fail(stack);
         }
-        Mob target = findTarget(player);
+        LivingEntity target = findTarget(player);
         if (target == null || !swap(serverPlayer, target)) {
             return InteractionResultHolder.fail(stack);
         }
         VoidquartzMirrorEvents.onSwapped(serverPlayer);
-        return InteractionResultHolder.success(stack);
+        return HoldUse.quiet(level, stack);
     }
 
-    /** Mob đầu tiên trên đường nhìn, không xuyên tường. Ender Dragon bị loại. */
+    /** Sinh vật (mob hoặc người chơi) đầu tiên trên đường nhìn, không xuyên tường. Ender Dragon bị loại. */
     @Nullable
-    private static Mob findTarget(Player player) {
+    private static LivingEntity findTarget(Player player) {
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(SWAP_RANGE));
         HitResult wall = player.level().clip(new ClipContext(eye, end,
@@ -86,12 +88,13 @@ public class VoidquartzMirrorItem extends Item {
 
         AABB area = new AABB(eye, end).inflate(1.0);
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(player.level(), player, eye, end, area,
-                e -> e instanceof Mob mob && mob.isAlive() && !(e instanceof EnderDragon));
+                e -> (e instanceof Mob || e instanceof Player) && e != player && e.isAlive()
+                        && !e.isSpectator() && !(e instanceof EnderDragon));
         Entity entity = hit == null ? null : hit.getEntity();
-        return entity instanceof Mob mob ? mob : null;
+        return entity instanceof LivingEntity living ? living : null;
     }
 
-    private static boolean swap(ServerPlayer player, Mob target) {
+    private static boolean swap(ServerPlayer player, LivingEntity target) {
         ServerLevel level = player.serverLevel();
         Vec3 from = player.position();
         Vec3 to = target.position();
@@ -116,7 +119,7 @@ public class VoidquartzMirrorItem extends Item {
         effects(level, to);
         player.teleportTo(landing.x, landing.y, landing.z);
         target.teleportTo(from.x, from.y, from.z);
-        target.getNavigation().stop();
+        if (target instanceof Mob mob) mob.getNavigation().stop();
         player.resetFallDistance();
         target.resetFallDistance();
         return true;
@@ -138,5 +141,10 @@ public class VoidquartzMirrorItem extends Item {
         for (String line : new String[] { "skill", "desc", "passive", "desc2", "lore" }) {
             tooltip.add(Component.translatable("tooltip.orexpansion.voidquartz_mirror." + line));
         }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
     }
 }

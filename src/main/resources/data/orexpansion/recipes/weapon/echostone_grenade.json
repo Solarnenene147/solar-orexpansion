@@ -10,12 +10,15 @@
     },
     "E": {
       "item": "orexpansion:echostone_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
     }
   },
   "pattern": [
-    " N ",
+    "ANA",
     "GEG",
-    " G "
+    "AGA"
   ],
   "result": {
     "item": "orexpansion:echostone_grenade",

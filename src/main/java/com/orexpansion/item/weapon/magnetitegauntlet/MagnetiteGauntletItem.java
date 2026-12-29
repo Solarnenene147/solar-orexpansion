@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.magnetitegauntlet;
 
+import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
@@ -71,7 +72,7 @@ public class MagnetiteGauntletItem extends Item {
                 }
             }
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -82,5 +83,10 @@ public class MagnetiteGauntletItem extends Item {
         tooltip.add(Component.translatable("tooltip.orexpansion.magnetite_gauntlet.desc"));
         tooltip.add(Component.translatable("tooltip.orexpansion.magnetite_gauntlet.lore"));
                 
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
     }
 }

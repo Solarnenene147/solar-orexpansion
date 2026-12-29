@@ -1,5 +1,11 @@
 package com.orexpansion.item.weapon.abyssaliteharpoon;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.util.GradientText;
@@ -17,6 +23,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
@@ -24,7 +31,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 
-public class AbyssaliteHarpoonItem extends Item {
+public class AbyssaliteHarpoonItem extends TridentItem {
 
     // ---- Chỉ số (sửa ở đây) ----
     private static final double MELEE_DAMAGE = 10.0;
@@ -59,17 +66,39 @@ public class AbyssaliteHarpoonItem extends Item {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(stack);
         if (isOut(stack)) {
             if (player instanceof ServerPlayer server) HarpoonAbilities.activate(server, stack);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+            return HoldUse.quiet(level, stack);
+        }
+        // Thủy triều (Riptide): giống đinh ba, chỉ dùng được khi ở dưới nước hoặc trời mưa
+        if (EnchantmentHelper.getRiptide(stack) > 0 && !player.isInWaterOrRain()) {
+            return InteractionResultHolder.fail(stack);
         }
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return InteractionResultHolder.consume(stack); // y như TridentItem vanilla
     }
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int timeLeft) {
-        if (getUseDuration(stack) - timeLeft >= 10 && user instanceof ServerPlayer server) {
+        if (getUseDuration(stack) - timeLeft < 10 || !(user instanceof Player player)) return;
+        int riptide = EnchantmentHelper.getRiptide(stack);
+        if (riptide > 0) {
+            if (player.isInWaterOrRain()) riptide(level, player, stack, riptide);
+        } else if (player instanceof ServerPlayer server) {
             HarpoonAbilities.throwHarpoon(server, stack);
         }
+    }
+
+    /** Lao người theo hướng nhìn, như TridentItem vanilla. Chạy cả hai phía. */
+    private static void riptide(Level level, Player player, ItemStack stack, int power) {
+        Vec3 push = player.getLookAngle().scale(3.0 * (1.0 + power) / 4.0);
+        player.push(push.x, push.y, push.z);
+        player.startAutoSpinAttack(20);
+        if (player.onGround()) player.move(MoverType.SELF, new Vec3(0, 1.1999999, 0));
+        if (!level.isClientSide) {
+            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+        }
+        level.playSound(null, player, power >= 3 ? SoundEvents.TRIDENT_RIPTIDE_3
+                : power == 2 ? SoundEvents.TRIDENT_RIPTIDE_2 : SoundEvents.TRIDENT_RIPTIDE_1,
+                SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
     @Override
@@ -113,7 +142,7 @@ public class AbyssaliteHarpoonItem extends Item {
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return enchantment.category == EnchantmentCategory.WEAPON
-                || super.canApplyAtEnchantingTable(stack, enchantment);
+                || super.canApplyAtEnchantingTable(stack, enchantment); // gồm cả nhóm TRIDENT
     }
 
     @Override
@@ -126,5 +155,10 @@ public class AbyssaliteHarpoonItem extends Item {
         for (String key : new String[]{"ability1", "ability2", "ability3", "detail1", "detail2", "passive", "lore"}) {
             tooltip.add(Component.translatable("tooltip.orexpansion.abyssalite_harpoon." + key));
         }
+    }
+
+    @Override
+    public boolean canContinueUsing(ItemStack oldStack, ItemStack newStack) {
+        return oldStack.is(newStack.getItem());
     }
 }

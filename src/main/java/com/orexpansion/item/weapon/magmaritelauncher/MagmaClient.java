@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -33,14 +32,10 @@ public class MagmaClient {
     public static class Setup {
         @SubscribeEvent
         public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerEntityRenderer(ModEntities.MAGMA_SHOT.get(), MagmaShotRenderer::new);
+            event.registerEntityRenderer(ModEntities.MAGMA_SHOT.get(), context -> new com.orexpansion.client.mesh.MeshProjectileRenderer<MagmaShotEntity>(context,
+                    shot -> shot.isLava() ? com.orexpansion.client.mesh.ProjectileMeshes.LAVA_BOMB
+                            : com.orexpansion.client.mesh.ProjectileMeshes.MAGMA_BULLET, 18.0F, 1.0F));
             event.registerEntityRenderer(ModEntities.MAGMA_SLASH.get(), MagmaSlashRenderer::new);
-        }
-
-        @SubscribeEvent
-        public static void models(ModelEvent.RegisterAdditional event) {
-            event.register(MagmaShotRenderer.BULLET);
-            event.register(MagmaShotRenderer.LAVA_BOMB);
         }
 
         @SubscribeEvent

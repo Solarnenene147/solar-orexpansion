@@ -1,8 +1,5 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
-import com.orexpansion.item.weapon.spiritgembell.BellClient;
-import com.orexpansion.item.weapon.spiritgembell.SoulStorage;
-
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;

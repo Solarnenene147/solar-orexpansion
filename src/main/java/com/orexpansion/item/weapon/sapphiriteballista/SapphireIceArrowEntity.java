@@ -33,11 +33,11 @@ public class SapphireIceArrowEntity extends Projectile {
 
     private static final double SPEED = 3.0;          // block/tick
     private static final double RANGE = 100.0;
-    private static final float MIN_DAMAGE = 5.0F;
     private static final float MAX_DAMAGE = 30.0F;
     private static final int MAX_FREEZE = 10 * 20;
     private static final double ZONE_RADIUS = 4.0;
     private static final int ZONE_TICKS = 6 * 20;
+    private static final int MIN_FREEZE = 3 * 20;
 
     private static final EntityDataAccessor<Boolean> ZONE =
             SynchedEntityData.defineId(SapphireIceArrowEntity.class, EntityDataSerializers.BOOLEAN);
@@ -107,14 +107,23 @@ public class SapphireIceArrowEntity extends Projectile {
         }
     }
 
-    /** Sát thương 5 -> 30 và đóng băng tối đa 10s, tỷ lệ với quãng đường đã bay. */
+    /** Sát thương (tối đa 30) và thời gian đóng băng (tối đa 10s) tỉ lệ thuận với quãng đường đã bay (tối đa RANGE). */
     private void strike(Entity target) {
         float ratio = (float) Math.min(1.0, travelled / RANGE);
-        boolean hurt = target.hurt(damageSources().mobProjectile(this,
+        target.invulnerableTime = 0; // vừa trúng tên thường vẫn ăn đòn đặc biệt
+        target.hurt(damageSources().mobProjectile(this,
                         getOwner() instanceof LivingEntity owner ? owner : null),
-                MIN_DAMAGE + (MAX_DAMAGE - MIN_DAMAGE) * ratio);
-        if (hurt && target instanceof LivingEntity living && living.isAlive()) {
-            IceShellEntity.encase((ServerLevel) level(), living, Math.max(10, Math.round(MAX_FREEZE * ratio)));
+                Math.max(1.0F, MAX_DAMAGE * ratio));
+        // Trúng là bị nhốt vào tảng băng ngay (không phụ thuộc việc có nhận sát thương hay không)
+        if (target instanceof LivingEntity living && living.isAlive()) {
+            int freezeTicks = MIN_FREEZE
+                    + Math.round((MAX_FREEZE - MIN_FREEZE) * ratio);
+
+            IceShellEntity.encaseSpiked(
+                    (ServerLevel) level(),
+                    living,
+                    freezeTicks
+            );
         }
     }
 

@@ -32,16 +32,17 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Lựu đạn: chạm đất thì mở vùng cộng hưởng làm chậm, 7 giây sau phát nổ. */
+/** Lựu đạn: chạm đất thì mở vùng cộng hưởng làm chậm, 4 giây sau phát nổ. */
 public class EchostoneGrenadeEntity extends ThrowableItemProjectile {
 
     // ---- Chỉ số (sửa ở đây) ----
-    public static final int FUSE = 140;                 // 7 giây
+    public static final int FUSE = 80;                  // 4 giây
     public static final double RADIUS = 4.0;
     private static final float BASE_DAMAGE = 8.0F;
     private static final float DAMAGE_STEP = 1.0F;      // mỗi quả cộng hưởng thêm giảm 1
     private static final float MIN_DAMAGE = 5.0F;
     private static final float MAX_CLUSTER_DAMAGE = 20.0F; // trần sát thương cả cụm
+    private static final int SLOW_AMPLIFIER = 4;       // Slowness V: chậm 75% (trước là III)
     private static final String SLOW_TICK = "orexpansion:echo_slow";
 
     private static final EntityDataAccessor<Boolean> LANDED =
@@ -139,7 +140,7 @@ public class EchostoneGrenadeEntity extends ThrowableItemProjectile {
                 e -> !(e instanceof EchostoneGrenadeEntity) && distanceTo(e) <= RADIUS && !e.isSpectator())) {
             if (e instanceof LivingEntity living) {
                 if (!level().isClientSide) {
-                    living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 2, false, false, true));
+                    living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, SLOW_AMPLIFIER, false, false, true));
                 }
             } else if (e instanceof Projectile || e instanceof ItemEntity) {
                 long now = level().getGameTime();
@@ -153,7 +154,7 @@ public class EchostoneGrenadeEntity extends ThrowableItemProjectile {
 
     private void effects(ServerLevel level) {
         // Tiếng bíp nhanh dần khi sắp nổ
-        int interval = fuse > 60 ? 20 : fuse > 20 ? 8 : 3;
+        int interval = fuse > 40 ? 20 : fuse > 15 ? 8 : 3;
         if (fuse % interval == 0) {
             level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.PLAYERS, 1.2F, 0.8F + (FUSE - fuse) / (float) FUSE);

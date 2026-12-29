@@ -105,6 +105,23 @@ public final class GradientText {
         return out;
     }
 
+    private static final int[] RAINBOW = {0xFF4040, 0xFF9A2E, 0xFFE83D, 0x46E05A, 0x35C8FF, 0x5B6CFF, 0xC45BFF};
+
+    /** Tô chữ theo dải 7 màu. */
+    public static MutableComponent rainbow(String text) {
+        MutableComponent out = Component.empty();
+        for (int i = 0; i < text.length(); i++) {
+            float pos = text.length() == 1 ? 0 : (float) i / (text.length() - 1) * (RAINBOW.length - 1);
+            int k = Math.min((int) pos, RAINBOW.length - 2);
+            float t = pos - k;
+            int a = RAINBOW[k], b = RAINBOW[k + 1];
+            int rgb = (mix(a >> 16, b >> 16, t) << 16) | (mix(a >> 8, b >> 8, t) << 8) | mix(a, b, t);
+            out.append(Component.literal(String.valueOf(text.charAt(i)))
+                    .withStyle(s -> s.withColor(TextColor.fromRgb(rgb))));
+        }
+        return out;
+    }
+
     /** Màu viền: bản tối của màu trung bình hai đầu dải. */
     public static int outline(String id) {
         int[] c = COLORS.getOrDefault(id, new int[]{0xFFFFFF, 0xFFFFFF});

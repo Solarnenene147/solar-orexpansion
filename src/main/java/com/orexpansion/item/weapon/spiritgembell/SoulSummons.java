@@ -2,7 +2,6 @@ package com.orexpansion.item.weapon.spiritgembell;
 
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.spiritgembell.BellNetwork;
 import com.orexpansion.registry.ModEntities;
 
 import java.util.UUID;

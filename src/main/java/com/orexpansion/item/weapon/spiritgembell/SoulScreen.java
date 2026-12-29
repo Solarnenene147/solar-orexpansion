@@ -1,7 +1,5 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
-import com.orexpansion.item.weapon.spiritgembell.BellNetwork;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;

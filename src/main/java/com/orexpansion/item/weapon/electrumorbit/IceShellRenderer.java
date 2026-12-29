@@ -31,6 +31,14 @@ public class IceShellRenderer extends EntityRenderer<IceShellEntity> {
         float width = target.getBbWidth() + 0.3F;
         float height = target.getBbHeight() + 0.2F;
 
+        if (entity.isSpiked()) {
+            pose.pushPose();
+            pose.scale(width, height, width);
+            com.orexpansion.client.mesh.MeshDrawer.draw(
+                    com.orexpansion.client.mesh.ProjectileMeshes.ICE_CLUSTER, pose, buffer, light);
+            pose.popPose();
+        }
+
         pose.pushPose();
         pose.translate(-width / 2, 0.0, -width / 2);
         pose.scale(width, height, width);

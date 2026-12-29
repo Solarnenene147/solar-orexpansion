@@ -36,7 +36,7 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
     private static final float HIT_DAMAGE = 6.0F;
     private static final float CHAIN_DAMAGE = 3.0F;
     private static final double CHAIN_RADIUS = 3.0;
-    private static final int MAX_CHAIN = 5;
+    private static final int MAX_CHAIN = 3;
 
     private static final int CATCH_COOLDOWN = 10;
     private static final double CATCH_DISTANCE = 1.5;
@@ -135,16 +135,6 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
                 setDeltaMovement(toOwner.normalize().scale(SPEED));
             }
 
-            // Electricity particles
-            if (level() instanceof ServerLevel server) {
-                server.sendParticles(
-                        ParticleTypes.ELECTRIC_SPARK,
-                        getX(), getY(), getZ(),
-                        1,
-                        0.1, 0.1, 0.1,
-                        0.0
-                );
-            }
         }
 
         super.tick();
@@ -237,6 +227,9 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
                 HIT_DAMAGE
         );
 
+        level().playSound(null, getX(), getY(), getZ(),
+                ModSounds.DISC_HIT.get(), SoundSource.PLAYERS, 0.8F, 1.2F);
+
         // Chain lightning
         if (target instanceof LivingEntity living) {
             chain(living, owner);
@@ -290,16 +283,6 @@ public class VoltaiteDiscEntity extends ThrowableItemProjectile {
                 0.6F,
                 1.5F
         );
-
-        if (level() instanceof ServerLevel server) {
-            server.sendParticles(
-                    ParticleTypes.ELECTRIC_SPARK,
-                    getX(), getY(), getZ(),
-                    6,
-                    0.15, 0.15, 0.15,
-                    0.05
-            );
-        }
     }
 
     // ---- Chain lightning ----

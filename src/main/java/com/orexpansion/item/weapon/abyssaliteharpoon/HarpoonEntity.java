@@ -1,5 +1,9 @@
 package com.orexpansion.item.weapon.abyssaliteharpoon;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.ItemStack;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -44,6 +48,11 @@ public class HarpoonEntity extends Projectile {
     private LivingEntity pinned;
     private Vec3 pinPos;
     private AbyssVortexEntity vortex;
+    private ItemStack weapon = ItemStack.EMPTY; // bản sao lúc ném, để đọc phù phép
+
+    void setWeapon(ItemStack stack) {
+        weapon = stack.copy();
+    }
 
     public HarpoonEntity(EntityType<? extends HarpoonEntity> type, Level level) {
         super(type, level);
@@ -154,7 +163,10 @@ public class HarpoonEntity extends Projectile {
     private void hitMob(ServerPlayer owner, LivingEntity target, Vec3 at) {
         setPos(at.x, at.y, at.z);
         target.invulnerableTime = 0;
-        target.hurt(damageSources().thrown(this, owner), THROW_DAMAGE);
+        // Đâm xuyên (Impaling) cộng sát thương như đinh ba
+        float damage = THROW_DAMAGE + EnchantmentHelper.getDamageBonus(weapon, target.getMobType());
+        target.hurt(damageSources().thrown(this, owner), damage);
+        channel(owner, target.blockPosition());
         level().playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0F, 0.8F);
         if (!target.isAlive() || target.getMaxHealth() >= BOSS_HEALTH) {
             startReturn(); // boss không bị ghim
@@ -184,8 +196,23 @@ public class HarpoonEntity extends Projectile {
         state = State.IN_BLOCK;
         stuckTicks = 0;
         level().playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_HIT_GROUND, SoundSource.PLAYERS, 1.0F, 0.6F);
+        if (level().getBlockState(BlockPos.containing(at.add(direction.scale(0.2)))).is(Blocks.LIGHTNING_ROD)) {
+            channel(owner, BlockPos.containing(at.add(direction.scale(0.2))));
+        }
         vortex = new AbyssVortexEntity(level(), owner, at.subtract(direction.scale(0.5)), VORTEX_TICKS, false);
         level().addFreshEntity(vortex);
+    }
+
+    /** Dẫn sét (Channeling): khi có giông và mục tiêu thấy trời. */
+    private void channel(ServerPlayer owner, BlockPos pos) {
+        if (!EnchantmentHelper.hasChanneling(weapon) || !level().isThundering()
+                || !level().canSeeSky(pos.above())) return;
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level());
+        if (bolt == null) return;
+        bolt.moveTo(Vec3.atBottomCenterOf(pos));
+        bolt.setCause(owner);
+        level().addFreshEntity(bolt);
+        level().playSound(null, pos, SoundEvents.TRIDENT_THUNDER, SoundSource.PLAYERS, 5.0F, 1.0F);
     }
 
     private void startReturn() {
@@ -198,7 +225,9 @@ public class HarpoonEntity extends Projectile {
     private void tickReturn(ServerPlayer owner) {
         Vec3 target = owner.position().add(0, owner.getBbHeight() * 0.6, 0);
         Vec3 toOwner = target.subtract(position());
-        double speed = RETURN_SPEED * (isInWater() ? WATER_BONUS : 1.0);
+        // Trung thành (Loyalty): thu về nhanh hơn
+        double speed = (RETURN_SPEED + 0.5 * EnchantmentHelper.getLoyalty(weapon))
+                * (isInWater() ? WATER_BONUS : 1.0);
         if (toOwner.length() <= speed) {
             discard();
             HarpoonAbilities.onReturned(owner);

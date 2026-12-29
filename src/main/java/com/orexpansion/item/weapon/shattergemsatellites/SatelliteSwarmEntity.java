@@ -167,7 +167,7 @@ public class SatelliteSwarmEntity extends Entity {
     }
 
     public float damage() {
-        return 1.0F;
+        return 1.5F;
     }
 
     public static float maxShield(int n) {

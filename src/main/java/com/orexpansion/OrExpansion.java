@@ -29,6 +29,7 @@ public class OrExpansion {
         // Đăng ký mạng ngay khi mod khởi tạo
         com.orexpansion.network.CooldownNetwork.register();
         com.orexpansion.network.HudNetwork.register();
+        com.orexpansion.forge.ForgeNetwork.register();
         com.orexpansion.item.weapon.pyrochalcumsaw.SawNetwork.register();
         WhipNetwork.register();
         com.orexpansion.item.weapon.abyssaliteharpoon.HarpoonNetwork.register();
@@ -52,6 +53,8 @@ public class OrExpansion {
         ModParticles.PARTICLES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
+        com.orexpansion.registry.ModForge.BLOCK_ENTITIES.register(modEventBus);
+        com.orexpansion.registry.ModForge.MENUS.register(modEventBus);
 
         LOGGER.info("OrExpansion has been initialized!");
     }

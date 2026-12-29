@@ -33,6 +33,9 @@ public class IceShellEntity extends Entity {
     private static final EntityDataAccessor<Integer> TARGET =
             SynchedEntityData.defineId(IceShellEntity.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Boolean> SPIKED =
+            SynchedEntityData.defineId(IceShellEntity.class, EntityDataSerializers.BOOLEAN);
+
     public IceShellEntity(EntityType<? extends IceShellEntity> type, Level level) {
         super(type, level);
         this.noPhysics = true;
@@ -46,9 +49,19 @@ public class IceShellEntity extends Entity {
     }
 
     public static void encase(ServerLevel level, LivingEntity target, int ticks) {
+        encase(level, target, ticks, false);
+    }
+
+    /** Khối băng có gai lỉa chỉa (tên băng của Balista). */
+    public static void encaseSpiked(ServerLevel level, LivingEntity target, int ticks) {
+        encase(level, target, ticks, true);
+    }
+
+    private static void encase(ServerLevel level, LivingEntity target, int ticks, boolean spiked) {
         if (isEncased(target)) return;
         IceShellEntity shell = new IceShellEntity(ModEntities.ICE_SHELL.get(), level);
         shell.entityData.set(TARGET, target.getId());
+        shell.entityData.set(SPIKED, spiked);
         shell.duration = ticks;
         shell.setPos(target.position());
         level.addFreshEntity(shell);
@@ -71,9 +84,14 @@ public class IceShellEntity extends Entity {
         return level().getEntity(entityData.get(TARGET)) instanceof LivingEntity living ? living : null;
     }
 
+    public boolean isSpiked() {
+        return entityData.get(SPIKED);
+    }
+
     @Override
     protected void defineSynchedData() {
         entityData.define(TARGET, -1);
+        entityData.define(SPIKED, false);
     }
 
     @Override

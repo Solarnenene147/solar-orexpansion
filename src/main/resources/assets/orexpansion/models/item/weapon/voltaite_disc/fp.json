@@ -1,0 +1,100 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "builtin/entity",
+    "textures": {
+      "particle": "orexpansion:item/weapon/voltaite_disc/icon_2d"
+    },
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          22,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3,
+          0
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          22,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3,
+          0
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          35,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3,
+          0.5
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          35,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3,
+          0.5
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/voltaite_disc/icon_2d"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/voltaite_disc/icon_2d"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "orexpansion:item/weapon/voltaite_disc/icon_2d"
+      }
+    }
+  }
+}

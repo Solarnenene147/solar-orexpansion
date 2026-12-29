@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.resonacopperblaster;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModSounds;
 import java.util.List;
@@ -34,7 +35,7 @@ public class ResonacopperBlasterItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(player.getItemInHand(hand));
+        return HoldUse.quiet(level, player.getItemInHand(hand));
     }
 
     @Override

@@ -1,5 +1,11 @@
 package com.orexpansion.item.weapon.chroniumrequiem;
 
+import com.orexpansion.registry.ModItems;
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.util.CooldownBypass;
@@ -30,7 +36,7 @@ import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
-public class ChroniumRequiemItem extends Item implements CooldownBypass {
+public class ChroniumRequiemItem extends SwordItem implements CooldownBypass {
 
     private static final double DAMAGE = 10.0;
     private static final double SPEED = 1.6;
@@ -44,9 +50,7 @@ public class ChroniumRequiemItem extends Item implements CooldownBypass {
     static final int GLOW_TICKS = 100;
 
     public static boolean glowing(ItemStack stack, int form, long now) {
-        if (!stack.hasTag()) return false;
-        long left = stack.getTag().getLong(GLOW + form) - now;
-        return left > 0 && left <= GLOW_TICKS;
+        return empowered(stack); // chỉ sáng khi đang giữ đòn đánh x1.5
     }
 
     static void startGlow(ItemStack stack, int form, long now) {
@@ -76,7 +80,7 @@ public class ChroniumRequiemItem extends Item implements CooldownBypass {
     private final Multimap<Attribute, AttributeModifier> modifiers;
 
     public ChroniumRequiemItem(Properties properties) {
-        super(properties);
+        super(Tiers.NETHERITE, 5, -2.4F, properties); // chỉ số thật lấy từ modifiers bên dưới
         this.modifiers = ImmutableMultimap.<Attribute, AttributeModifier>builder()
                 .put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID,
                         "Weapon modifier", DAMAGE - 1.0, AttributeModifier.Operation.ADDITION))
@@ -98,7 +102,7 @@ public class ChroniumRequiemItem extends Item implements CooldownBypass {
             if (player.isShiftKeyDown()) ChronoAbilities.switchForm(server, stack);
             else ChronoAbilities.use(server, stack);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -158,5 +162,21 @@ public class ChroniumRequiemItem extends Item implements CooldownBypass {
         for (String key : new String[]{"switch", "green", "blue", "red", "orange", "lore"}) {
             tooltip.add(Component.translatable("tooltip.orexpansion.chronium_requiem." + key));
         }
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
+        return repair.is(ModItems.ingot("chronium").get());
     }
 }

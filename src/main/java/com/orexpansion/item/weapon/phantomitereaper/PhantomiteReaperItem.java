@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.phantomitereaper;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.util.Cooldowns;
@@ -75,8 +78,20 @@ public class PhantomiteReaperItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.orexpansion.behead"));
         for (String key : new String[]{"phantom", "strike", "echo", "possess", "lore"}) {
             tooltip.add(Component.translatable("tooltip.orexpansion.phantomite_reaper." + key));
         }
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
     }
 }

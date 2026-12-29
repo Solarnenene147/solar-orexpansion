@@ -54,4 +54,9 @@ public class EchostoneGrenadeItem extends Item {
             tooltip.add(Component.translatable("tooltip.orexpansion.echostone_grenade." + key));
         }
     }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
 }

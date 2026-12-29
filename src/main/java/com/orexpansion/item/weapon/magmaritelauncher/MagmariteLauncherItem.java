@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.magmaritelauncher;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.util.WeaponMessage;
@@ -93,7 +96,7 @@ public class MagmariteLauncherItem extends SwordItem {
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         }
         player.getCooldowns().addCooldown(this, SHOT_COOLDOWN);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -143,5 +146,16 @@ public class MagmariteLauncherItem extends SwordItem {
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(MagmaPose.INSTANCE);
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
     }
 }

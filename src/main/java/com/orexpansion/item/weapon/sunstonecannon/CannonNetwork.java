@@ -1,8 +1,6 @@
 package com.orexpansion.item.weapon.sunstonecannon;
 
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.sunstonecannon.SunstoneCannonClient;
-import com.orexpansion.item.weapon.sunstonecannon.SunstoneCannonItem;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;

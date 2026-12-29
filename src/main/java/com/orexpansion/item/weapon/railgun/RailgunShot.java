@@ -46,7 +46,7 @@ public class RailgunShot {
 
     // ---- Cân bằng ----
     private static final double RANGE = 48.0;
-    private static final float BASE_DAMAGE = 6.0F;
+    private static final float BASE_DAMAGE = 9.0F;
     private static final float STUN_CHANCE = 0.2F;     // bắn thường: 20% choáng
     private static final int STUN_TIME = 30;           // 1.5s
     private static final int SLOW_TIME = 3 * 20;

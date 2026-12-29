@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.blightiteswarm;
 
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.orexpansion.registry.ModEffects;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.registry.ModItems;
@@ -27,7 +28,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = "orexpansion")
 public final class BlightPower {
 
-    static final int COOLDOWN = 1200; // 60s, tính từ khi tổ đóng lại
+    static final int COOLDOWN = 600; // 30s, tính từ khi tổ đóng lại
     static final String HOST = "BlightHost";
     private static final String NEST = "BlightNest";
     private static final String READY = "BlightReady";
@@ -64,6 +65,35 @@ public final class BlightPower {
         level.addFreshEntity(nest);
         data.putUUID(NEST, nest.getUUID());
         return true;
+    }
+
+    /** Tổ đang hoạt động ở bất kỳ chiều không gian nào, không có thì null. */
+    private static BlightNestEntity activeNest(ServerPlayer player) {
+        CompoundTag data = data(player);
+        if (!data.hasUUID(NEST)) return null;
+        UUID id = data.getUUID(NEST);
+        for (ServerLevel level : player.server.getAllLevels()) {
+            if (level.getEntity(id) instanceof BlightNestEntity nest) return nest;
+        }
+        return null;
+    }
+
+    /** Shift + chuột phải: gọi cả đàn về. Hồi chiêu bắt đầu khi con cuối về tổ. */
+    static boolean recall(ServerPlayer player) {
+        BlightNestEntity nest = activeNest(player);
+        if (nest == null || nest.isDying()) return false;
+        nest.recall();
+        message(player, "Swarm recalled");
+        return true;
+    }
+
+    /** Chủ đánh trúng ai thì đàn lao vào kẻ đó. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onOwnerHit(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)
+                || event.getSource().getDirectEntity() instanceof BlightBugEntity) return; // bọ cắn không tính
+        BlightNestEntity nest = activeNest(player);
+        if (nest != null && nest.level() == event.getEntity().level()) nest.mark(event.getEntity());
     }
 
     static void startCooldown(ServerPlayer player) {

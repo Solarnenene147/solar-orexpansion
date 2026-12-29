@@ -1,7 +1,6 @@
 package com.orexpansion.item.weapon.electrumorbit;
 
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.electrumorbit.IceShellEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;

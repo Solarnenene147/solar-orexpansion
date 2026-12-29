@@ -55,11 +55,9 @@ public class FateBulletEntity extends ThrowableItemProjectile {
     @Override
     public void tick() {
         super.tick();
-        if (level() instanceof ServerLevel server) {
-            if (origin == null || tickCount > 40 || position().distanceTo(origin) >= RANGE) {
-                discard();
-            } else {
-            }
+        if (level() instanceof ServerLevel
+                && (origin == null || tickCount > 40 || position().distanceTo(origin) >= RANGE)) {
+            discard();
         }
     }
 

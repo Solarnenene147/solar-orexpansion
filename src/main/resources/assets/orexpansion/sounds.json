@@ -262,5 +262,23 @@
     "sounds": [
       "orexpansion:weapon/resonacopper_blaster/blaster_wave"
     ]
+  },
+  "compass_open": {
+    "subtitle": "subtitles.orexpansion.compass_open",
+    "sounds": [
+      "orexpansion:weapon/astralite_compass/compass_open"
+    ]
+  },
+  "compass_tick": {
+    "subtitle": "subtitles.orexpansion.compass_tick",
+    "sounds": [
+      "orexpansion:weapon/astralite_compass/compass_tick"
+    ]
+  },
+  "compass_lock": {
+    "subtitle": "subtitles.orexpansion.compass_lock",
+    "sounds": [
+      "orexpansion:weapon/astralite_compass/compass_lock"
+    ]
   }
 }

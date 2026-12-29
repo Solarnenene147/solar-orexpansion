@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.electrumorbit;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModSounds;
 import com.google.common.collect.ImmutableMultimap;
@@ -35,7 +36,7 @@ public class ElectrumOrbitItem extends Item {
 
     // ---- Chỉ số (sửa ở đây) ----
     private static final double MELEE_DAMAGE = 8.0;
-    private static final double MELEE_SPEED = 1.6;
+    private static final double MELEE_SPEED = 1.3;
     private static final int COOLDOWN = 100;          // 5 giây
     private static final double ABSORB_REACH = 8.0;
 
@@ -82,6 +83,7 @@ public class ElectrumOrbitItem extends Item {
             if (player.isShiftKeyDown()) absorb((ServerLevel) level, player, stack);
             else throwRing((ServerLevel) level, player, stack);
         }
+        if (player.isShiftKeyDown()) return HoldUse.quiet(level, stack);
         // sidedSuccess làm tay vung: hoạt ảnh sử dụng vật phẩm
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

@@ -1,11 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "pattern": [
-    " A ",
-    "BCB",
-    " A "
-  ],
+  "pattern": [" A ", "BCB", " A "],
   "key": {
     "A": {
       "item": "minecraft:lapis_lazuli"
@@ -14,7 +10,7 @@
       "item": "minecraft:emerald"
     },
     "C": {
-      "item": "orexpansion:vitalstone_ingot"
+      "item": "orexpansion:shattergem_ingot"
     }
   },
   "result": {

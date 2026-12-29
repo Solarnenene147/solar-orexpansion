@@ -219,4 +219,9 @@ public class CobaltiteAnchorItem extends Item {
             tooltip.add(Component.translatable("tooltip.orexpansion.cobaltite_anchor." + key));
         }
     }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
 }

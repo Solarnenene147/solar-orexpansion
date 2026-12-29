@@ -77,10 +77,15 @@ public class BlightBugEntity extends Entity {
             recall();
             return;
         }
+        LivingEntity marked = nest.marked();
+        if (marked != null && target != marked) { // cả đàn dồn vào kẻ chủ đang đánh
+            target = marked;
+            entityData.set(ATTACHED, false);
+        }
         if (target == null) {
             entityData.set(ATTACHED, false);
             target = pickTarget();
-        } else if (tickCount % 20 == index) {
+        } else if (marked == null && tickCount % 20 == index) {
             LivingEntity other = pickTarget(); // ưu tiên trải ra nhiều mục tiêu
             if (other != null && other != target && count(other) == 0 && count(target) > 0) {
                 target = other;

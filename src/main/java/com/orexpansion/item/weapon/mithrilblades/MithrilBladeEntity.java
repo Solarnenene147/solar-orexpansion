@@ -22,15 +22,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Một lưỡi kiếm: bay sau lưng chủ, chém mục tiêu theo chu kỳ 5s, có máu riêng. */
+/** Một lưỡi kiếm: bay sau lưng chủ, chém mục tiêu theo chu kỳ 3s, có máu riêng. */
 public class MithrilBladeEntity extends Entity {
 
     public static final int IDLE = 0;
     public static final int ATTACKING = 1;
     public static final int RETURNING = 2; // hết máu, đang quay về
 
-    private static final float DAMAGE = 3.0F;
-    private static final int CYCLE = 100;      // 5s
+    private static final float DAMAGE = 6.0F;
+    private static final int CYCLE = 60; // 3s
     private static final int STRIKE_TICK = 20; // chém
     private static final int BACK_TICK = 40;   // đã về sau lưng
     private static final int STAGGER = 8;      // các kiếm lệch nhịp nhau
@@ -65,6 +65,8 @@ public class MithrilBladeEntity extends Entity {
         blade.entityData.set(SLOT, slot);
         blade.setPos(home(owner.position(), owner.yBodyRot, slot));
         owner.level().addFreshEntity(blade);
+        owner.level().playSound(null, blade.getX(), blade.getY(), blade.getZ(),
+                SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.35F, 1.2F + slot * 0.08F);
         return blade;
     }
 
@@ -191,7 +193,7 @@ public class MithrilBladeEntity extends Entity {
     }
 
     private void strike(ServerPlayer owner, LivingEntity target) {
-        // Mỗi kiếm đều tính đủ 3 sát thương, không bị khung bất tử của nhau nuốt mất.
+        // Mỗi kiếm đều tính đủ 6 sát thương, không bị khung bất tử của nhau nuốt mất.
         target.invulnerableTime = 0;
         if (!target.hurt(damageSources().mobProjectile(this, owner), DAMAGE)) return;
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_SWEEP,
@@ -210,10 +212,6 @@ public class MithrilBladeEntity extends Entity {
         if (health <= 0) {
             health = 0;
             entityData.set(STATE, RETURNING);
-            if (level() instanceof ServerLevel server) {
-                server.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,
-                        getX(), getY(), getZ(), 20, 0.2, 0.2, 0.2, 0.25);
-            }
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_BREAK,
                     SoundSource.PLAYERS, 0.6F, 1.4F);
         }

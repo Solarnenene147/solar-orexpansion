@@ -1,7 +1,6 @@
 
 package com.orexpansion.item.weapon.verdigrisitewhip;
 
-import com.orexpansion.item.weapon.verdigrisitewhip.VerdigrisiteWhipEntity;
 import com.orexpansion.registry.ModItems;
 
 import net.minecraft.resources.ResourceLocation;

@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
+import com.orexpansion.util.HoldUse;
 import net.minecraft.world.entity.Entity;
 import com.orexpansion.util.Cooldowns;
 import com.orexpansion.util.CooldownBypass;
@@ -48,7 +49,7 @@ public class SpiritgemBellItem extends Item implements CooldownBypass {
             if (player.isShiftKeyDown()) SoulStorage.openScreen(serverPlayer, false);
             else if (SoulSummons.summon(serverPlayer)) player.getCooldowns().addCooldown(this, 20);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -62,5 +63,10 @@ public class SpiritgemBellItem extends Item implements CooldownBypass {
         for (String line : new String[] { "skill", "desc", "soul", "desc2", "lore" }) {
             tooltip.add(Component.translatable("tooltip.orexpansion.spiritgem_bell." + line));
         }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
     }
 }

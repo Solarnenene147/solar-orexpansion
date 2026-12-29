@@ -1,5 +1,9 @@
 package com.orexpansion.item.weapon.pyrochalcumsaw;
 
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.util.Cooldowns;
 import com.orexpansion.util.GradientText;
@@ -110,7 +114,7 @@ public class PyrochalcumSawItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -267,5 +271,32 @@ public class PyrochalcumSawItem extends Item {
         for (String key : new String[] {"melee", "ability", "detail1", "skill", "detail2", "lore"}) {
             tooltip.add(Component.translatable("tooltip.orexpansion.pyrochalcum_saw." + key));
         }
+    }
+
+    // Cưa không đập được khối thường, chỉ cưa gỗ (nhóm khối dùng rìu), nhanh hơn rìu netherite (9).
+    private static final float WOOD_SPEED = 14.0F;
+
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return state.is(BlockTags.MINEABLE_WITH_AXE);
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_AXE) ? WOOD_SPEED : 0.0F;
+    }
+
+    @Override
+    public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
+        if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0.0F) {
+            stack.hurtAndBreak(1, miner, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        }
+        return true;
+    }
+
+    // Đổi NBT nhiệt không làm ngắt việc đang cưa gỗ.
+    @Override
+    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+        return !oldStack.is(newStack.getItem());
     }
 }

@@ -1,6 +1,7 @@
 package com.orexpansion.item.weapon.sapphiriteballista;
 
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.registry.ModSounds;
@@ -53,7 +54,7 @@ public class SapphiriteBallistaItem extends BowItem {
         ItemStack stack = player.getItemInHand(hand);
         stack.removeTagKey(VOLLEY_TAG);
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     /** Chuột trái: kéo bắn thường, không bị hồi chiêu của tên băng chặn. Chạy ở cả hai phía. */

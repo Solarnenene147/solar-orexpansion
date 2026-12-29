@@ -53,7 +53,8 @@ final class AdamantiteDrillClient implements IClientItemExtensions {
         float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
         float jab = Mth.sin(Mth.sqrt(swing) * Mth.PI);
         pose.translate(side * (0.56F - 0.15F * jab), -0.52F - equip * 0.6F, -0.72F - 0.3F * jab);
-        if (player.isUsingItem() && player.getUseItem() == stack) {
+        if (player.isUsingItem() && player.getUsedItemHand()
+                == (arm == player.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND)) {
             float t = player.tickCount + partialTick;
             pose.translate(-side * 0.14F + Mth.sin(t * 2.9F) * 0.006F, 0.06F + Mth.sin(t * 3.7F) * 0.006F, 0);
         }

@@ -2,11 +2,9 @@ package com.orexpansion.item.weapon.sunstonecannon;
 
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
-import com.orexpansion.item.weapon.sunstonecannon.CannonNetwork;
 import com.orexpansion.registry.ModBlocks;
 import com.orexpansion.registry.ModEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -37,7 +35,7 @@ import org.joml.Vector3f;
 public class SunBeamEntity extends Entity {
 
     // ---- Sát thương và độ sáng theo số thanh 1..5 ----
-    private static final float[] DAMAGE = {10.0F, 17.0F, 23.0F, 30.0F, 20.0F};
+    private static final float[] DAMAGE = {10.0F, 17.0F, 23.0F, 30.0F, 40.0F};
     private static final int[] LIGHT = {7, 9, 11, 13, 15};
     private static final double RANGE = 48.0;
     public static final int LIFE = 10;
@@ -101,7 +99,6 @@ public class SunBeamEntity extends Entity {
                         .setValue(BlockStateProperties.LEVEL, LIGHT[bars - 1]), 3);
             }
         }
-        level.sendParticles(ParticleTypes.FLASH, end.x, end.y, end.z, 1, 0, 0, 0, 0);
         level.playSound(null, owner.blockPosition(), ModSounds.CANNON_BEAM.get(),
                 SoundSource.PLAYERS, 0.4F + bars * 0.15F, 1.9F - bars * 0.15F);
     }

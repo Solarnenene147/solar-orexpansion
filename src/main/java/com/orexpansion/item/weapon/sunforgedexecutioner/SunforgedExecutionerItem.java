@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.sunforgedexecutioner;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.util.GradientText;
 
@@ -62,7 +63,7 @@ public class SunforgedExecutionerItem extends AxeItem {
             SunforgedExecutionerEvents.spinSlash(player);
             stack.hurtAndBreak(5, player, p -> p.broadcastBreakEvent(hand));
         }
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     // Đầy nhiệt thì ưu tiên chém xoay, không lột vỏ gỗ.

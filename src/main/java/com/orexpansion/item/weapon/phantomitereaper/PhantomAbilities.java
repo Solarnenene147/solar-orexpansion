@@ -55,11 +55,11 @@ import net.minecraftforge.fml.common.Mod;
 public final class PhantomAbilities {
 
     // ---- Chỉ số (sửa ở đây) ----
-    private static final int PHANTOM_TICKS = 300;          // 15s
+    private static final int PHANTOM_TICKS = 200; // 10s
     private static final int PHANTOM_COOLDOWN = 900;       // 45s, tính từ lúc kích hoạt
     private static final float PHANTOM_BONUS = 3.0F;       // 12 -> 15
-    private static final float ECHO_DAMAGE = 0.10F;        // 10% đòn gốc
-    private static final float ECHO_PIERCE = 0.30F;        // xuyên 30% giáp
+    private static final float ECHO_DAMAGE = 0.30F; // 30% đòn gốc
+    private static final float ECHO_PIERCE = 0.50F; // xuyên 50% giáp
     private static final int POSSESS_TICKS = 60;           // tối đa 3s
     private static final int POSSESS_MIN = 10;             // 0.5s mới được thoát
     private static final int POSSESS_COOLDOWN = 600;       // 30s, tính từ lúc thoát
@@ -179,7 +179,7 @@ public final class PhantomAbilities {
         begin(player, PhantomNetwork.PHANTOM, now, PHANTOM_TICKS);
         player.getPersistentData().putLong(PHANTOM_CD, now + PHANTOM_COOLDOWN);
         PhantomNetwork.sync(player, PhantomNetwork.PHANTOM, PHANTOM_TICKS, -1);
-        burst(player.serverLevel(), player, 60);
+        burst(player.serverLevel(), player, 20);
         sound(player, SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.6F);
         message(player, "Phantom Form");
     }
@@ -191,7 +191,7 @@ public final class PhantomAbilities {
         }
         restore(player);
         PhantomNetwork.sync(player, PhantomNetwork.NONE, 0, -1);
-        burst(player.serverLevel(), player, 40);
+        burst(player.serverLevel(), player, 15);
         if (!state.echoes.isEmpty()) sound(player, SoundEvents.VEX_CHARGE, 0.5F);
         state.echoes.forEach(PhantomEchoEntity::lunge); // các hư ảnh đồng loạt lao tới
     }
@@ -200,7 +200,7 @@ public final class PhantomAbilities {
         State state = begin(player, PhantomNetwork.POSSESSING, now, POSSESS_TICKS);
         state.target = target.getId();
         PhantomNetwork.sync(player, PhantomNetwork.POSSESSING, POSSESS_TICKS, state.target);
-        burst(player.serverLevel(), target, 50);
+        burst(player.serverLevel(), target, 20);
         sound(player, SoundEvents.ENDERMAN_TELEPORT, 0.5F);
         player.swing(InteractionHand.MAIN_HAND, true);
     }
@@ -223,7 +223,7 @@ public final class PhantomAbilities {
         if (e instanceof LivingEntity target && target.isAlive()) {
             target.invulnerableTime = 0;
             target.hurt(level.damageSources().playerAttack(player), POSSESS_DAMAGE);
-            burst(level, target, 60);
+            burst(level, target, 20);
         }
         sound(player, SoundEvents.PHANTOM_BITE, 0.6F);
     }
@@ -254,7 +254,6 @@ public final class PhantomAbilities {
                 }
                 if (level.noCollision(player, player.getBoundingBox())
                         && player.getY() > level.getMinBuildHeight()) state.safe = player.position();
-                if (now % 4 == 0) burst(level, player, 3);
                 if (now % 20 == 0) message(player, "Phantom " + (state.end - now) / 20 + "s");
             } else {
                 Entity target = level.getEntity(state.target);
@@ -350,7 +349,6 @@ public final class PhantomAbilities {
         }
         stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
-        burst(level, target, 15);
         sound(player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F);
 
         State state = STATES.get(player.getUUID());
@@ -374,6 +372,8 @@ public final class PhantomAbilities {
         target.invulnerableTime = 0;
         target.hurt(source(level, ECHO, echo, owner), reduced);
         target.invulnerableTime = 0;
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.25F, 0.6F);
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
     }
 

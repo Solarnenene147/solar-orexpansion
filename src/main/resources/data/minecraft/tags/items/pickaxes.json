@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "orexpansion:adamantite_drill"
+    "orexpansion:adamantite_drill",
+    "orexpansion:ferrumite_maul"
   ]
 }

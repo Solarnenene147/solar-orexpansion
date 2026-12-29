@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.mithrilblades;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.util.Cooldowns;
 import com.orexpansion.util.GradientText;
@@ -50,7 +53,7 @@ public class MithrilBladesItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!(player instanceof ServerPlayer owner)) return InteractionResultHolder.success(stack);
+        if (!(player instanceof ServerPlayer owner)) return HoldUse.quiet(level, stack);
         // Shift + chuột phải: thu kiếm về, giữ nguyên máu, không tính 30s hồi.
         if (owner.isSecondaryUseActive()) {
             boolean recalled = false;
@@ -69,7 +72,7 @@ public class MithrilBladesItem extends Item {
                 owner.getCooldowns().addCooldown(this, 5 * 20);
                 sync(stack, owner);
             }
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
         int summoned = 0;
         for (int slot = 0; slot < MithrilBladesData.COUNT; slot++) {
@@ -87,7 +90,7 @@ public class MithrilBladesItem extends Item {
                     "message.orexpansion.mithril_thousands_blades.none"));
         }
         sync(stack, owner);
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -159,5 +162,16 @@ public class MithrilBladesItem extends Item {
             tooltip.add(Component.translatable(base + "blade", i + 1, state).withStyle(ChatFormatting.GRAY));
         }
         tooltip.add(Component.translatable(base + "lore"));
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
     }
 }

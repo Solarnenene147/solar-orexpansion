@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.prismatcitetrinity;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import net.minecraft.server.level.ServerPlayer;
 import com.orexpansion.util.CooldownBypass;
@@ -59,14 +62,14 @@ public class PrismatciteTrinityItem extends SwordItem implements CooldownBypass 
         ItemStack stack = player.getItemInHand(hand);
         if (player.isSecondaryUseActive()) {
             if (!level.isClientSide) cycle(level, player, stack);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            return HoldUse.quiet(level, stack);
         }
         if (getForm(stack) == FAR) {
             if (!level.isClientSide && !PrismatciteTrinityEvents.ready(player, PrismatciteTrinityEvents.FAR_READY)) {
                 return InteractionResultHolder.fail(stack);
             }
             player.startUsingItem(hand);
-            return InteractionResultHolder.consume(stack);
+            return HoldUse.quiet(level, stack);
         }
         if (!level.isClientSide) {
             boolean done = getForm(stack) == MELEE
@@ -77,7 +80,7 @@ public class PrismatciteTrinityItem extends SwordItem implements CooldownBypass 
                 stack.hurtAndBreak(cost, player, p -> p.broadcastBreakEvent(hand));
             }
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -161,5 +164,16 @@ public class PrismatciteTrinityItem extends SwordItem implements CooldownBypass 
         for (String key : new String[] {"switch", FORM_KEYS[getForm(stack)], "lore"}) {
             tooltip.add(Component.translatable(base + key));
         }
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
     }
 }

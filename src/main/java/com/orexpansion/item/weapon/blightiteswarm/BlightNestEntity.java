@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.blightiteswarm;
 
+import net.minecraft.world.entity.OwnableEntity;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.util.DeployedDevice;
 import java.util.ArrayList;
@@ -29,12 +30,37 @@ public class BlightNestEntity extends DeployedDevice {
     private static final int BUGS = 7;
     private static final int IDLE_LIMIT = 600; // không bám được ai 30s thì gọi về
     static final double RANGE = 16.0;
+    private static final double CHASE_RANGE = 32.0; // đuổi theo mục tiêu chủ đánh
 
     private UUID owner;
     private final List<BlightBugEntity> bugs = new ArrayList<>();
     private final Set<UUID> hostilePlayers = new HashSet<>();
     private boolean spawned;
     private int idle;
+    private LivingEntity marked;
+
+    void mark(LivingEntity e) {
+        if (canMark(e)) marked = e;
+    }
+
+    /** Mục tiêu chủ vừa đánh, còn sống và còn trong tầm đuổi. */
+    LivingEntity marked() {
+        if (marked != null && (marked.isRemoved() || !canMark(marked))) marked = null;
+        return marked;
+    }
+
+    private boolean canMark(LivingEntity e) {
+        ServerPlayer player = ownerPlayer();
+        if (player == null || e == player || !e.isAlive() || e.isSpectator() || e instanceof ArmorStand
+                || e.isAlliedTo(player) || e.distanceToSqr(this) > CHASE_RANGE * CHASE_RANGE
+                || e instanceof OwnableEntity pet && player.getUUID().equals(pet.getOwnerUUID())) return false;
+        return !(e instanceof Player other) || !other.isCreative() && player.canHarmPlayer(other);
+    }
+
+    void recall() {
+        marked = null;
+        bugs.forEach(BlightBugEntity::recall);
+    }
 
     public BlightNestEntity(EntityType<? extends BlightNestEntity> type, Level level) {
         super(type, level);
@@ -102,6 +128,7 @@ public class BlightNestEntity extends DeployedDevice {
     }
 
     boolean isHostile(LivingEntity e) {
+        if (e == marked()) return true;
         ServerPlayer player = ownerPlayer();
         if (player == null || e == player || !e.isAlive() || e.isSpectator() || e instanceof ArmorStand
                 || e.isAlliedTo(player) || e.distanceToSqr(this) > RANGE * RANGE) return false;

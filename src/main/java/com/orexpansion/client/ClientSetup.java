@@ -64,9 +64,11 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.RESONANCE_NOTE.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.DEMON_SEED.get(),
-                net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+                context -> new com.orexpansion.client.mesh.MeshProjectileRenderer<>(context,
+                        e -> com.orexpansion.client.mesh.ProjectileMeshes.DEMON_SEED, 12F, 1.0F));
         event.registerEntityRenderer(ModEntities.FATE_BULLET.get(),
-                net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+                context -> new com.orexpansion.client.mesh.MeshProjectileRenderer<>(context,
+                        e -> com.orexpansion.client.mesh.ProjectileMeshes.FATE_BULLET, 15F, 1.0F));
         event.registerEntityRenderer(ModEntities.VOLTAITE_DISC.get(), VoltaiteDiscRenderer::new);
         event.registerEntityRenderer(ModEntities.HELD_BLOCK.get(), HeldBlockRenderer::new);
         event.registerEntityRenderer(ModEntities.AZURITE_LANTERN.get(), AzuriteLanternRenderer::new);
@@ -157,6 +159,18 @@ public class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void registerDiscProperty(FMLClientSetupEvent event) {
+        // Góc nhìn thứ nhất: model riêng để chỉnh tư thế khi Punchy! vẽ tay kiểu góc nhìn thứ ba
+        event.enqueueWork(() -> ItemProperties.register(ModItems.VOLTAITE_DISC.get(),
+                new ResourceLocation(OrExpansion.MOD_ID, "first_person"),
+                (stack, level, entity, seed) -> {
+                    net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                    return mc.player != null && entity == mc.player
+                            && mc.options.getCameraType().isFirstPerson() ? 1.0F : 0.0F;
+                }));
+    }
+
+    @SubscribeEvent
     public static void registerGateProperty(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ItemProperties.register(ModItems.CELESTIUM_GATE.get(),
                 new ResourceLocation(OrExpansion.MOD_ID, "raised"),
@@ -164,12 +178,12 @@ public class ClientSetup {
                         && entity.getUseItem() == stack ? 1.0F : 0.0F));
     }
 
-    // Vanilla giảm tốc còn 20% khi giữ vật phẩm; khiên này cho đi 60% để còn xoay chuyển.
+    // Vanilla giảm tốc còn 20% khi giữ vật phẩm; khiên ĐẶC BIỆT (Shift + chuột phải) cho đi 60%.
     @Mod.EventBusSubscriber(modid = OrExpansion.MOD_ID, value = Dist.CLIENT)
     public static class GateMovement {
         @SubscribeEvent
         public static void onInput(net.minecraftforge.client.event.MovementInputUpdateEvent event) {
-            if (com.orexpansion.item.weapon.celestiumgate.CelestiumGateEvents.isRaised(event.getEntity())) {
+            if (com.orexpansion.item.weapon.celestiumgate.CelestiumGateEvents.isSpecialRaised(event.getEntity())) {
                 event.getInput().leftImpulse *= 3.0F;
                 event.getInput().forwardImpulse *= 3.0F;
             }
@@ -201,6 +215,7 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(VerdigrisiteWhipRenderer.HOOK);
+        event.register(com.orexpansion.item.weapon.voltaitedisc.VoltaiteDiscItemRenderer.MODEL);
         event.register(com.orexpansion.item.weapon.abyssaliteharpoon.HarpoonRenderer.MODEL);
         event.register(AetherstoneProjectorRenderer.BASE);
         event.register(AetherstoneProjectorRenderer.HEAD);

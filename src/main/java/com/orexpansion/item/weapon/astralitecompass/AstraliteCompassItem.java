@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.astralitecompass;
 
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
@@ -92,7 +93,7 @@ public class AstraliteCompassItem extends Item implements CooldownBypass {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) {
             if (player instanceof ServerPlayer serverPlayer) scan(serverPlayer, hand);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            return HoldUse.quiet(level, stack);
         }
         if (!armed(stack)) {
             player.startUsingItem(hand);
@@ -102,7 +103,7 @@ public class AstraliteCompassItem extends Item implements CooldownBypass {
             player.getCooldowns().addCooldown(this, COOLDOWN);
             stack.hurtAndBreak(SKILL_WEAR, player, p -> p.broadcastBreakEvent(hand));
         }
-        return InteractionResultHolder.consume(stack);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -170,5 +171,15 @@ public class AstraliteCompassItem extends Item implements CooldownBypass {
             tooltip.add(Component.translatable(base + "none"));
         }
         tooltip.add(Component.translatable(base + "lore"));
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
+
+    @Override
+    public boolean canContinueUsing(ItemStack oldStack, ItemStack newStack) {
+        return oldStack.is(newStack.getItem());
     }
 }

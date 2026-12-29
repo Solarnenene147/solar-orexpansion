@@ -1,0 +1,68 @@
+{
+  "itemSpecific": {
+    "orexpansion:abyssalite_harpoon": {
+      "kind": "TRIDENT",
+      "armKind": "TRIDENT"
+    },
+    "orexpansion:ferrumite_maul": {
+      "kind": "AXE",
+      "armKind": "AXE"
+    },
+    "orexpansion:cobaltite_anchor": {
+      "kind": "AXE",
+      "armKind": "AXE"
+    },
+    "orexpansion:malachite_claw": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:electrum_orbit": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:celestium_gate": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:imperialite_scepter": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:crysteel_scythe": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:voidquartz_mirror": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:solarite_flare_disc": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:adamantite_drill": {
+      "kind": "PICKAXE",
+      "armKind": "PICKAXE"
+    },
+    "orexpansion:mithril_thousands_blades": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:sunforged_executioner": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:magmarite_launcher": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:phantomite_reaper": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    },
+    "orexpansion:singularium_excalibur": {
+      "kind": "SWORD",
+      "armKind": "SWORD"
+    }
+  }
+}

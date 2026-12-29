@@ -61,6 +61,7 @@ public final class HarpoonAbilities {
     static void throwHarpoon(ServerPlayer player, ItemStack stack) {
         if (thrownHarpoon(player) != null || isAirborne(player)) return;
         HarpoonEntity harpoon = new HarpoonEntity(player.level(), player);
+        harpoon.setWeapon(stack);
         player.level().addFreshEntity(harpoon);
         player.getPersistentData().putInt(ID, harpoon.getId());
         stack.getOrCreateTag().putBoolean(AbyssaliteHarpoonItem.OUT_TAG, true);

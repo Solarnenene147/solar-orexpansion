@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.blightiteswarm;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.util.Cooldowns;
 import com.orexpansion.util.GradientText;
@@ -23,8 +26,17 @@ public class BlightiteSwarmItem extends Item {
     }
 
     @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isShiftKeyDown()) return InteractionResultHolder.pass(stack);
+        if (player instanceof ServerPlayer server) BlightPower.recall(server);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() instanceof ServerPlayer player) {
+            if (player.isShiftKeyDown() && BlightPower.recall(player)) return InteractionResult.CONSUME;
             Vec3 pos = Vec3.atBottomCenterOf(context.getClickedPos().relative(context.getClickedFace()));
             if (BlightPower.place(player, pos)) {
                 context.getItemInHand().hurtAndBreak(1, player, p -> p.broadcastBreakEvent(context.getHand()));

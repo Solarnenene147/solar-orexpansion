@@ -1,5 +1,8 @@
 package com.orexpansion.item.weapon.crysteelscythe;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModItems;
 import java.util.List;
@@ -66,7 +69,7 @@ public class CrysteelScytheItem extends SwordItem {
             return InteractionResultHolder.pass(stack);
         }
         if (!level.isClientSide) RockDiveEntity.surface(player);
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return HoldUse.quiet(level, stack);
     }
 
     @Override
@@ -76,8 +79,25 @@ public class CrysteelScytheItem extends SwordItem {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.orexpansion.behead"));
         for (String key : new String[]{"ability1", "detail1", "detail2", "ability2", "detail3", "lore"}) {
             tooltip.add(Component.translatable("tooltip.orexpansion.crysteel_scythe." + key));
         }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
+
+    // Kiếm / lưỡi hái: không đập được khối (cả sinh tồn lẫn sáng tạo).
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return 0.0F;
     }
 }

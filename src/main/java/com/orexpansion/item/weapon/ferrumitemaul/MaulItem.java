@@ -1,5 +1,20 @@
 package com.orexpansion.item.weapon.ferrumitemaul;
 
+import net.minecraftforge.common.ToolActions;
+import net.minecraftforge.common.ToolAction;
+import net.minecraftforge.common.TierSortingRegistry;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.core.BlockPos;
+import com.google.common.collect.Multimap;
+import com.google.common.collect.ImmutableMultimap;
+import java.util.UUID;
 import com.orexpansion.registry.ModSounds;
 import java.util.List;
 
@@ -45,6 +60,59 @@ public class MaulItem extends SwordItem {
      */
     public MaulItem(Tier tier, int attackDamageModifier, float attackSpeedModifier, Item.Properties properties) {
         super(tier, attackDamageModifier, attackSpeedModifier, properties);
+    }
+
+    // ---- Heavy hits + mining ----
+    private static final double EXTRA_KNOCKBACK = 1.0;
+    private static final UUID KNOCKBACK_UUID = UUID.fromString("6f1c2a9e-3b7d-4c51-9a0e-2d8f5b41c7a3");
+
+    @Override
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        Multimap<Attribute, AttributeModifier> base = super.getDefaultAttributeModifiers(slot);
+        if (slot != EquipmentSlot.MAINHAND) return base;
+        return ImmutableMultimap.<Attribute, AttributeModifier>builder()
+                .putAll(base)
+                .put(Attributes.ATTACK_KNOCKBACK, new AttributeModifier(KNOCKBACK_UUID,
+                        "Hammer knockback", EXTRA_KNOCKBACK, AttributeModifier.Operation.ADDITION))
+                .build();
+    }
+
+    @Override
+    public boolean canDisableShield(ItemStack stack, ItemStack shield, LivingEntity entity, LivingEntity attacker) {
+        return true;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                ? getTier().getSpeed() : super.getDestroySpeed(stack, state);
+    }
+
+    @Override
+    public boolean isCorrectToolForDrops(BlockState state) {
+        return (state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                && TierSortingRegistry.isCorrectTierForDrops(getTier(), state))
+                || super.isCorrectToolForDrops(state);
+    }
+
+    @Override
+    public boolean canPerformAction(ItemStack stack, ToolAction action) {
+        return action == ToolActions.PICKAXE_DIG || super.canPerformAction(stack, action);
+    }
+
+    @Override
+    public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
+        if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0.0F) {
+            stack.hurtAndBreak(1, miner, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        }
+        return true;
+    }
+
+    // Hiệu suất, Gia tài, Mềm mại
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+        return enchantment.category == EnchantmentCategory.DIGGER
+                || super.canApplyAtEnchantingTable(stack, enchantment);
     }
 
     // ---- Repair with iron OR copper ingots ----
@@ -113,5 +181,10 @@ public class MaulItem extends SwordItem {
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.orexpansion.maul_slam.desc"));
         tooltip.add(Component.translatable("tooltip.orexpansion.maul_slam.lore"));
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
     }
 }
