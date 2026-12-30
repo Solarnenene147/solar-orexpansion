@@ -4,6 +4,7 @@ import com.orexpansion.util.HoldUse;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.orexpansion.util.GradientText;
+import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.registry.ModItems;
 import com.orexpansion.registry.ModSounds;
 
@@ -19,6 +20,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -39,6 +41,23 @@ public class CelestiumGateItem extends Item {
     /** Thời gian giữ khiên tối đa và hồi chiêu sau khi hạ (tick). */
     public static final int MAX_HOLD = 10 * 20;
     public static final int COOLDOWN = 4 * 20;
+    /*
+     * Hồi chiêu RIÊNG của khiên đặc biệt. Không dùng ItemCooldowns vì nó khoá cả vật phẩm,
+     * tức là khoá luôn khiên thường. Mốc thật lưu theo người chơi; bản sao trên ItemStack để client biết.
+     */
+    private static final String PLAYER_READY_KEY = "orexpansion_gate_special_ready";
+    private static final String STACK_READY_TAG = "GateSpecialReadyAt";
+
+    /** Số tick hồi chiêu khiên đặc biệt còn lại ghi trên item (0 = sẵn sàng). */
+    public static int specialCooldown(ItemStack stack, Level level) {
+        return stack.hasTag() ? ticksLeft(stack.getTag().getLong(STACK_READY_TAG), level) : 0;
+    }
+
+    private static int ticksLeft(long readyAt, Level level) {
+        long left = readyAt - level.getGameTime();
+        return left > 0 && left <= COOLDOWN ? (int) left : 0; // mốc lạ (thế giới khác) thì bỏ qua
+    }
+
     /** Đánh dấu lần giơ khiên hiện tại là khiên ĐẶC BIỆT (Shift + chuột phải). */
     public static final String SPECIAL_TAG = "GateSpecial";
 
@@ -80,7 +99,15 @@ public class CelestiumGateItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         // Chuột phải thường: chặn đòn kiểu khiên (mất độ bền). Shift + chuột phải: khiên đặc biệt.
-        stack.getOrCreateTag().putBoolean(SPECIAL_TAG, player.isShiftKeyDown());
+        // Khiên đặc biệt đang hồi thì Shift + chuột phải vẫn dựng khiên thường.
+        int left = Math.max(specialCooldown(stack, level),
+                ticksLeft(player.getPersistentData().getLong(PLAYER_READY_KEY), level));
+        boolean special = player.isShiftKeyDown() && left == 0;
+        if (player.isShiftKeyDown() && left > 0 && level.isClientSide) {
+            WeaponMessage.show(player, "celestium_gate",
+                    Component.translatable("message.orexpansion.celestium_gate.cooldown", (left + 19) / 20));
+        }
+        stack.getOrCreateTag().putBoolean(SPECIAL_TAG, special);
         player.startUsingItem(hand);
         if (!level.isClientSide) {
             CelestiumGateEvents.resetCharge(stack); // mỗi lần dựng khiên bắt đầu tích lại từ 0
@@ -97,7 +124,7 @@ public class CelestiumGateItem extends Item {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.NONE;
+        return UseAnim.BLOCK; // cả hai kiểu đỡ đều dùng hoạt ảnh khiên vanilla
     }
 
     /** Forge gọi khi ngừng giữ vì bất kỳ lý do gì (thả chuột, hết giờ, đổi ô). */
@@ -105,7 +132,11 @@ public class CelestiumGateItem extends Item {
     public void onStopUsing(ItemStack stack, LivingEntity entity, int count) {
         if (entity instanceof Player player) {
             boolean special = isSpecial(stack);
-            if (special) player.getCooldowns().addCooldown(ModItems.CELESTIUM_GATE.get(), COOLDOWN);
+            if (special) {
+                long readyAt = player.level().getGameTime() + COOLDOWN;
+                player.getPersistentData().putLong(PLAYER_READY_KEY, readyAt);
+                stack.getOrCreateTag().putLong(STACK_READY_TAG, readyAt);
+            }
             if (!player.level().isClientSide && !special) {
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                         ModSounds.GATE_LOWER.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
@@ -117,6 +148,15 @@ public class CelestiumGateItem extends Item {
                         ModSounds.GATE_LOWER.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
             }
         }
+    }
+
+    // Đồng bộ mốc hồi chiêu sang mọi Celestium Gate trong túi (kể cả sau khi vào lại game).
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (level.isClientSide || !(entity instanceof Player player)) return;
+        long readyAt = player.getPersistentData().getLong(PLAYER_READY_KEY);
+        long onStack = stack.hasTag() ? stack.getTag().getLong(STACK_READY_TAG) : 0L;
+        if (onStack != readyAt) stack.getOrCreateTag().putLong(STACK_READY_TAG, readyAt);
     }
 
     // Trừ độ bền làm đổi NBT: không được vì thế mà hạ khiên / giật hoạt ảnh.

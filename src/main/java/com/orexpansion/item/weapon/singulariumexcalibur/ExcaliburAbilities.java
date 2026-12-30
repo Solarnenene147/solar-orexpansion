@@ -49,6 +49,7 @@ public final class ExcaliburAbilities {
     static final int DIVE_COOLDOWN = 3 * 20;     // chống nhảy liên tục để bất tử
     static final int DIVE_MAX = 60;
     static final int COMBO = 5;                  // đòn thứ 5 cường hoá
+    static final int COMBO_TIMEOUT = 3 * 20;     // không chém trúng tiếp thì mất stack
     static final float BASE_PIERCE = 0.2F;
     static final float BOLT_DAMAGE = 8.0F;
     static final float BEAM_DAMAGE = 15.0F;
@@ -61,6 +62,7 @@ public final class ExcaliburAbilities {
     private static final String HITS = "excal_hits";
     private static final String AWAKE_HITS = "excal_awake_hits";
     private static final String FULL = "excal_full";
+    private static final String HIT_AT = "excal_hit_at";
     private static final String DIVE_START = "excal_dive_start";
     private static final String DIVE_END = "excal_dive_end";
     private static final String LANDED = "excal_dive_landed";
@@ -132,6 +134,7 @@ public final class ExcaliburAbilities {
         int hits = data.getInt(HITS);
         boolean empowered = full && hits >= COMBO - 1;
         slow(target, empowered ? 4 : 0);
+        data.putLong(HIT_AT, player.level().getGameTime());
         if (!full) return;
 
         if (empowered) {
@@ -161,6 +164,28 @@ public final class ExcaliburAbilities {
         }
         data.putInt(AWAKE_HITS, count);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y, at.z, 12, 0.3, 0.3, 0.3, 0.1);
+    }
+
+    /** Quá 3s không chém trúng: xoá stack và tắt hào quang trên kiếm. */
+    @SubscribeEvent
+    public static void expireCombo(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+        CompoundTag data = player.getPersistentData();
+        int hits = data.getInt(HITS);
+        long since = player.level().getGameTime() - data.getLong(HIT_AT);
+        if (hits > 0 && (since > COMBO_TIMEOUT || since < 0)) { // since < 0: đã sang thế giới khác
+            hits = 0;
+            data.putInt(HITS, 0);
+        }
+        if (hits >= COMBO - 1) return;
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.getItem() instanceof ExcaliburItem && stack.hasTag()
+                    && stack.getTag().getBoolean(ExcaliburItem.CHARGED)) {
+                stack.getTag().putBoolean(ExcaliburItem.CHARGED, false);
+            }
+        }
     }
 
     @SubscribeEvent

@@ -20,7 +20,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -93,8 +92,8 @@ public class VoidquartzMirrorEvents {
     }
 
     private static boolean isEnemy(LivingEntity target, Player player) {
-        return target instanceof Enemy || target instanceof Player
-                || (target instanceof Mob mob && mob.getTarget() == player);
+        if (target instanceof net.minecraft.world.entity.OwnableEntity pet && player.getUUID().equals(pet.getOwnerUUID())) return false;
+        return target instanceof Mob || target instanceof Player;
     }
 
     @SubscribeEvent

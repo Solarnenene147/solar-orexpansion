@@ -1,5 +1,7 @@
 package com.orexpansion.item.weapon.solariteflaredisc;
 
+import com.orexpansion.util.CooldownBypass;
+import net.minecraft.server.level.ServerPlayer;
 import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModEntities;
@@ -23,7 +25,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class SolariteFlareDiscItem extends Item {
+public class SolariteFlareDiscItem extends Item implements CooldownBypass {
 
     // ---- Chỉ số (sửa ở đây) ----
     private static final int COOLDOWN = 10 * 20;
@@ -38,6 +40,7 @@ public class SolariteFlareDiscItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel server)) return HoldUse.quiet(level, stack);
+        if (player.isShiftKeyDown() && recall(server, player)) return HoldUse.quiet(level, stack);
 
         LightCloneEntity clone = ModEntities.LIGHT_CLONE.get().create(server);
         if (clone == null) return InteractionResultHolder.fail(stack);
@@ -58,6 +61,26 @@ public class SolariteFlareDiscItem extends Item {
         SolariteFlareDiscEvents.arm(player);
         player.getCooldowns().addCooldown(this, COOLDOWN);
         return HoldUse.quiet(level, stack);
+    }
+
+    private static boolean recall(ServerLevel level, Player player) {
+        var clones = level.getEntitiesOfClass(LightCloneEntity.class, player.getBoundingBox().inflate(64),
+                c -> c.isAlive() && player.getUUID().equals(c.owner()));
+        for (LightCloneEntity c : clones) {
+            level.sendParticles(ParticleTypes.POOF, c.getX(), c.getY(0.5), c.getZ(), 15, 0.3, 0.5, 0.3, 0.02);
+            c.discard();
+        }
+        return !clones.isEmpty();
+    }
+
+    @Override
+    public boolean usableOnCooldown(Player player, ItemStack stack) {
+        return player.isShiftKeyDown();
+    }
+
+    @Override
+    public void useOnCooldown(ServerPlayer player, InteractionHand hand) {
+        recall(player.serverLevel(), player);
     }
 
     @Override

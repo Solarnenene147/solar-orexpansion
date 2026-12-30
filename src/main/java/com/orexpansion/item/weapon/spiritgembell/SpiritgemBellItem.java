@@ -1,9 +1,6 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
 import com.orexpansion.util.HoldUse;
-import net.minecraft.world.entity.Entity;
-import com.orexpansion.util.Cooldowns;
-import com.orexpansion.util.CooldownBypass;
 import com.orexpansion.util.GradientText;
 
 import java.util.List;
@@ -20,36 +17,30 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /** Không có chỉ số tấn công: đánh bằng chuông chỉ như đấm tay. */
-public class SpiritgemBellItem extends Item implements CooldownBypass {
+public class SpiritgemBellItem extends Item {
     public SpiritgemBellItem(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (entity instanceof ServerPlayer player && player.tickCount % 10 == 0) {
-            Cooldowns.show(player, this, SoulSummons.nextReady(player));
-        }
-    }
-
-    @Override
-    public boolean usableOnCooldown(Player player, ItemStack stack) {
-        return player.isShiftKeyDown();
-    }
-
-    @Override
-    public void useOnCooldown(ServerPlayer player, InteractionHand hand) {
-        SoulStorage.openScreen(player, false);
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer serverPlayer) {
-            if (player.isShiftKeyDown()) SoulStorage.openScreen(serverPlayer, false);
-            else if (SoulSummons.summon(serverPlayer)) player.getCooldowns().addCooldown(this, 20);
+            if (player.isShiftKeyDown()) bindNearby(serverPlayer);
+            // có lính bên ngoài: mở bảng chọn (chuột trái để gọi / thu); không có: gọi hết
+            else if (SoulSummons.anyOut(serverPlayer)) SoulStorage.openWheel(serverPlayer, false);
+            else if (SoulSummons.summonAll(serverPlayer)) player.getCooldowns().addCooldown(this, 10);
         }
         return HoldUse.quiet(level, stack);
+    }
+
+    /** Shift + chuột phải ở gần đốm linh hồn: thu đốm gần nhất. */
+    private static void bindNearby(ServerPlayer player) {
+        player.level().getEntitiesOfClass(CapturedSoulEntity.class, player.getBoundingBox().inflate(4),
+                        s -> s.isAlive() && s.ownedBy(player))
+                .stream()
+                .min(java.util.Comparator.comparingDouble(s -> s.distanceToSqr(player)))
+                .ifPresent(s -> s.bind(player));
     }
 
     @Override

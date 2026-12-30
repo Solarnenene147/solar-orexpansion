@@ -1,5 +1,7 @@
 package com.orexpansion.item.weapon.singulariumexcalibur;
 
+import com.orexpansion.util.Allies;
+import net.minecraft.server.level.ServerPlayer;
 import com.orexpansion.registry.ModEntities;
 import java.util.List;
 import java.util.UUID;
@@ -24,7 +26,6 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -63,8 +64,8 @@ public class VoidSummonEntity extends PathfinderMob {
     /** Kích thước hiển thị. */
     public float size() {
         return switch (kind()) {
-            case KNIGHT -> 1.35F;
-            case AMALGAM -> 1.2F + Math.min(10, fed()) * 0.12F;
+            case KNIGHT -> 1.6F;
+            case AMALGAM -> 1.0F + Math.min(10, fed()) * 0.1F;
             default -> 0.55F;
         };
     }
@@ -85,6 +86,7 @@ public class VoidSummonEntity extends PathfinderMob {
     private static VoidSummonEntity create(Player player, int kind, Vec3 at, float health) {
         VoidSummonEntity s = new VoidSummonEntity(ModEntities.VOID_SUMMON.get(), player.level());
         s.owner = player.getUUID();
+        Allies.claim(s, s.owner);
         s.entityData.set(KIND, kind);
         s.moveTo(at.x, at.y, at.z, player.getYRot(), 0);
         s.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
@@ -115,6 +117,12 @@ public class VoidSummonEntity extends PathfinderMob {
         big.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60.0 + fed * 14);
         big.heal(20.0F);
         big.refreshDimensions();
+    }
+
+    @Override
+    public void aiStep() {
+        updateSwingTime(); // không phải Monster nên phải tự cập nhật hoạt ảnh vung đòn
+        super.aiStep();
     }
 
     @Override
@@ -166,16 +174,18 @@ public class VoidSummonEntity extends PathfinderMob {
     }
 
     private void retarget(Player player) {
-        LivingEntity pick = player.getLastHurtMob();
-        if (pick == null || !ExcaliburAbilities.canHit(player, pick) || pick.distanceToSqr(player) > 400) {
-            pick = player.getLastHurtByMob();
+        setTarget(Allies.pick(player, player, 16));
+    }
+
+    /** Shift + chuột phải bằng đại đao: thu hết thực thể. false = không có con nào. */
+    static boolean recallAll(ServerPlayer player) {
+        List<VoidSummonEntity> list = owned(player);
+        for (VoidSummonEntity s : list) {
+            player.serverLevel().sendParticles(ParticleTypes.PORTAL, s.getX(), s.getY(0.5), s.getZ(),
+                    20, 0.3, 0.5, 0.3, 0.2);
+            s.discard();
         }
-        if (pick == null || !ExcaliburAbilities.canHit(player, pick) || pick.distanceToSqr(player) > 400) {
-            pick = level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(14, 6, 14),
-                            e -> e instanceof Enemy && ExcaliburAbilities.canHit(player, e)).stream()
-                    .min((a, b) -> Double.compare(a.distanceToSqr(this), b.distanceToSqr(this))).orElse(null);
-        }
-        setTarget(pick);
+        return !list.isEmpty();
     }
 
     @Override
@@ -205,6 +215,8 @@ public class VoidSummonEntity extends PathfinderMob {
 
     @Override
     public EntityDimensions getDimensions(Pose pose) {
+        // khối hỗn tạp bẹt: rộng hơn cao
+        if (kind() == AMALGAM) return EntityDimensions.scalable(1.2F, 0.9F).scale(size());
         return super.getDimensions(pose).scale(size());
     }
 

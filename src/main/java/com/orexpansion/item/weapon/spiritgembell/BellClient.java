@@ -33,6 +33,16 @@ public class BellClient {
         Minecraft.getInstance().setScreen(new SoulScreen(data));
     }
 
+    static void wheel(BellNetwork.Wheel data) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof SoulWheelScreen screen) screen.update(data);
+        else if (!data.refresh() && mc.screen == null) mc.setScreen(new SoulWheelScreen(data));
+    }
+
+    static void askName(BellNetwork.AskName data) {
+        Minecraft.getInstance().setScreen(new SoulNameScreen(data));
+    }
+
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         GHOSTS.clear();

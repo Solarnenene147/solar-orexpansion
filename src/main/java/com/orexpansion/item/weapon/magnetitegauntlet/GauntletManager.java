@@ -22,7 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
@@ -144,7 +143,8 @@ public class GauntletManager {
         return e instanceof LivingEntity
                 && e.isAlive()
                 && !e.isSpectator()
-                && !(e instanceof Enemy)        // hostile mobs cannot be grabbed
+                && !(e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
+                && !(e instanceof net.minecraft.world.entity.boss.wither.WitherBoss)
                 && !(e instanceof ArmorStand)
                 && !isHeld(e.getUUID());
     }

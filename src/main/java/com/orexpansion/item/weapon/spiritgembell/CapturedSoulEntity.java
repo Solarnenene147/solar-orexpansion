@@ -52,9 +52,17 @@ public class CapturedSoulEntity extends Entity {
         if (!player.isShiftKeyDown()) return InteractionResult.PASS;
         if (level().isClientSide) return InteractionResult.SUCCESS;
         if (isRemoved() || !player.getUUID().equals(owner) || !hasBell(player)) return InteractionResult.PASS;
-        SoulStorage.absorb((ServerPlayer) player, soul.copy());
-        discard();
+        bind((ServerPlayer) player);
         return InteractionResult.SUCCESS;
+    }
+
+    boolean ownedBy(Player player) {
+        return player.getUUID().equals(owner);
+    }
+
+    void bind(ServerPlayer player) {
+        SoulStorage.absorb(player, soul.copy());
+        discard();
     }
 
     static boolean hasBell(Player player) {

@@ -1,28 +1,114 @@
 {
-  "loader": "forge:separate_transforms",
-  "gui_light": "front",
-  "base": {
-    "parent": "orexpansion:item/weapon/astralite_compass/model_3d"
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "orexpansion:item/weapon/astralite_compass/icon_2d"
+ },
+ "base": {
+  "parent": "builtin/entity"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/astralite_compass/icon_2d"
+   }
   },
-  "perspectives": {
-    "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "orexpansion:item/weapon/astralite_compass/icon_2d"
-      },
-      "gui_light": "front"
-    },
-    "ground": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "orexpansion:item/weapon/astralite_compass/icon_2d"
-      }
-    },
-    "fixed": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "orexpansion:item/weapon/astralite_compass/icon_2d"
-      }
-    }
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/astralite_compass/icon_2d"
+   }
+  },
+  "fixed": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "orexpansion:item/weapon/astralite_compass/icon_2d"
+   }
   }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.0625
+   },
+   "model": "orexpansion:item/astralite_orion"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.0625,
+    "orexpansion:star_pull": 0.25
+   },
+   "model": "orexpansion:item/weapon/astralite_orion/bow_pulling_0"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.0625,
+    "orexpansion:star_pull": 0.5
+   },
+   "model": "orexpansion:item/weapon/astralite_orion/bow_pulling_1"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.0625,
+    "orexpansion:star_pull": 0.75
+   },
+   "model": "orexpansion:item/weapon/astralite_orion/bow_pulling_2"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.125
+   },
+   "model": "orexpansion:item/astralite_leo"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.1875
+   },
+   "model": "orexpansion:item/astralite_draco"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.25
+   },
+   "model": "orexpansion:item/astralite_hydra"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.25,
+    "orexpansion:star_thrown": 1
+   },
+   "model": "orexpansion:item/weapon/astralite_hydra/thrown"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.3125
+   },
+   "model": "orexpansion:item/astralite_corvus"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.375
+   },
+   "model": "orexpansion:item/astralite_volans"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.4375
+   },
+   "model": "orexpansion:item/astralite_pavo"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.5
+   },
+   "model": "orexpansion:item/astralite_lupus"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.5625
+   },
+   "model": "orexpansion:item/astralite_crater"
+  }
+ ]
 }

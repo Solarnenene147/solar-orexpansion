@@ -13,7 +13,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
@@ -74,10 +73,8 @@ public class AzuriteLanternEntity extends DeployedDevice implements ItemSupplier
     }
 
     private boolean isTarget(Player ownerPlayer, LivingEntity e) {
-        if (e == ownerPlayer || AzuriteLanternItem.isImmune(ownerPlayer, e)) return false;
-        if (e instanceof OwnableEntity pet && ownerPlayer.getUUID().equals(pet.getOwnerUUID())) return false;
-        if (e instanceof Player p) return !p.isCreative() && !p.isSpectator() && ownerPlayer.canHarmPlayer(p);
-        return e instanceof Enemy || e instanceof NeutralMob;
+        return !AzuriteLanternItem.isImmune(ownerPlayer, e)
+                && com.orexpansion.util.Allies.canAttack(ownerPlayer, e);
     }
 
     private void wave(ServerLevel level) {

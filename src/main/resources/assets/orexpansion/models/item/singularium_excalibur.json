@@ -113,5 +113,13 @@
     "layer0": "orexpansion:item/weapon/singularium_excalibur/icon_0"
    }
   }
- }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:awakened": 1.0
+   },
+   "model": "orexpansion:item/singularium_excalibur_awakened"
+  }
+ ]
 }

@@ -348,7 +348,8 @@ public class SatelliteSwarmEntity extends Entity {
                 || e == owner
                 || e.isSpectator()
                 || e instanceof ArmorStand
-                || e.isAlliedTo(owner)) {
+                || e.isAlliedTo(owner)
+                || com.orexpansion.util.Allies.sameSide(owner, e)) {
             return false;
         }
 

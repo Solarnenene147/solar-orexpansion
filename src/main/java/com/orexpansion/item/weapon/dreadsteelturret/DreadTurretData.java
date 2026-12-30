@@ -36,6 +36,7 @@ public class DreadTurretData extends SavedData {
         ItemStack stack;
         long expireAt;
         boolean done; // đã thu hồi, chờ trả item cho chủ
+        boolean boosted; // đã được kích hoạt lửa sớm
     }
 
     /** LinkedHashMap giữ thứ tự đặt: phần tử đầu là ụ cũ nhất. */
@@ -95,12 +96,8 @@ public class DreadTurretData extends SavedData {
             ServerPlayer owner = server.getPlayerList().getPlayer(r.owner);
             if (!r.stack.isEmpty()) {
                 if (owner == null || !owner.isAlive()) continue; // chờ chủ online / hồi sinh
-                if (r.stack.getDamageValue() >= r.stack.getMaxDamage()) {
-                    owner.playNotifySound(SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);
-                } else {
-                    ItemStack back = r.stack.copy();
-                    if (!owner.getInventory().add(back)) owner.drop(back, false);
-                }
+                ItemStack back = r.stack.copy();
+                if (!owner.getInventory().add(back)) owner.drop(back, false);
             }
             records.remove(id);
             setDirty();
@@ -116,6 +113,7 @@ public class DreadTurretData extends SavedData {
             r.stack = ItemStack.of(c.getCompound("Item"));
             r.expireAt = c.getLong("ExpireAt");
             r.done = c.getBoolean("Done");
+            r.boosted = c.getBoolean("Boosted");
             data.records.put(c.getUUID("Id"), r);
         }
         return data;
@@ -131,6 +129,7 @@ public class DreadTurretData extends SavedData {
             c.put("Item", r.stack.save(new CompoundTag()));
             c.putLong("ExpireAt", r.expireAt);
             c.putBoolean("Done", r.done);
+            c.putBoolean("Boosted", r.boosted);
             list.add(c);
         });
         tag.put("Turrets", list);

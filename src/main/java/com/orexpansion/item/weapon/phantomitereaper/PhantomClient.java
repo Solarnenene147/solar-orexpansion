@@ -115,6 +115,11 @@ public final class PhantomClient {
         if (!(event.getEntity() instanceof Player player) || !player.level().isClientSide) return;
         State s = state(player);
         if (s == null) return;
+        if (s.mode == PhantomNetwork.PHANTOM) {
+            // đi bộ, xuyên tường ngang, không xuyên sàn (chỉ người chơi này tự mô phỏng chuyển động của mình)
+            if (player instanceof LocalPlayer) PhantomWalk.tick(player);
+            return;
+        }
         player.noPhysics = true;
         player.setOnGround(false);
         player.setForcedPose(Pose.STANDING);

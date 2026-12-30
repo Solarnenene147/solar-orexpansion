@@ -65,7 +65,9 @@ public class ExcaliburItem extends Item {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(stack);
 
         if (player.isShiftKeyDown()) {
-            if (player instanceof ServerPlayer server) ExcaliburAbilities.awaken(server, stack);
+            if (player instanceof ServerPlayer server && !VoidSummonEntity.recallAll(server)) {
+                ExcaliburAbilities.awaken(server, stack);
+            }
             return HoldUse.quiet(level, stack);
         }
 

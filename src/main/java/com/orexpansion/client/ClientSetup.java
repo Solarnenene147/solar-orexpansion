@@ -172,10 +172,28 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void registerGateProperty(FMLClientSetupEvent event) {
+        // Cả hai kiểu đỡ: giơ khiên ra trước như khiên vanilla
         event.enqueueWork(() -> ItemProperties.register(ModItems.CELESTIUM_GATE.get(),
-                new ResourceLocation(OrExpansion.MOD_ID, "raised"),
+                new ResourceLocation(OrExpansion.MOD_ID, "blocking"),
                 (stack, level, entity, seed) -> entity != null && entity.isUsingItem()
                         && entity.getUseItem() == stack ? 1.0F : 0.0F));
+    }
+
+    // Vạch hồi chiêu khiên đặc biệt ở mép trên icon (khiên thường vẫn dùng được).
+    @SubscribeEvent
+    public static void registerGateDecorator(net.minecraftforge.client.event.RegisterItemDecorationsEvent event) {
+        event.register(ModItems.CELESTIUM_GATE.get(), (graphics, font, stack, x, y) -> {
+            var level = net.minecraft.client.Minecraft.getInstance().level;
+            if (level == null) return false;
+            int left = com.orexpansion.item.weapon.celestiumgate.CelestiumGateItem.specialCooldown(stack, level);
+            if (left <= 0) return false;
+            int width = net.minecraft.util.Mth.ceil(
+                    14.0F * left / com.orexpansion.item.weapon.celestiumgate.CelestiumGateItem.COOLDOWN);
+            var type = net.minecraft.client.renderer.RenderType.guiOverlay();
+            graphics.fill(type, x + 1, y, x + 15, y + 2, 0xFF000000);
+            graphics.fill(type, x + 1, y, x + 1 + width, y + 1, 0xFFFFD83D);
+            return false;
+        });
     }
 
     // Vanilla giảm tốc còn 20% khi giữ vật phẩm; khiên ĐẶC BIỆT (Shift + chuột phải) cho đi 60%.

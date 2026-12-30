@@ -1,5 +1,12 @@
 package com.orexpansion.item.weapon.dreadsteelturret;
 
+import com.orexpansion.util.Allies;
+import java.util.Optional;
+import net.minecraft.world.InteractionResult;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import com.orexpansion.OrExpansion;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,13 +35,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Ụ súng đứng yên, 30 máu. 5 giây cuối chuyển sang dạng netherflame. */
+@Mod.EventBusSubscriber(modid = OrExpansion.MOD_ID)
 public class DreadsteelTurretEntity extends Mob {
 
     private static final double RANGE = 16.0;
     private static final int FLAME_WINDOW = 5 * 20;
     private static final int NORMAL_INTERVAL = 30;
     private static final int FLAME_INTERVAL = 20;
-    private static final int MEMORY = 10 * 20; // nhớ kẻ địch của chủ trong 10s
+    private static final int FORCED_FLAME = 10 * 20; // Shift + chuột phải: vào lửa sớm trong 10s
+
+    private static final EntityDataAccessor<Optional<UUID>> OWNER =
+            SynchedEntityData.defineId(DreadsteelTurretEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 
     private static final EntityDataAccessor<Boolean> FLAME =
             SynchedEntityData.defineId(DreadsteelTurretEntity.class, EntityDataSerializers.BOOLEAN);
@@ -60,6 +71,7 @@ public class DreadsteelTurretEntity extends Mob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(FLAME, false);
+        entityData.define(OWNER, Optional.empty());
         entityData.define(AIM_YAW, 0.0F);
         entityData.define(AIM_PITCH, 0.0F);
     }
@@ -74,6 +86,32 @@ public class DreadsteelTurretEntity extends Mob {
 
     public float aimPitch() {
         return entityData.get(AIM_PITCH);
+    }
+
+    void setOwner(UUID owner) {
+        entityData.set(OWNER, Optional.of(owner));
+        Allies.claim(this, owner);
+    }
+
+    @SubscribeEvent
+    public static void onSneakUse(PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getTarget() instanceof DreadsteelTurretEntity turret) || !event.getEntity().isShiftKeyDown()
+                || !event.getEntity().getUUID().equals(turret.entityData.get(OWNER).orElse(null))) return;
+        // cầm gì cũng được: chặn luôn tác dụng của vật phẩm trên tay
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        if (event.getLevel() instanceof ServerLevel server) turret.overdrive(server);
+    }
+
+    private void overdrive(ServerLevel server) {
+        DreadTurretData data = DreadTurretData.get(server.getServer());
+        DreadTurretData.Record record = data.record(getUUID());
+        if (record == null || record.done || record.boosted || isFlame() || isDeadOrDying()) return;
+        record.boosted = true;
+        record.expireAt = server.getServer().overworld().getGameTime() + FORCED_FLAME;
+        data.setDirty();
+        entityData.set(FLAME, true);
+        playAt(SoundEvents.BLAZE_AMBIENT, 1.0F, 0.6F);
     }
 
     void aim(float yaw, float pitch) {
@@ -99,7 +137,8 @@ public class DreadsteelTurretEntity extends Mob {
             return;
         }
         long remaining = record.expireAt - server.getServer().overworld().getGameTime();
-        boolean flame = remaining <= FLAME_WINDOW;
+        boolean flame = record.boosted || remaining <= FLAME_WINDOW;
+        if (!entityData.get(OWNER).isPresent()) setOwner(record.owner); // trụ đặt từ bản cũ
         if (flame && !isFlame()) {
             entityData.set(FLAME, true);
             playAt(SoundEvents.BLAZE_AMBIENT, 1.0F, 0.6F);
@@ -115,7 +154,7 @@ public class DreadsteelTurretEntity extends Mob {
         double flat = Math.sqrt(to.x * to.x + to.z * to.z);
         aim((float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, flat)));
 
-        // Dạng lửa: đúng 5 phát, mỗi giây 1 phát, tính theo thời gian còn lại.
+        // Dạng lửa: mỗi giây 1 phát, tính theo thời gian còn lại.
         boolean fire = flame ? remaining > 0 && remaining % FLAME_INTERVAL == 0 : reload == 0;
         if (!fire) return;
         reload = NORMAL_INTERVAL;
@@ -138,40 +177,13 @@ public class DreadsteelTurretEntity extends Mob {
         level().playSound(null, blockPosition(), sound, SoundSource.PLAYERS, volume, pitch);
     }
 
-    /** Ưu tiên: kẻ chủ đang đánh / đang đánh chủ, sau đó tới sinh vật thù địch. Cùng mức thì gần nhất. */
     private LivingEntity findTarget(ServerPlayer owner) {
-        List<LivingEntity> near = level().getEntitiesOfClass(LivingEntity.class,
-                getBoundingBox().inflate(RANGE), e -> canTarget(e, owner));
-        LivingEntity best = null;
-        int bestRank = Integer.MAX_VALUE;
-        double bestDistance = Double.MAX_VALUE;
-        for (LivingEntity e : near) {
-            int rank;
-            if (fightingOwner(e, owner)) rank = 0;
-            else if (e instanceof Enemy && !(e instanceof NeutralMob)) rank = 1;
-            else continue;
-            double distance = distanceToSqr(e);
-            if (rank < bestRank || (rank == bestRank && distance < bestDistance)) {
-                best = e;
-                bestRank = rank;
-                bestDistance = distance;
-            }
-        }
-        return best;
-    }
-
-    private static boolean fightingOwner(LivingEntity e, ServerPlayer owner) {
-        if (e == owner.getLastHurtMob() && owner.tickCount - owner.getLastHurtMobTimestamp() < MEMORY) return true;
-        if (e == owner.getLastHurtByMob() && owner.tickCount - owner.getLastHurtByMobTimestamp() < MEMORY) return true;
-        return e instanceof Mob mob && mob.getTarget() == owner;
-    }
-
-    private boolean canTarget(LivingEntity e, ServerPlayer owner) {
-        if (!e.isAlive() || e == owner || e instanceof DreadsteelTurretEntity || e instanceof ArmorStand) return false;
-        if (e.isInvulnerable() || e.isAlliedTo(owner)) return false;
-        if (e instanceof OwnableEntity pet && owner.getUUID().equals(pet.getOwnerUUID())) return false;
-        if (e instanceof Player p && (p.isCreative() || p.isSpectator() || !owner.canHarmPlayer(p))) return false;
-        return distanceToSqr(e) <= RANGE * RANGE && hasLineOfSight(e);
+        return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(RANGE),
+                        e -> distanceToSqr(e) <= RANGE * RANGE && Allies.canAttack(owner, e) && hasLineOfSight(e))
+                .stream()
+                .min(java.util.Comparator.<LivingEntity>comparingInt(e -> Allies.rank(owner, e))
+                        .thenComparingDouble(e -> distanceToSqr(e)))
+                .orElse(null);
     }
 
     @Override

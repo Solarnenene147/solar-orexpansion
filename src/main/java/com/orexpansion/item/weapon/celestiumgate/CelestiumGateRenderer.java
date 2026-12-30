@@ -40,7 +40,7 @@ public class CelestiumGateRenderer {
         RenderType type = RenderType.entityTranslucentEmissive(TEXTURE);
 
         for (Player player : mc.level.players()) {
-            if (player.isSpectator() || !CelestiumGateEvents.isRaised(player)) continue;
+            if (player.isSpectator() || !CelestiumGateEvents.isSpecialRaised(player)) continue;
 
             float yaw = player.getViewYRot(pt);
             Vec3 at = player.getPosition(pt)

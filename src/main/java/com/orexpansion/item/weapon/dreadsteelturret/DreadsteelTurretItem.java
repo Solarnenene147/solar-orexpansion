@@ -1,7 +1,6 @@
 package com.orexpansion.item.weapon.dreadsteelturret;
 
 import com.orexpansion.registry.ModEntities;
-import com.orexpansion.registry.ModItems;
 import com.orexpansion.util.GradientText;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -22,13 +21,12 @@ import net.minecraft.world.level.Level;
 /** Đặt ụ súng. Item rời túi đồ khi đặt và tự quay về khi ụ hết giờ, hỏng hoặc bị thay thế. */
 public class DreadsteelTurretItem extends Item {
 
-    public static final int USES = 10;
     public static final int COOLDOWN = 30 * 20;
     /** Game time mà item này dùng lại được (hồi chiêu riêng từng cái). */
     public static final String READY_AT = "ReadyAt";
 
     public DreadsteelTurretItem(Properties properties) {
-        super(properties.durability(USES).fireResistant());
+        super(properties.stacksTo(1).fireResistant());
     }
 
     private static long cooldownLeft(ItemStack stack, @Nullable Level level) {
@@ -59,9 +57,9 @@ public class DreadsteelTurretItem extends Item {
         ItemStack stored = ItemStack.EMPTY;
         if (!player.getAbilities().instabuild) {
             stored = stack.copy();
-            stored.setDamageValue(stored.getDamageValue() + 1);
             stack.shrink(1);
         }
+        turret.setOwner(owner.getUUID());
         DreadTurretData.get(owner.server).deploy(owner.server, turret.getUUID(), owner.getUUID(), stored);
         server.addFreshEntity(turret);
         server.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.5F, 1.6F);
@@ -94,11 +92,6 @@ public class DreadsteelTurretItem extends Item {
         static Level level() {
             return net.minecraft.client.Minecraft.getInstance().level;
         }
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
-        return repair.is(ModItems.ingot("dreadsteel").get());
     }
 
     @Override

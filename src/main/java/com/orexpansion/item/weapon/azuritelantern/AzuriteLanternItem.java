@@ -1,5 +1,9 @@
 package com.orexpansion.item.weapon.azuritelantern;
 
+import com.orexpansion.util.CooldownBypass;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import com.orexpansion.registry.ModSounds;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.util.GradientText;
@@ -16,7 +20,6 @@ import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +31,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = OrExpansion.MOD_ID)
-public class AzuriteLanternItem extends Item {
+public class AzuriteLanternItem extends Item implements CooldownBypass {
     private static final String ACTIVE = "AzuriteLantern";
     private static final String IMMUNE = "AzuriteImmune";
     private static final int USES = 10;
@@ -58,6 +61,7 @@ public class AzuriteLanternItem extends Item {
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
         if (!level.isClientSide) {
+            if (player.isShiftKeyDown() && recall((ServerPlayer) player)) return InteractionResult.CONSUME;
             BlockPos pos = ctx.getClickedPos().relative(ctx.getClickedFace());
             AzuriteLanternEntity lantern = ModEntities.AZURITE_LANTERN.get().create(level);
             if (lantern == null) return InteractionResult.FAIL;
@@ -74,12 +78,42 @@ public class AzuriteLanternItem extends Item {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    private static boolean recall(ServerPlayer player) {
+        UUID id = activeLantern(player);
+        if (id == null) return false;
+        for (ServerLevel level : player.server.getAllLevels()) {
+            if (level.getEntity(id) instanceof AzuriteLanternEntity lantern && !lantern.isDying()) {
+                lantern.discard();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isShiftKeyDown()) return InteractionResultHolder.pass(stack);
+        if (player instanceof ServerPlayer server) recall(server);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Override
+    public boolean usableOnCooldown(Player player, ItemStack stack) {
+        return player.isShiftKeyDown();
+    }
+
+    @Override
+    public void useOnCooldown(ServerPlayer player, InteractionHand hand) {
+        recall(player);
+    }
+
     @SubscribeEvent
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
         Player player = event.getEntity();
         if (!player.isShiftKeyDown() || !(event.getItemStack().getItem() instanceof AzuriteLanternItem)) return;
         if (!(event.getTarget() instanceof LivingEntity target)
-                || !(target instanceof Player || target instanceof NeutralMob)) return;
+                || !(target instanceof Player || target instanceof net.minecraft.world.entity.Mob)) return;
 
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));

@@ -4,15 +4,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 
+/** Chuông đầy: chọn linh hồn bị thay. */
 public class SoulScreen extends Screen {
     private final BellNetwork.Open data;
 
     public SoulScreen(BellNetwork.Open data) {
-        super(data.replace()
-                ? Component.translatable("gui.orexpansion.spiritgem_bell.replace", data.incoming())
-                : Component.translatable("gui.orexpansion.spiritgem_bell.select"));
+        super(Component.translatable("gui.orexpansion.spiritgem_bell.replace", data.incoming()));
         this.data = data;
     }
 
@@ -22,17 +20,13 @@ public class SoulScreen extends Screen {
         int y = height / 2 - 70;
         for (int i = 0; i < data.names().size(); i++) {
             int index = i;
-            MutableComponent label = data.names().get(i).copy();
-            if (data.seconds().get(i) > 0) label.append(" (" + data.seconds().get(i) + "s)");
-            if (!data.replace() && i == data.selected()) label = Component.literal("> ").append(label);
-            addRenderableWidget(Button.builder(label, b -> {
-                BellNetwork.choose(data.replace(), index);
+            addRenderableWidget(Button.builder(data.names().get(i), b -> {
                 onClose();
+                BellNetwork.choose(index);
             }).bounds(x, y + i * 24, 200, 20).build());
         }
-        addRenderableWidget(Button.builder(Component.translatable(data.replace()
-                        ? "gui.orexpansion.spiritgem_bell.discard" : "gui.done"), b -> onClose())
-                .bounds(x, y + data.names().size() * 24 + 6, 200, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.orexpansion.spiritgem_bell.discard"),
+                b -> onClose()).bounds(x, y + data.names().size() * 24 + 6, 200, 20).build());
     }
 
     @Override

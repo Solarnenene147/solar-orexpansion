@@ -20,12 +20,13 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public class CompassNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static SimpleChannel CHANNEL;
 
     public record Ore(BlockPos pos, int color) { }
     public record Ores(List<Ore> list) { }
     public record Choose(int index) { }
+    public record Howl() { }
 
     public static void register() {
         if (CHANNEL != null) return;
@@ -42,6 +43,13 @@ public class CompassNetwork {
                 (m, b) -> b.writeByte(m.index()),
                 b -> new Choose(b.readByte()),
                 CompassNetwork::handleChoose);
+        CHANNEL.registerMessage(2, Howl.class, (m, b) -> { }, b -> new Howl(), (m, supplier) -> {
+            NetworkEvent.Context ctx = supplier.get();
+            ctx.enqueueWork(() -> {
+                if (ctx.getSender() != null) ConstellationSkills.howl(ctx.getSender());
+            });
+            ctx.setPacketHandled(true);
+        });
     }
 
     private static void handleOres(Ores msg, Supplier<NetworkEvent.Context> supplier) {
@@ -60,9 +68,13 @@ public class CompassNetwork {
                 ItemStack stack = player.getItemInHand(hand);
                 if (stack.getItem() instanceof AstraliteCompassItem) {
                     // đã khoá hoặc đang hồi chiêu thì không được đổi
-                    if (!AstraliteCompassItem.armed(stack)
+                    if (AstraliteCompassItem.form(stack) == AstraliteCompassItem.COMPASS
                             && !player.getCooldowns().isOnCooldown(stack.getItem())) {
                         AstraliteCompassItem.select(stack, msg.index());
+                        // chòm sao hiện cách đầu 5 block và rọi hào quang xuống (chỉ là hình, không sát thương)
+                        StarFxEntity.spawn(player.serverLevel(), StarFxEntity.HALO, player.position(),
+                                net.minecraft.world.phys.Vec3.ZERO, 1.0F, 70,
+                                Constellation.byIndex(msg.index()), player);
                         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                                 ModSounds.COMPASS_LOCK.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
                     }
@@ -75,6 +87,10 @@ public class CompassNetwork {
 
     static void showOres(ServerPlayer player, List<Ore> ores) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Ores(ores));
+    }
+
+    static void howl() {
+        CHANNEL.sendToServer(new Howl());
     }
 
     static void choose(int index) {

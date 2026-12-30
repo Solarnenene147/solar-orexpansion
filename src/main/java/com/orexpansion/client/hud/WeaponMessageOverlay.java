@@ -39,6 +39,10 @@ public class WeaponMessageOverlay {
         slot = mc.player.getInventory().selected;
     }
 
+    public static void clear() {
+        ticks = 0;
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || ticks <= 0) return;

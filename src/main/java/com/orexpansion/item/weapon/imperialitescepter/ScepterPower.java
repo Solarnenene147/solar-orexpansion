@@ -24,6 +24,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -40,11 +41,13 @@ public final class ScepterPower {
     private static final int COOLDOWN = 600;            // 30s
     private static final float HEAL = 0.5F;             // 50% máu tối đa
     private static final float DAMAGE_MULT = 1.8F;      // +80%
-    private static final double ATTACK_SPEED = 0.5;     // +50% (người chơi)
+    private static final double ATTACK_SPEED = 1.0;     // +100% tốc đánh (cộng thêm vào chỉ số gốc)
+    private static final double MOVE_SPEED = 0.8;       // +80% tốc độ di chuyển (cộng thêm vào chỉ số gốc)
     private static final int MOB_EXTRA_ATTACK = 25;     // mob cận chiến đánh thêm 1 đòn mỗi 1.25s
     private static final int MAX_MARKS = 8;
 
     private static final UUID SPEED_UUID = UUID.fromString("4c1d9a70-2b8e-4d55-a1f3-9e6b7c0a2d18");
+    private static final UUID MOVE_UUID = UUID.fromString("b7e30c52-91d4-4f6a-8a2b-5d1c0e7f3a96");
     private static final String MARKS = "ImperialMarks";
     private static final String READY = "ImperialReady";
     private static final String END = "ImperialEnd";
@@ -138,15 +141,22 @@ public final class ScepterPower {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide || !entity.getPersistentData().contains(END)) return;
         AttributeInstance speed = entity.getAttribute(Attributes.ATTACK_SPEED);
+        AttributeInstance move = entity.getAttribute(Attributes.MOVEMENT_SPEED);
         long left = entity.getPersistentData().getLong(END) - entity.level().getGameTime();
         if (left <= 0 || left > BUFF_TICKS) {
             entity.getPersistentData().remove(END);
             if (speed != null) speed.removeModifier(SPEED_UUID);
+            if (move != null) move.removeModifier(MOVE_UUID);
             return;
         }
+        // MULTIPLY_BASE: cộng thêm theo % chỉ số gốc, mọi chỉ số/buff cũ vẫn giữ nguyên
         if (speed != null && speed.getModifier(SPEED_UUID) == null) {
             speed.addTransientModifier(new AttributeModifier(SPEED_UUID, "Imperial haste",
-                    ATTACK_SPEED, AttributeModifier.Operation.MULTIPLY_TOTAL));
+                    ATTACK_SPEED, AttributeModifier.Operation.MULTIPLY_BASE));
+        }
+        if (move != null && move.getModifier(MOVE_UUID) == null) {
+            move.addTransientModifier(new AttributeModifier(MOVE_UUID, "Imperial swiftness",
+                    MOVE_SPEED, AttributeModifier.Operation.MULTIPLY_BASE));
         }
         // Mob không dùng chỉ số tốc đánh nên được tặng thêm đòn
         if (entity instanceof Mob mob && left % MOB_EXTRA_ATTACK == 0) {
@@ -156,6 +166,18 @@ public final class ScepterPower {
                 mob.swing(InteractionHand.MAIN_HAND);
                 mob.doHurtTarget(target);
             }
+        }
+    }
+
+    /** Mob (không phải người chơi) được đánh dấu mà chết thì bị xoá khỏi danh sách dấu của mọi cây trượng. */
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        LivingEntity dead = event.getEntity();
+        if (dead.level().isClientSide || dead instanceof Player || dead.getServer() == null) return;
+        StringTag id = StringTag.valueOf(dead.getStringUUID());
+        for (ServerPlayer owner : dead.getServer().getPlayerList().getPlayers()) {
+            ListTag list = marks(owner);
+            if (list.remove(id)) data(owner).put(MARKS, list);
         }
     }
 

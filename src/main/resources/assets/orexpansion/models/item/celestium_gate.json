@@ -27,9 +27,9 @@
   "overrides": [
     {
       "predicate": {
-        "orexpansion:raised": 1
+        "orexpansion:blocking": 1
       },
-      "model": "orexpansion:item/weapon/celestium_gate/raised"
+      "model": "orexpansion:item/weapon/celestium_gate/blocking"
     }
   ]
 }

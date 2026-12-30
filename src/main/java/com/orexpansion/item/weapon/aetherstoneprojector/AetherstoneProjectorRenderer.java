@@ -42,11 +42,9 @@ public class AetherstoneProjectorRenderer extends EntityRenderer<AetherstoneProj
         ItemStack stack = entity.getItem();
         draw(stack, BASE, pose, buffers, light, red);
 
-        // Head quay quanh trục đứng đi qua (8, 9) trong model
-        pose.translate(0, 0, 1.0 / 16.0);
+        // Head quay quanh trục đứng đi qua tâm (8, 8) trong model
         pose.mulPose(Axis.YP.rotationDegrees(-entity.headSpin(entity.isDying() ? 0 : partialTick)));
         pose.translate(0, dying * 0.25, 0); // đầu loa bật khỏi trục
-        pose.translate(0, 0, -1.0 / 16.0);
         draw(stack, HEAD, pose, buffers, light, red);
         pose.popPose();
         super.render(entity, yaw, partialTick, pose, buffers, light);

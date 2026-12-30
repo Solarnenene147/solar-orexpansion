@@ -355,4 +355,26 @@ public class ModEntities {
                             .noSave()
                             .fireImmune()
                             .build(new ResourceLocation(OrExpansion.MOD_ID, "void_summon").toString()));
+
+        public static final RegistryObject<EntityType<com.orexpansion.item.weapon.astralitecompass.StarFxEntity>> STAR_FX =
+                ENTITIES.register("star_fx",
+                        () -> EntityType.Builder.<com.orexpansion.item.weapon.astralitecompass.StarFxEntity>of(
+                                        com.orexpansion.item.weapon.astralitecompass.StarFxEntity::new, MobCategory.MISC)
+                                .sized(0.5F, 0.5F)
+                                .noSave()
+                                .noSummon()
+                                .clientTrackingRange(6)
+                                .updateInterval(1)
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "star_fx").toString()));
+
+        public static final RegistryObject<EntityType<com.orexpansion.item.weapon.astralitecompass.StarWolfEntity>> STAR_WOLF =
+                ENTITIES.register("star_wolf",
+                        () -> EntityType.Builder.<com.orexpansion.item.weapon.astralitecompass.StarWolfEntity>of(
+                                        com.orexpansion.item.weapon.astralitecompass.StarWolfEntity::new, MobCategory.MISC)
+                                .sized(1.0F, 1.4F)
+                                .noSave()
+                                .noSummon()
+                                .clientTrackingRange(10)
+                                .updateInterval(2)
+                                .build(new ResourceLocation(OrExpansion.MOD_ID, "star_wolf").toString()));
 }

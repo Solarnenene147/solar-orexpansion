@@ -10,6 +10,7 @@ import com.orexpansion.registry.ModItems;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 import javax.annotation.Nullable;
 
@@ -42,43 +43,43 @@ public class MithrilBladesItem extends Item {
         super(properties);
     }
 
-    static boolean carries(Player player) {
-        if (player.containerMenu.getCarried().getItem() instanceof MithrilBladesItem) return true;
-        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            if (player.getInventory().getItem(i).getItem() instanceof MithrilBladesItem) return true;
-        }
-        return false;
-    }
-
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer owner)) return HoldUse.quiet(level, stack);
-        // Shift + chuột phải: thu kiếm về, giữ nguyên máu, không tính 30s hồi.
+        // Shift + chuột phải: thu kiếm đang dùng (của bất kỳ vũ khí nào), máu đã lưu sẵn trên vũ khí đó.
         if (owner.isSecondaryUseActive()) {
             boolean recalled = false;
             for (int slot = 0; slot < MithrilBladesData.COUNT; slot++) {
                 MithrilBladeEntity blade = MithrilBladesData.active(owner, slot);
                 // Kiếm đã hết máu đang bay về thì để yên, nó tự vào hồi chiêu.
                 if (blade == null || blade.state() == MithrilBladeEntity.RETURNING) continue;
-                MithrilBladesData.saveHp(owner, slot, blade.health());
                 blade.discard();
                 recalled = true;
             }
             if (recalled) {
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
                         SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 0.8F);
-                // Chặn việc thu rồi gọi lại liên tục để chém nhanh hơn 5s.
+                // Chặn việc thu rồi gọi lại liên tục để chém nhanh hơn.
                 owner.getCooldowns().addCooldown(this, 5 * 20);
                 sync(stack, owner);
             }
             return HoldUse.quiet(level, stack);
         }
+        MithrilBladesData.splitCopies(owner, stack);
+        UUID id = MithrilBladesData.id(stack);
+        UUID out = MithrilBladesData.activeId(owner);
+        if (out != null && !out.equals(id)) {
+            WeaponMessage.show(owner, "mithril_thousands_blades", Component.translatable(
+                    "message.orexpansion.mithril_thousands_blades.busy"));
+            return HoldUse.quiet(level, stack);
+        }
         int summoned = 0;
         for (int slot = 0; slot < MithrilBladesData.COUNT; slot++) {
             if (MithrilBladesData.active(owner, slot) != null) continue;
-            if (MithrilBladesData.cooldownLeft(owner, slot) > 0) continue;
-            MithrilBladeEntity blade = MithrilBladeEntity.summon(owner, slot, MithrilBladesData.savedHp(owner, slot));
+            if (MithrilBladesData.cooldownLeft(owner, stack, slot) > 0) continue;
+            MithrilBladeEntity blade = MithrilBladeEntity.summon(owner, id, slot,
+                    MithrilBladesData.savedHp(stack, slot));
             MithrilBladesData.setActive(owner, slot, blade);
             summoned++;
         }
@@ -97,24 +98,30 @@ public class MithrilBladesItem extends Item {
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         if (entity instanceof ServerPlayer owner && owner.tickCount % 10 == 0) {
             sync(stack, owner);
-            long wait = Long.MAX_VALUE;
-            for (int i = 0; i < MithrilBladesData.COUNT; i++) {
-                wait = Math.min(wait, MithrilBladesData.active(owner, i) != null
-                        ? 0 : MithrilBladesData.cooldownLeft(owner, i));
+            // Hồi chiêu vanilla dùng chung cho mọi cây, nên chỉ hiện khi KHÔNG cây nào dùng được.
+            long wait = MithrilBladesData.activeId(owner) != null ? 0 : Long.MAX_VALUE;
+            for (int n = 0; wait > 0 && n < owner.getInventory().getContainerSize(); n++) {
+                ItemStack other = owner.getInventory().getItem(n);
+                if (!other.is(this)) continue;
+                for (int i = 0; i < MithrilBladesData.COUNT; i++) {
+                    wait = Math.min(wait, MithrilBladesData.cooldownLeft(owner, other, i));
+                }
             }
-            Cooldowns.show(owner, this, wait > 0 ? MithrilBladesData.now(owner) + wait : 0);
+            Cooldowns.show(owner, this, wait > 0 && wait != Long.MAX_VALUE ? MithrilBladesData.now(owner) + wait : 0);
         }
     }
 
     private static void sync(ItemStack stack, ServerPlayer owner) {
+        UUID id = MithrilBladesData.peekId(stack);
         int[] status = new int[MithrilBladesData.COUNT];
         for (int i = 0; i < status.length; i++) {
             MithrilBladeEntity blade = MithrilBladesData.active(owner, i);
-            if (blade != null) {
+            long left = MithrilBladesData.cooldownLeft(owner, stack, i);
+            if (blade != null && blade.weaponId().equals(id)) {
                 status[i] = blade.state() == MithrilBladeEntity.RETURNING
                         ? RETURNING : -(int) Math.ceil(blade.health());
             } else {
-                status[i] = (int) ((MithrilBladesData.cooldownLeft(owner, i) + 19) / 20);
+                status[i] = (int) ((left + 19) / 20);
             }
         }
         CompoundTag tag = stack.getTag();

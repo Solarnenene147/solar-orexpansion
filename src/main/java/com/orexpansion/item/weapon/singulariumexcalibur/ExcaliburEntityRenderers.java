@@ -1,11 +1,15 @@
 package com.orexpansion.item.weapon.singulariumexcalibur;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.client.render.GlowBox;
 import com.orexpansion.registry.ModEntities;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
@@ -96,6 +100,17 @@ public final class ExcaliburEntityRenderers {
 
     static class Summon extends EntityRenderer<VoidSummonEntity> {
         private static final int DARK = 0x17121F, PLATE = 0x3B2F52;
+        private static final ResourceLocation KNIGHT_TEXTURE =
+                new ResourceLocation(OrExpansion.MOD_ID, "textures/entity/void_knight.png");
+        private static final ResourceLocation OOZE_TEXTURE =
+                new ResourceLocation(OrExpansion.MOD_ID, "textures/entity/void_amalgam.png");
+        /** Tỉ lệ vẽ: kỵ sĩ cao khoảng 3.1 block. */
+        private static final float KNIGHT_SCALE = 0.76F;
+        /** Kéo dài chân cho cân dáng người (1 = đúng model gốc). */
+        private static final float LEG_STRETCH = 1.18F;
+
+        private final ModelPart knight = VoidModels.knight().getChild("root");
+        private final ModelPart ooze = VoidModels.ooze().getChild("root");
 
         Summon(EntityRendererProvider.Context context) {
             super(context);
@@ -110,6 +125,12 @@ public final class ExcaliburEntityRenderers {
             float attack = e.getAttackAnim(partial);
             pose.pushPose();
             pose.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)));
+            if (e.kind() == VoidSummonEntity.KNIGHT || e.kind() == VoidSummonEntity.AMALGAM) {
+                model(e, partial, t, pose, buffers, light);
+                pose.popPose();
+                super.render(e, yaw, partial, pose, buffers, light);
+                return;
+            }
             pose.scale(e.size(), e.size(), e.size());
             // Toạ độ: mặt hướng -Z, gốc ở chân
             switch (e.kind()) {
@@ -125,45 +146,93 @@ public final class ExcaliburEntityRenderers {
                         pose.popPose();
                     }
                 }
-                case VoidSummonEntity.AMALGAM -> {
-                    SolidBox.draw(pose, buffers, light, DARK, -9, 6, -7, 9, 24, 7);
-                    for (int i = 0; i < 4 + e.fed(); i++) { // các mảnh bị nhào vào nhau
-                        pose.pushPose();
-                        pose.translate(0, 15 / 16.0F, 0);
-                        pose.mulPose(Axis.YP.rotationDegrees(i * 77 + t * 2));
-                        pose.mulPose(Axis.XP.rotationDegrees(i * 53));
-                        SolidBox.draw(pose, buffers, light, i % 2 == 0 ? PLATE : DARK, -2, 6, -2, 2, 14, 2);
-                        GlowBox.draw(pose, buffers, -1, 14, -1, 1, 16, 1, 0.8F, 0.3F, 1.0F, 0.8F);
-                        pose.popPose();
-                    }
-                    eyes(pose, buffers, 18, -7);
-                    leg(pose, buffers, light, -5, 7, swing);
-                    leg(pose, buffers, light, 5, 7, -swing);
-                }
                 default -> {
-                    boolean knight = e.kind() == VoidSummonEntity.KNIGHT;
                     leg(pose, buffers, light, -2, 12, swing);
                     leg(pose, buffers, light, 2, 12, -swing);
-                    SolidBox.draw(pose, buffers, light, knight ? PLATE : DARK, -4, 12, -2, 4, 24, 2);
+                    SolidBox.draw(pose, buffers, light, DARK, -4, 12, -2, 4, 24, 2);
                     SolidBox.draw(pose, buffers, light, DARK, -4, 24, -4, 4, 32, 4);
                     eyes(pose, buffers, 28, -4);
                     arm(pose, buffers, light, -5.5F, -swing);
                     arm(pose, buffers, light, 5.5F, attack > 0 ? -90 * Mth.sin(attack * Mth.PI) - 30 : swing);
-                    if (knight) {
-                        SolidBox.draw(pose, buffers, light, PLATE, -8, 21, -3, -4, 25, 3);
-                        SolidBox.draw(pose, buffers, light, PLATE, 4, 21, -3, 8, 25, 3);
-                        GlowBox.draw(pose, buffers, -0.5F, 31.5F, -0.5F, 0.5F, 37, 0.5F, 0.7F, 0.2F, 1.0F, 0.9F);
-                        pose.pushPose(); // đại đao
-                        pose.translate(5.5F / 16, 22 / 16.0F, 0);
-                        pose.mulPose(Axis.XP.rotationDegrees(attack > 0 ? 90 * Mth.sin(attack * Mth.PI) + 30 : 15));
-                        SolidBox.draw(pose, buffers, light, DARK, -0.5F, -10, -22, 0.5F, -6, -2);
-                        GlowBox.draw(pose, buffers, -0.8F, -10.5F, -22, 0.8F, -9, -2, 0.2F, 0.85F, 1.0F, 0.8F);
-                        pose.popPose();
-                    }
                 }
             }
             pose.popPose();
             super.render(e, yaw, partial, pose, buffers, light);
+        }
+
+        /** Kỵ sĩ và khối hỗn tạp: model Blockbench kèm chuyển động đơn giản. */
+        private void model(VoidSummonEntity e, float partial, float t, PoseStack pose,
+                           MultiBufferSource buffers, int light) {
+            boolean isKnight = e.kind() == VoidSummonEntity.KNIGHT;
+            float attack = Mth.sin(e.getAttackAnim(partial) * Mth.PI);
+            float walk = e.walkAnimation.position(partial);
+            float amount = Math.min(1.0F, e.walkAnimation.speed(partial));
+            float scale = isKnight ? KNIGHT_SCALE : e.size();
+            pose.scale(-scale, -scale, scale);
+            pose.translate(0, -1.5F, 0);
+            ModelPart root = isKnight ? knight : ooze;
+            root.getAllParts().forEach(ModelPart::resetPose);
+            ModelPart body = root.getChild("body");
+            ModelPart right = isKnight ? body.getChild("arm_right") : root.getChild("arm_right");
+            ModelPart left = isKnight ? body.getChild("arm_left") : root.getChild("arm_left");
+            if (isKnight) {
+                poseKnight(root, body, right, left, walk, amount, attack, t);
+            } else {
+                float breathe = Mth.sin(t * 0.12F) * 0.06F;
+                body.yScale = 1.0F + breathe;
+                body.xScale = body.zScale = 1.0F - breathe * 0.5F;
+                float crawl = Mth.sin(walk * 0.9F) * amount * 3.0F;
+                right.z += crawl - attack * 5.0F;
+                left.z += -crawl - attack * 5.0F;
+                right.y -= attack * 4.0F;
+                left.y -= attack * 4.0F;
+            }
+            VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(texture(e)));
+            root.render(pose, out, light, OverlayTexture.pack(OverlayTexture.u(0), OverlayTexture.v(e.hurtTime > 0)));
+        }
+
+        /** Dáng đi người: hông nhún, gối gập khi đưa chân lên, tay vung ngược chân. */
+        private static void poseKnight(ModelPart root, ModelPart body, ModelPart rightArm, ModelPart leftArm,
+                                       float walk, float amount, float attack, float t) {
+            float p = walk * 0.55F;
+            float cos = Mth.cos(p), sin = Mth.sin(p);
+            float breathe = Mth.sin(t * 0.07F);
+            // chân thấp nhất khi đang sải rộng, cao nhất khi hai chân đi ngang nhau
+            float drop = cos * cos * 3.0F * amount;
+            float hipLift = 22.0F * (LEG_STRETCH - 1.0F);
+
+            for (int side : new int[]{1, -1}) { // 1 = phải, -1 = trái
+                String name = side > 0 ? "right" : "left";
+                ModelPart leg = root.getChild("leg_" + name);
+                leg.yScale = LEG_STRETCH;
+                leg.y += drop - hipLift;
+                leg.xRot = cos * side * 0.55F * amount;
+                leg.getChild("thigh_" + name).yScale = 1.7F; // phủ kín khớp gối
+                leg.getChild("shin_" + name).xRot = (Math.max(0, sin * side) * 0.9F + 0.06F) * amount;
+
+                ModelPart arm = side > 0 ? rightArm : leftArm;
+                // tay phải cầm đại đao nên vung ít hơn, mũi kiếm không bị hất lên
+                float swing = side > 0 ? 0.12F : 0.4F;
+                arm.xRot = -cos * side * swing * amount;
+                arm.zRot = -side * (0.02F + breathe * 0.02F);
+                arm.getChild("forearm_" + name).xRot = -0.1F - Math.max(0, cos * side) * swing * 0.8F * amount;
+            }
+
+            body.y += drop - hipLift + breathe * 0.25F * (1 - amount);
+            body.xRot = 0.06F * amount + attack * 0.15F; // hơi chúi người về trước
+            body.yRot = cos * 0.07F * amount - attack * 0.25F;
+            body.zRot = sin * 0.035F * amount;
+            ModelPart head = body.getChild("head");
+            head.xRot = -body.xRot;
+            head.yRot = -body.yRot + Mth.sin(t * 0.04F) * 0.15F * (1 - amount);
+
+            // vung đại đao: nhấc cả cánh tay và gập khuỷu
+            rightArm.xRot -= attack * 1.5F;
+            rightArm.getChild("forearm_right").xRot -= attack * 0.4F;
+        }
+
+        private static ResourceLocation texture(VoidSummonEntity e) {
+            return e.kind() == VoidSummonEntity.KNIGHT ? KNIGHT_TEXTURE : OOZE_TEXTURE;
         }
 
         private static void eyes(PoseStack pose, MultiBufferSource buffers, float y, float front) {
@@ -189,6 +258,8 @@ public final class ExcaliburEntityRenderers {
         }
 
         @Override
-        public ResourceLocation getTextureLocation(VoidSummonEntity e) { return SolidBox.WHITE; }
+        public ResourceLocation getTextureLocation(VoidSummonEntity e) {
+            return e.kind() >= VoidSummonEntity.KNIGHT ? texture(e) : SolidBox.WHITE;
+        }
     }
 }

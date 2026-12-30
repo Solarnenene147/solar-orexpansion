@@ -16,7 +16,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
@@ -32,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -254,7 +254,8 @@ public class CelestiumGateEvents {
     private static boolean isHostile(Player owner, LivingEntity t) {
         if (t == owner || !t.isAlive() || t.isSpectator() || t.isAlliedTo(owner)) return false;
         if (t instanceof Player other) return owner.canHarmPlayer(other);
-        return t instanceof Enemy || (t instanceof Mob mob && mob.getTarget() == owner);
+        if (t instanceof net.minecraft.world.entity.OwnableEntity pet && owner.getUUID().equals(pet.getOwnerUUID())) return false;
+        return t instanceof Mob;
     }
 
     private static void damageGate(Player player, int amount) {
@@ -279,6 +280,14 @@ public class CelestiumGateEvents {
                 && p.getDeltaMovement().dot(forward(player.getYRot())) < 0) {
             event.setCanceled(true);
             absorb(level, player, p, p.position());
+        }
+    }
+
+    // Khiên đặc biệt giờ dùng UseAnim.BLOCK nên vanilla sẽ tự đỡ cả vụ nổ: huỷ để giữ luật cũ.
+    @SubscribeEvent
+    public static void onVanillaBlock(ShieldBlockEvent event) {
+        if (isSpecialRaised(event.getEntity()) && event.getDamageSource().is(DamageTypeTags.IS_EXPLOSION)) {
+            event.setCanceled(true);
         }
     }
 

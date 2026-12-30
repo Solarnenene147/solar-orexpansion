@@ -129,13 +129,29 @@ public class ExcaliburRenderer extends BlockEntityWithoutLevelRenderer {
         pose.translate(side * SPREAD * open / 16.0F, 0, 0);
         draw(stack, blade, pose, buffers, light, overlay);
         draw(stack, edge, pose, buffers, 0xF000F0, overlay);
-        if (lit) { // hào quang hai mép khi đủ đòn / thức tỉnh
-            float x0 = side < 0 ? -5.9F : 4.1F;
-            GlowBox.draw(pose, buffers, x0, 6, -1.3F, x0 + 1.8F, 27, 1.3F, 0.2F, 0.85F, 1.0F, 0.35F);
-            float x1 = side < 0 ? -6.5F : 5.7F;
-            GlowBox.draw(pose, buffers, x1, 6, -0.6F, x1 + 0.8F, 27, 0.6F, 0.9F, 0.25F, 1.0F, 0.5F);
-        }
+        if (lit) glow(side, pose, buffers); // đủ đòn: hào quang bọc sát lưỡi
         pose.popPose();
+    }
+
+    /**
+     * Các khối phủ đúng dáng blade_l + edge_l (toạ độ model: x0, y0, x1, y1, z0, z1), không chồng nhau.
+     * Lưỡi phải đối xứng qua x = 8. Sửa model lưỡi thì sửa cả bảng này.
+     */
+    private static final float[][] GLOW = {
+            {3.75F, 5.9F, 7.6F, 7.0F, 6.95F, 9.05F},
+            {3.75F, 7.0F, 7.6F, 26.0F, 6.95F, 9.05F},
+            {2.3F, 7.0F, 3.75F, 26.0F, 7.4F, 8.6F},
+            {3.65F, 26.0F, 7.6F, 29.0F, 7.15F, 8.85F},
+            {4.4F, 29.0F, 7.6F, 31.0F, 7.15F, 8.85F},
+            {5.4F, 31.0F, 7.1F, 32.1F, 7.4F, 8.6F}};
+
+    private static void glow(int side, PoseStack pose, MultiBufferSource buffers) {
+        for (float[] b : GLOW) {
+            float x0 = side < 0 ? b[0] : 16 - b[2];
+            float x1 = side < 0 ? b[2] : 16 - b[0];
+            GlowBox.draw(pose, buffers, x0 - 8, b[1] - 8, b[4] - 8, x1 - 8, b[3] - 8, b[5] - 8,
+                    0.2F, 0.75F, 1.0F, 0.22F);
+        }
     }
 
     private static Player holder(ItemStack stack) {

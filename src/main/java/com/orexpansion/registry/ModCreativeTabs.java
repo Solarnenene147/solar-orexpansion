@@ -27,7 +27,10 @@ public class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.orexpansion.weapons"))
                     .icon(() -> new ItemStack(ModItems.FERRUMITE_MAUL.get()))
                     .displayItems((params, output) ->
-                            ModItems.WEAPONS.forEach(item -> output.accept(item.get())))
+                            {
+                        ModItems.WEAPONS.forEach(item -> output.accept(item.get()));
+                        ModItems.ASTRALITE_SUMMONS.values().forEach(item -> output.accept(item.get()));
+                    })
                     .build());
 
     public static final RegistryObject<CreativeModeTab> SUPPLIES = TABS.register("supplies",

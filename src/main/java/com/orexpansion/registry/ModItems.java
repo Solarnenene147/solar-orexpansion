@@ -227,6 +227,18 @@ public class ModItems {
             weapon("singularium_excalibur", () -> new com.orexpansion.item.weapon.singulariumexcalibur.ExcaliburItem(
                     new Item.Properties().durability(2031).fireResistant()));
 
+    /** Vũ khí chòm sao do Astralite Compass triệu hồi: có trong JEI nhưng không chế tạo được. */
+    public static final Map<String, RegistryObject<Item>> ASTRALITE_SUMMONS = new LinkedHashMap<>();
+
+    static {
+        for (com.orexpansion.item.weapon.astralitecompass.Constellation sign
+                : com.orexpansion.item.weapon.astralitecompass.Constellation.values()) {
+            ASTRALITE_SUMMONS.put(sign.id, ITEMS.register("astralite_" + sign.id,
+                    () -> new com.orexpansion.item.weapon.astralitecompass.AstraliteSummonItem(
+                            new Item.Properties().stacksTo(1), sign)));
+        }
+    }
+
     // ---- Bàn đúc ----
     public static final RegistryObject<Item> WEAPON_TEMPLATE =
             ITEMS.register("weapon_template", () -> new Item(new Item.Properties().stacksTo(16)));

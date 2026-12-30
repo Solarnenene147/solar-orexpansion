@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.blightiteswarm;
 
+import com.orexpansion.util.Allies;
 import net.minecraft.world.entity.OwnableEntity;
 import com.orexpansion.registry.ModEntities;
 import com.orexpansion.util.DeployedDevice;
@@ -19,7 +20,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkHooks;
@@ -52,7 +52,7 @@ public class BlightNestEntity extends DeployedDevice {
     private boolean canMark(LivingEntity e) {
         ServerPlayer player = ownerPlayer();
         if (player == null || e == player || !e.isAlive() || e.isSpectator() || e instanceof ArmorStand
-                || e.isAlliedTo(player) || e.distanceToSqr(this) > CHASE_RANGE * CHASE_RANGE
+                || e.isAlliedTo(player) || Allies.sameSide(player, e) || e.distanceToSqr(this) > CHASE_RANGE * CHASE_RANGE
                 || e instanceof OwnableEntity pet && player.getUUID().equals(pet.getOwnerUUID())) return false;
         return !(e instanceof Player other) || !other.isCreative() && player.canHarmPlayer(other);
     }
@@ -130,14 +130,12 @@ public class BlightNestEntity extends DeployedDevice {
     boolean isHostile(LivingEntity e) {
         if (e == marked()) return true;
         ServerPlayer player = ownerPlayer();
-        if (player == null || e == player || !e.isAlive() || e.isSpectator() || e instanceof ArmorStand
-                || e.isAlliedTo(player) || e.distanceToSqr(this) > RANGE * RANGE) return false;
-        if (e instanceof Player other) {
-            return !other.isCreative() && player.canHarmPlayer(other)
-                    && (hostilePlayers.contains(other.getUUID())
-                    || player.getTeam() != null && other.getTeam() != null);
-        }
-        return e instanceof Enemy || e instanceof Mob mob && mob.getTarget() == player;
+        if (player == null || e.distanceToSqr(this) > RANGE * RANGE) return false;
+        if (Allies.canAttack(player, e)) return true;
+        // người chơi đã gây chiến trong lúc tổ còn hoạt động
+        return e instanceof Player other && e.isAlive() && !other.isSpectator() && !other.isCreative()
+                && !Allies.sameSide(player, e) && player.canHarmPlayer(other)
+                && hostilePlayers.contains(other.getUUID());
     }
 
     @Override

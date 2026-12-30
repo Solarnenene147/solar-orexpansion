@@ -29,7 +29,7 @@ public class MithrilBladesEvents {
     }
 
     private static void mark(ServerPlayer owner, LivingEntity target) {
-        if (owner.isAlliedTo(target)) return;
+        if (owner.isAlliedTo(target) || com.orexpansion.util.Allies.sameSide(owner, target)) return;
         if (target instanceof TamableAnimal pet && pet.isOwnedBy(owner)) return;
         if (target instanceof Player other && !owner.canHarmPlayer(other)) return;
         owner.getPersistentData().putUUID(MithrilBladeEntity.TARGET_TAG, target.getUUID());

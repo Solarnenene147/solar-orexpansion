@@ -155,9 +155,12 @@ public final class PhantomAbilities {
         restore.putBoolean("flying", a.flying);
         player.getPersistentData().put(RESTORE, restore);
         player.stopRiding();
-        a.mayfly = true;
-        a.flying = true;
-        player.onUpdateAbilities();
+        if (mode == PhantomNetwork.POSSESSING) {
+            // Nhập hồn: người chơi lơ lửng theo mục tiêu. Hư ảnh thì đi bộ bình thường (không bay).
+            a.mayfly = true;
+            a.flying = true;
+            player.onUpdateAbilities();
+        }
         return state;
     }
 
@@ -200,9 +203,34 @@ public final class PhantomAbilities {
         State state = begin(player, PhantomNetwork.POSSESSING, now, POSSESS_TICKS);
         state.target = target.getId();
         PhantomNetwork.sync(player, PhantomNetwork.POSSESSING, POSSESS_TICKS, state.target);
-        burst(player.serverLevel(), target, 20);
+        possessFx(player, target);
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.GLOWING, POSSESS_TICKS + 10, 0, false, false, false));
         sound(player, SoundEvents.ENDERMAN_TELEPORT, 0.5F);
+        sound(player, SoundEvents.SOUL_ESCAPE, 0.9F);
         player.swing(InteractionHand.MAIN_HAND, true);
+    }
+
+    /** Hiệu ứng nhập hồn: linh hồn xoáy từ người chơi vào mục tiêu rồi toả ra vòng quanh nó. */
+    private static void possessFx(ServerPlayer player, LivingEntity target) {
+        ServerLevel level = player.serverLevel();
+        Vec3 from = player.position().add(0, player.getBbHeight() * 0.6, 0);
+        Vec3 to = target.position().add(0, target.getBbHeight() * 0.6, 0);
+        int steps = 14;
+        for (int i = 0; i <= steps; i++) {
+            Vec3 p = from.lerp(to, i / (double) steps);
+            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 2, 0.08, 0.08, 0.08, 0.01);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.x, p.y, p.z, 3, 0.15, 0.15, 0.15, 0.04);
+        }
+        double r = target.getBbWidth() * 0.8 + 0.4;
+        for (int i = 0; i < 24; i++) {
+            double a = i * Math.PI / 12;
+            double y = target.getY() + target.getBbHeight() * (i / 24.0);
+            level.sendParticles(ParticleTypes.SOUL, target.getX() + Math.cos(a) * r, y,
+                    target.getZ() + Math.sin(a) * r, 1, 0, 0.02, 0, 0.01);
+        }
+        burst(level, target, 30);
+        level.sendParticles(ParticleTypes.SCULK_SOUL, to.x, to.y, to.z, 12, 0.3, 0.4, 0.3, 0.05);
     }
 
     private static void exitPossess(ServerPlayer player, State state) {
@@ -220,6 +248,7 @@ public final class PhantomAbilities {
         player.setDeltaMovement(Vec3.ZERO);
         PhantomNetwork.sync(player, PhantomNetwork.NONE, 0, -1);
         player.getPersistentData().putLong(POSSESS_CD, level.getGameTime() + POSSESS_COOLDOWN);
+        if (e instanceof LivingEntity glow) glow.removeEffect(net.minecraft.world.effect.MobEffects.GLOWING);
         if (e instanceof LivingEntity target && target.isAlive()) {
             target.invulnerableTime = 0;
             target.hurt(level.damageSources().playerAttack(player), POSSESS_DAMAGE);
@@ -270,6 +299,10 @@ public final class PhantomAbilities {
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || mode(player) == PhantomNetwork.NONE) return;
+        if (mode(player) == PhantomNetwork.PHANTOM) {
+            PhantomWalk.tick(player); // đi bộ, xuyên tường ngang, không xuyên sàn
+            return;
+        }
         player.noPhysics = true;
         player.setOnGround(false);
         player.getAbilities().flying = true;

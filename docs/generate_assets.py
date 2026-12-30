@@ -13,7 +13,6 @@ from pathlib import Path
 PROGRESS = {
     "ores":    ("Ores",     36, 36),
     "weapons": ("Weapons",   36, 36),
-    "armor":   ("Armor",     0, 36),
 }
 
 OUT = Path(__file__).parent / "assets"
@@ -23,7 +22,6 @@ FONT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 COLORS = {
     "ores":    ("#f59e0b", "#fde047"),
     "weapons": ("#ef4444", "#fb923c"),
-    "armor":   ("#38bdf8", "#818cf8"),
     "overall": ("#a78bfa", "#f472b6"),
 }
 MATERIALS = ["#d97b45", "#d8d8d8", "#e11d1d", "#2f5fd0", "#22c55e",

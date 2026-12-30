@@ -42,6 +42,10 @@ public class ModEffects {
                     .addAttributeModifier(Attributes.ATTACK_SPEED, "a1c3e5f0-1111-4b7a-9c21-5e1d2f3a4b03",
                             0.5, AttributeModifier.Operation.MULTIPLY_TOTAL));
 
+    // Dấu của Corvus
+    public static final RegistryObject<MobEffect> ASTRAL_OMEN = EFFECTS.register("astral_omen",
+            () -> new ElementEffect(MobEffectCategory.HARMFUL, 0x8C7BFF));
+
     public static final RegistryObject<MobEffect> EVENT_DRAG =
             EFFECTS.register("event_drag", com.orexpansion.item.weapon.singulariumexcalibur.EventDragEffect::new);
 }

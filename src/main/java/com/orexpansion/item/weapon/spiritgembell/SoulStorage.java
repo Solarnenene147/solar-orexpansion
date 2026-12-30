@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
+import net.minecraft.world.entity.Mob;
 import com.orexpansion.util.WeaponMessage;
 
 import java.util.ArrayList;
@@ -37,7 +38,9 @@ public final class SoulStorage {
         return list;
     }
 
+    /** Tên người chơi đặt, không đặt thì là tên mob. */
     static Component name(CompoundTag soul) {
+        if (soul.contains("Name")) return Component.literal(soul.getString("Name"));
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(soul.getString("Type")));
         return type == null ? Component.literal(soul.getString("Type")) : type.getDescription();
     }
@@ -49,38 +52,59 @@ public final class SoulStorage {
             list.add(soul);
             WeaponMessage.show(player, "spiritgem_bell", Component.translatable(
                     "message.orexpansion.spiritgem_bell.absorbed", name(soul), list.size(), MAX_SOULS));
+            BellNetwork.askName(player, soul.getUUID("SoulId"), name(soul));
         } else {
             root(player).put("Pending", soul);
-            openScreen(player, true);
+            openReplace(player);
         }
     }
 
-    public static void openScreen(ServerPlayer player, boolean replace) {
+    private static void openReplace(ServerPlayer player) {
         ListTag list = souls(player);
-        long now = player.level().getGameTime();
         List<Component> names = new ArrayList<>();
-        List<Integer> seconds = new ArrayList<>();
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag soul = list.getCompound(i);
-            names.add(name(soul));
-            seconds.add((int) Math.max(0, (soul.getLong("ReadyAt") - now + 19) / 20));
-        }
-        Component incoming = replace ? name(root(player).getCompound("Pending")) : Component.empty();
-        BellNetwork.open(player, replace, incoming, names, seconds, root(player).getInt("Selected"));
+        for (int i = 0; i < list.size(); i++) names.add(name(list.getCompound(i)));
+        BellNetwork.open(player, name(root(player).getCompound("Pending")), names);
     }
 
-    /** Người chơi bấm một dòng trong GUI. */
-    public static void choose(ServerPlayer player, boolean replace, int index) {
+    /** Người chơi chọn linh hồn bị thay khi chuông đầy. */
+    public static void replace(ServerPlayer player, int index) {
         CompoundTag root = root(player);
         ListTag list = souls(player);
-        if (index < 0 || index >= list.size()) return;
-        if (replace) {
-            if (!root.contains("Pending")) return;
-            list.set(index, root.getCompound("Pending"));
-            root.remove("Pending");
+        if (index < 0 || index >= list.size() || !root.contains("Pending")) return;
+        Mob old = SoulSummons.entityOf(player.server, list.getCompound(index));
+        if (old != null) SoulSummons.recall(player, old);
+        CompoundTag soul = root.getCompound("Pending");
+        list.set(index, soul);
+        root.remove("Pending");
+        BellNetwork.askName(player, soul.getUUID("SoulId"), name(soul));
+    }
+
+    public static void rename(ServerPlayer player, UUID soulId, String name) {
+        name = name.strip();
+        if (name.isEmpty()) return; // giữ tên mob
+        if (name.length() > 32) name = name.substring(0, 32);
+        ListTag list = souls(player);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag soul = list.getCompound(i);
+            if (!soul.getUUID("SoulId").equals(soulId)) continue;
+            soul.putString("Name", name);
+            Mob out = SoulSummons.entityOf(player.server, soul);
+            if (out != null) out.setCustomName(Component.literal(name));
         }
-        root.putInt("Selected", index);
-        WeaponMessage.show(player, "spiritgem_bell", Component.translatable(
-                "message.orexpansion.spiritgem_bell.selected", name(list.getCompound(index))));
+    }
+
+    /** Gửi dữ liệu 5 vòng tròn. refresh = chỉ cập nhật UI đang mở. */
+    public static void openWheel(ServerPlayer player, boolean refresh) {
+        ListTag list = souls(player);
+        long now = player.level().getGameTime();
+        List<BellNetwork.Slot> slots = new ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag soul = list.getCompound(i);
+            Mob out = SoulSummons.entityOf(player.server, soul);
+            float hp = out != null ? out.getHealth() / out.getMaxHealth() : SoulSummons.health(soul, now);
+            slots.add(new BellNetwork.Slot(name(soul), SoulSummons.state(player.server, soul, now), hp,
+                    soul.getString("Type"), soul.getCompound("Data")));
+        }
+        BellNetwork.wheel(player, refresh, slots);
     }
 }

@@ -1,5 +1,17 @@
 package com.orexpansion.item.weapon.spiritgembell;
 
+import com.orexpansion.util.Allies;
+import java.util.List;
+import java.util.ArrayList;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
+import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
+import net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal;
+import net.minecraft.server.MinecraftServer;
 import com.orexpansion.util.WeaponMessage;
 import com.orexpansion.OrExpansion;
 import com.orexpansion.registry.ModEntities;
@@ -26,9 +38,10 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.warden.Warden;
@@ -50,7 +63,11 @@ public class SoulSummons {
 
     // ---- Chỉ số (sửa ở đây) ----
     private static final int   LIFETIME = 90 * 20;
-    private static final int   COOLDOWN = 60 * 20;
+    private static final int   REGEN_TIME = 60 * 20;          // hồi từ 0 lên đầy máu khi nằm trong chuông
+    private static final double SPEED_BONUS = 0.30;           // +30% tốc độ di chuyển
+    // Tốc đánh: chạy thêm 1 nhịp AI tấn công sau mỗi 3 nhịp (~ +33%)
+    private static final int   HASTE_EVERY = 3;
+    private static final UUID  SPEED_ID = UUID.fromString("b7a9c1e2-5d34-4f8a-9c21-7e6f0a1b2c3d");
     private static final float HEALTH_RATIO = 0.5F;
     private static final float DAMAGE_RATIO = 0.25F;
     private static final float MODDED_BOSS_HEALTH = 150.0F;  // mob mod khác từ mức này coi là boss
@@ -58,6 +75,8 @@ public class SoulSummons {
     private static final String OWNER = "orexpansion:soul_owner";
     private static final String SOUL = "orexpansion:soul_id";
     private static final String EXPIRE = "orexpansion:soul_expire";
+    /** Trạng thái vòng tròn trong UI. */
+    static final int READY = 0, OUT = 1, RECOVERING = 2;
     private static final TagKey<EntityType<?>> BOSSES =
             TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge", "bosses"));
 
@@ -75,54 +94,151 @@ public class SoulSummons {
         return isMinion(e) ? e.getPersistentData().getUUID(OWNER) : null;
     }
 
-    /** Thời điểm linh hồn sớm nhất hồi xong; 0 nếu chưa có linh hồn nào. */
-    static long nextReady(ServerPlayer player) {
-        ListTag list = SoulStorage.souls(player);
-        long best = Long.MAX_VALUE;
-        for (int i = 0; i < list.size(); i++) best = Math.min(best, list.getCompound(i).getLong("ReadyAt"));
-        return list.isEmpty() ? 0 : best;
+    // ---- Máu và trạng thái của linh hồn ----
+    /** Tỉ lệ máu hiện tại (0..1); nằm trong chuông thì hồi dần. */
+    static float health(CompoundTag soul, long now) {
+        if (!soul.contains("Hp")) return 1.0F;
+        return Math.min(1.0F, soul.getFloat("Hp") + (now - soul.getLong("Stamp")) / (float) REGEN_TIME);
     }
 
-    static boolean summon(ServerPlayer player) {
+    private static void store(CompoundTag soul, float hp, boolean dead, long now) {
+        soul.putFloat("Hp", hp);
+        soul.putLong("Stamp", now);
+        soul.putBoolean("Dead", dead);
+        soul.remove("Entity");
+    }
+
+    static Mob entityOf(MinecraftServer server, CompoundTag soul) {
+        if (!soul.hasUUID("Entity")) return null;
+        for (ServerLevel level : server.getAllLevels()) {
+            if (level.getEntity(soul.getUUID("Entity")) instanceof Mob mob && mob.isAlive()) return mob;
+        }
+        return null;
+    }
+
+    static int state(MinecraftServer server, CompoundTag soul, long now) {
+        if (entityOf(server, soul) != null) return OUT;
+        // chết thì phải hồi đầy máu mới gọi lại được; thu về còn sống thì gọi được ngay
+        return soul.getBoolean("Dead") && health(soul, now) < 1.0F ? RECOVERING : READY;
+    }
+
+    static boolean anyOut(ServerPlayer player) {
+        ListTag list = SoulStorage.souls(player);
+        for (int i = 0; i < list.size(); i++) {
+            if (entityOf(player.server, list.getCompound(i)) != null) return true;
+        }
+        return false;
+    }
+
+    private static CompoundTag find(ServerPlayer player, UUID soulId) {
+        ListTag list = SoulStorage.souls(player);
+        for (int i = 0; i < list.size(); i++) {
+            if (list.getCompound(i).getUUID("SoulId").equals(soulId)) return list.getCompound(i);
+        }
+        return null;
+    }
+
+    // ---- Triệu hồi / thu hồi ----
+    /** Chuột phải: gọi mọi linh hồn đang sẵn sàng. */
+    static boolean summonAll(ServerPlayer player) {
         ListTag list = SoulStorage.souls(player);
         if (list.isEmpty()) return fail(player, "empty");
+        long now = player.level().getGameTime();
+        List<CompoundTag> ready = new ArrayList<>();
+        boolean recovering = false;
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag soul = list.getCompound(i);
+            int state = state(player.server, soul, now);
+            if (state == READY) ready.add(soul);
+            recovering |= state == RECOVERING;
+        }
+        if (ready.isEmpty()) return fail(player, recovering ? "cooldown" : "all_out");
+        boolean any = false;
+        for (int i = 0; i < ready.size(); i++) {
+            // xếp thành hình quạt trước mặt
+            any |= spawn(player, ready.get(i), (i - (ready.size() - 1) / 2.0F) * 35.0F);
+        }
+        if (any) bell(player, 1.2F);
+        return any;
+    }
+
+    /** Bấm một vòng tròn. true = vừa gọi ra (đóng UI). */
+    static boolean toggle(ServerPlayer player, int index) {
+        ListTag list = SoulStorage.souls(player);
+        if (index < 0 || index >= list.size()) return false;
+        CompoundTag soul = list.getCompound(index);
+        Mob out = entityOf(player.server, soul);
+        if (out != null) {
+            recall(player, out);
+            bell(player, 0.7F);
+            return false;
+        }
+        if (state(player.server, soul, player.level().getGameTime()) != READY || !spawn(player, soul, 0)) return false;
+        bell(player, 1.2F);
+        return true;
+    }
+
+    private static void bell(ServerPlayer player, float pitch) {
+        player.level().playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.0F, pitch);
+    }
+
+    private static boolean spawn(ServerPlayer player, CompoundTag soul, float angle) {
         ServerLevel level = player.serverLevel();
         long now = level.getGameTime();
-        int selected = SoulStorage.root(player).getInt("Selected");
-        CompoundTag soul = null;
-        for (int i = 0; i < list.size() && soul == null; i++) {
-            CompoundTag candidate = list.getCompound((selected + i) % list.size());
-            if (candidate.getLong("ReadyAt") <= now) soul = candidate;
-        }
-        if (soul == null) return fail(player, "cooldown");
-
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(soul.getString("Type")));
         if (type == null || !(type.create(level) instanceof Mob mob)) return fail(player, "empty");
-        mob.load(soul.getCompound("Data").copy());
+        CompoundTag saved = soul.getCompound("Data").copy();
+        saved.remove("anger"); // Warden còn nhớ thù người đã giết nó, tức là chủ chuông
+        mob.load(saved);
 
-        Vec3 look = player.getLookAngle().multiply(1, 0, 1).normalize();
-        mob.moveTo(player.getX() + look.x * 2, player.getY(), player.getZ() + look.z * 2, player.getYRot(), 0);
+        Vec3 look = Vec3.directionFromRotation(0, player.getYRot() + angle);
+        mob.moveTo(player.getX() + look.x * 2.5, player.getY(), player.getZ() + look.z * 2.5, player.getYRot(), 0);
         if (!level.noCollision(mob)) mob.moveTo(player.getX(), player.getY(), player.getZ());
 
         var maxHealth = mob.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) maxHealth.setBaseValue(Math.max(1, mob.getMaxHealth() * HEALTH_RATIO));
-        mob.setHealth(mob.getMaxHealth());
+        float ratio = soul.getBoolean("Dead") ? 1.0F : Math.max(0.05F, health(soul, now));
+        mob.setHealth(mob.getMaxHealth() * ratio);
+        speedUp(mob.getAttribute(Attributes.MOVEMENT_SPEED));
+        speedUp(mob.getAttribute(Attributes.FLYING_SPEED));
+        if (soul.contains("Name")) mob.setCustomName(Component.literal(soul.getString("Name")));
         mob.setPersistenceRequired();
         mob.setCanPickUpLoot(false);
         for (EquipmentSlot slot : EquipmentSlot.values()) mob.setDropChance(slot, 0);
         mob.getPersistentData().putUUID(OWNER, player.getUUID());
+        Allies.claim(mob, player.getUUID());
         mob.getPersistentData().putUUID(SOUL, soul.getUUID("SoulId"));
         mob.getPersistentData().putLong(EXPIRE, now + LIFETIME);
         if (mob instanceof Warden) {
             mob.getBrain().setMemoryWithExpiry(MemoryModuleType.DIG_COOLDOWN, Unit.INSTANCE, LIFETIME + 100L);
         }
-        if (!level.addFreshEntity(mob)) return fail(player, "empty");
-
-        soul.putLong("ReadyAt", now + LIFETIME + COOLDOWN);   // rút ngắn lại khi lính biến mất
+        soul.putUUID("Entity", mob.getUUID());
+        if (!level.addFreshEntity(mob)) {
+            soul.remove("Entity");
+            return fail(player, "empty");
+        }
         BellNetwork.ghost(mob);
         level.sendParticles(ParticleTypes.SOUL, mob.getX(), mob.getY(0.5), mob.getZ(), 25, 0.4, 0.6, 0.4, 0.03);
-        level.playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.0F, 1.2F);
         return true;
+    }
+
+    private static void speedUp(AttributeInstance speed) {
+        if (speed != null && speed.getModifier(SPEED_ID) == null) {
+            speed.addTransientModifier(new AttributeModifier(SPEED_ID, "soul_bell_speed", SPEED_BONUS,
+                    AttributeModifier.Operation.MULTIPLY_BASE));
+        }
+    }
+
+    /** Thu lính về chuông, giữ nguyên lượng máu còn lại. */
+    static void recall(ServerPlayer owner, Mob mob) {
+        CompoundTag soul = find(owner, mob.getPersistentData().getUUID(SOUL));
+        if (soul != null) {
+            store(soul, mob.getHealth() / mob.getMaxHealth(), false, mob.level().getGameTime());
+        }
+        if (mob.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.SOUL, mob.getX(), mob.getY(0.5), mob.getZ(), 15, 0.3, 0.5, 0.3, 0.02);
+        }
+        mob.discard();
     }
 
     private static boolean fail(ServerPlayer player, String reason) {
@@ -134,7 +250,7 @@ public class SoulSummons {
     private static boolean capturable(Mob mob) {
         if (mob instanceof com.orexpansion.item.weapon.dreadsteelturret.DreadsteelTurretEntity
                 || mob instanceof com.orexpansion.item.weapon.solariteflaredisc.LightCloneEntity) return false;
-        if (isMinion(mob) || mob instanceof WitherBoss || mob instanceof EnderDragon) return false;
+        if (isMinion(mob) || Allies.isSummon(mob) || mob instanceof WitherBoss || mob instanceof EnderDragon) return false;
         ResourceLocation id = EntityType.getKey(mob.getType());
         boolean modded = !id.getNamespace().equals("minecraft") && !id.getNamespace().equals(OrExpansion.MOD_ID);
         return !mob.getType().is(BOSSES) && !(modded && mob.getMaxHealth() >= MODDED_BOSS_HEALTH);
@@ -147,6 +263,12 @@ public class SoulSummons {
         if (isMinion(dead)) {
             // Lính hết máu thì tan biến: không rơi đồ, không XP, slime không tách.
             event.setCanceled(true);
+            ServerPlayer owner = dead.getServer().getPlayerList()
+                    .getPlayer(dead.getPersistentData().getUUID(OWNER));
+            if (owner != null) {
+                CompoundTag soul = find(owner, dead.getPersistentData().getUUID(SOUL));
+                if (soul != null) store(soul, 0, true, dead.level().getGameTime());
+            }
             vanish(dead); // không gọi die() nên không rơi đồ / XP
             return;
         }
@@ -173,45 +295,100 @@ public class SoulSummons {
     }
 
     // ---- Điều khiển lính ----
-    private static boolean validTarget(LivingEntity target, ServerPlayer owner) {
-        if (target == null || !target.isAlive() || target == owner) return false;
-        if (owner.getUUID().equals(ownerOf(target))) return false;
-        if (target instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(owner)) return false;
-        return target instanceof Enemy || target == owner.getLastHurtMob() || target == owner.getLastHurtByMob()
-                || (target instanceof Mob m && m.getTarget() == owner);
-    }
-
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent event) {
         if (!(event.getEntity() instanceof Mob mob) || mob.level().isClientSide || !isMinion(mob)
                 || mob.isDeadOrDying()) return;
         ServerLevel level = (ServerLevel) mob.level();
         ServerPlayer owner = level.getServer().getPlayerList().getPlayer(mob.getPersistentData().getUUID(OWNER));
-        if (owner == null || !owner.isAlive() || owner.level() != level
+        CompoundTag soul = owner == null ? null : find(owner, mob.getPersistentData().getUUID(SOUL));
+        if (soul == null || !soul.hasUUID("Entity") || !soul.getUUID("Entity").equals(mob.getUUID())) {
+            mob.discard(); // chủ đã thoát / linh hồn bị thay
+            return;
+        }
+        if (!owner.isAlive() || owner.level() != level
                 || level.getGameTime() >= mob.getPersistentData().getLong(EXPIRE)) {
-            vanish(mob);
+            recall(owner, mob);
             return;
         }
         mob.clearFire();
+        if (mob.distanceToSqr(owner) > 24 * 24) mob.teleportTo(owner.getX(), owner.getY(), owner.getZ());
+        if (mob instanceof Warden warden) {
+            warden(warden, owner);
+            return;
+        }
+        haste(mob);
         if (mob.tickCount % 10 != 0) return;
 
-        LivingEntity target = owner.getLastHurtMob();
-        if (!validTarget(target, owner)) target = owner.getLastHurtByMob();
-        if (!validTarget(target, owner)) {
-            target = level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(12),
-                            m -> m instanceof Enemy && validTarget(m, owner))
-                    .stream().min(java.util.Comparator.<Mob>comparingDouble(m -> mob.distanceToSqr(m))).orElse(null);
-        }
-        if (target != null && target != mob) {
+        LivingEntity target = Allies.pick(owner, mob, 16);
+        if (target != null) {
             mob.setTarget(target);
             if (mob.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED)) {
                 mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, target);
             }
-            if (mob instanceof Warden warden) warden.increaseAngerAt(target, 150, false);
-        } else if (mob.distanceToSqr(owner) > 36) {
-            mob.getNavigation().moveTo(owner, 1.2);
+        } else {
+            if (mob.getTarget() != null && !Allies.canAttack(owner, mob.getTarget())) {
+                mob.setTarget(null);
+                mob.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+            }
+            if (mob.distanceToSqr(owner) > 36) mob.getNavigation().moveTo(owner, 1.2);
         }
-        if (mob.distanceToSqr(owner) > 24 * 24) mob.teleportTo(owner.getX(), owner.getY(), owner.getZ());
+    }
+
+    /**
+     * Warden chạy bằng Brain và tự chọn mục tiêu theo cơn giận, nên điều khiển riêng:
+     * ép mục tiêu theo luật đồng minh, tự đuổi và tự đánh nếu Brain chưa ra đòn.
+     */
+    private static void warden(Warden warden, ServerPlayer owner) {
+        Brain<?> brain = warden.getBrain();
+        warden.clearAnger(owner);
+        brain.eraseMemory(MemoryModuleType.ROAR_TARGET); // khỏi đứng gầm
+
+        LivingEntity target = brain.getMemory(MemoryModuleType.ATTACK_TARGET).orElse(null);
+        if (target != null && !Allies.canAttack(owner, target)) {
+            warden.clearAnger(target);
+            brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
+            warden.setTarget(null);
+            target = null;
+        }
+        boolean refresh = warden.tickCount % 10 == 0;
+        if (refresh) {
+            LivingEntity picked = Allies.pick(owner, warden, 16);
+            if (picked != null) target = picked;
+        }
+        if (target == null) {
+            if (refresh && warden.distanceToSqr(owner) > 36) {
+                brain.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(owner, 1.2F, 3));
+            }
+            return;
+        }
+        brain.setMemory(MemoryModuleType.ATTACK_TARGET, target);
+        warden.setTarget(target);
+        if (refresh) {
+            warden.increaseAngerAt(target, 150, false);
+            brain.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(target, 1.2F, 1));
+            warden.getNavigation().moveTo(target, 1.2);
+        }
+        double reach = (warden.getBbWidth() + target.getBbWidth()) * 0.5 + 1.2;
+        if (warden.distanceToSqr(target) <= reach * reach
+                && !brain.hasMemoryValue(MemoryModuleType.ATTACK_COOLING_DOWN)) {
+            brain.setMemoryWithExpiry(MemoryModuleType.ATTACK_COOLING_DOWN, true, 18L);
+            warden.getLookControl().setLookAt(target);
+            warden.doHurtTarget(target);
+        }
+    }
+
+    /** Đa số mob không dùng chỉ số ATTACK_SPEED, nên tăng tốc bằng cách cho goal tấn công chạy thêm nhịp. */
+    private static void haste(Mob mob) {
+        for (WrappedGoal wrapped : mob.goalSelector.getAvailableGoals()) {
+            if (!wrapped.isRunning()) continue;
+            Goal goal = wrapped.getGoal();
+            if (!(goal instanceof MeleeAttackGoal || goal instanceof RangedAttackGoal
+                    || goal instanceof RangedBowAttackGoal<?> || goal instanceof RangedCrossbowAttackGoal<?>)) continue;
+            // goal không chạy mỗi tick thì vốn đã đếm chậm một nửa
+            int every = goal.requiresUpdateEveryTick() ? HASTE_EVERY : HASTE_EVERY * 2;
+            if (mob.tickCount % every == 0) goal.tick();
+        }
     }
 
     @SubscribeEvent
@@ -220,7 +397,7 @@ public class SoulSummons {
         LivingEntity target = event.getNewTarget();
         if (ownerId == null || target == null || event.getEntity().level().isClientSide) return;
         ServerPlayer owner = event.getEntity().getServer().getPlayerList().getPlayer(ownerId);
-        if (owner == null || !validTarget(target, owner)) event.setCanceled(true);
+        if (owner == null || !Allies.canAttack(owner, target)) event.setCanceled(true);
     }
 
     /** Lính, chủ và các lính cùng chủ không làm hại nhau. */
@@ -263,18 +440,25 @@ public class SoulSummons {
         if (event.loadedFromDisk() && isMinion(event.getEntity())) event.setCanceled(true);
     }
 
+    /** Lính rời thế giới ngoài ý muốn (unload, đổi chiều không gian): coi như được thu về. */
     @SubscribeEvent
     public static void onLeave(EntityLeaveLevelEvent event) {
-        Entity e = event.getEntity();
-        if (event.getLevel().isClientSide() || !isMinion(e)) return;
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Mob e) || !isMinion(e)) return;
         ServerPlayer owner = e.getServer().getPlayerList().getPlayer(e.getPersistentData().getUUID(OWNER));
         if (owner == null) return;
-        ListTag list = SoulStorage.souls(owner);
+        CompoundTag soul = find(owner, e.getPersistentData().getUUID(SOUL));
+        if (soul != null && soul.hasUUID("Entity") && soul.getUUID("Entity").equals(e.getUUID())) {
+            store(soul, e.getHealth() / e.getMaxHealth(), false, e.level().getGameTime());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        ListTag list = SoulStorage.souls(player);
         for (int i = 0; i < list.size(); i++) {
-            CompoundTag soul = list.getCompound(i);
-            if (soul.getUUID("SoulId").equals(e.getPersistentData().getUUID(SOUL))) {
-                soul.putLong("ReadyAt", e.level().getGameTime() + COOLDOWN);
-            }
+            Mob mob = entityOf(player.server, list.getCompound(i));
+            if (mob != null) recall(player, mob);
         }
     }
 

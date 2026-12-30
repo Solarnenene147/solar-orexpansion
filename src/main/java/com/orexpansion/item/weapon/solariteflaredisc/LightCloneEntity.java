@@ -1,5 +1,6 @@
 package com.orexpansion.item.weapon.solariteflaredisc;
 
+import com.orexpansion.util.Allies;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,10 +21,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -49,6 +48,7 @@ public class LightCloneEntity extends Mob {
 
     void copyFrom(Player player) {
         entityData.set(OWNER, Optional.of(player.getUUID()));
+        Allies.claim(this, player.getUUID());
         moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
         setYBodyRot(player.getYRot());
         setYHeadRot(player.getYRot());
@@ -76,8 +76,10 @@ public class LightCloneEntity extends Mob {
     }
 
     private void lure() {
+        Player caster = owner() == null ? null : level().getPlayerByUUID(owner());
+        if (caster == null) return;
         for (Mob mob : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(LURE_RANGE),
-                m -> m instanceof Enemy && !(m instanceof LightCloneEntity))) {
+                m -> m.getTarget() == this || Allies.canAttack(caster, m))) {
             mob.setTarget(this);
             if (mob.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED)) {
                 mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, this);
@@ -108,9 +110,10 @@ public class LightCloneEntity extends Mob {
 
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
                 getBoundingBox().inflate(BLAST_RADIUS),
-                e -> e.isAlive() && !(e instanceof LightCloneEntity) && !e.getUUID().equals(owner()))) {
+                e -> caster != null && e.isAlive()
+                        && (Allies.canAttack(caster, e) || e instanceof Mob m && m.getTarget() == this))) {
             if (distanceTo(target) > BLAST_RADIUS) continue;
-            if (target instanceof TamableAnimal pet && owner() != null && owner().equals(pet.getOwnerUUID())) continue;
+            if (Allies.sameSide(this, target)) continue;
             target.hurt(damageSources().indirectMagic(this, caster), BLAST_DAMAGE);
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLIND_TICKS));
             if (target instanceof Mob mob) {
