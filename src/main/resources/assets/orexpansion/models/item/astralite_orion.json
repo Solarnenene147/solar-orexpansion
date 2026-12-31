@@ -23,5 +23,25 @@
     "layer0": "orexpansion:item/weapon/astralite_orion/icon_2d"
    }
   }
- }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:star_pull": 0.25
+   },
+   "model": "orexpansion:item/weapon/astralite_orion/bow_pulling_0"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_pull": 0.5
+   },
+   "model": "orexpansion:item/weapon/astralite_orion/bow_pulling_1"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_pull": 0.75
+   },
+   "model": "orexpansion:item/weapon/astralite_orion/bow_pulling_2"
+  }
+ ]
 }

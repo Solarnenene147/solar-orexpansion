@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "BTB",
+    "CBC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "T": {
+      "item": "orexpansion:weapon_template"
+    }
+  },
+  "result": {
+    "item": "orexpansion:advanced_template"
+  }
+}

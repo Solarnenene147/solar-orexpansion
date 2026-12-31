@@ -1,0 +1,224 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/enchanted_book"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "orexpansion:book": 0.015625
+      },
+      "model": "orexpansion:item/book/ferrumite_maul"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.03125
+      },
+      "model": "orexpansion:item/book/voltaite_disc"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.046875
+      },
+      "model": "orexpansion:item/book/magnetite_gauntlet"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.0625
+      },
+      "model": "orexpansion:item/book/azurite_lantern"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.078125
+      },
+      "model": "orexpansion:item/book/cobaltite_anchor"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.09375
+      },
+      "model": "orexpansion:item/book/aetherstone_projector"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.109375
+      },
+      "model": "orexpansion:item/book/verdigrisite_whip"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.125
+      },
+      "model": "orexpansion:item/book/malachite_claw"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.140625
+      },
+      "model": "orexpansion:item/book/vitalstone_seed_launcher"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.15625
+      },
+      "model": "orexpansion:item/book/shattergem_satellites"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.171875
+      },
+      "model": "orexpansion:item/book/orichalcum_fate_rifle"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.1875
+      },
+      "model": "orexpansion:item/book/electrum_orbit"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.203125
+      },
+      "model": "orexpansion:item/book/sunstone_cannon"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.21875
+      },
+      "model": "orexpansion:item/book/celestium_gate"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.234375
+      },
+      "model": "orexpansion:item/book/imperialite_scepter"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.25
+      },
+      "model": "orexpansion:item/book/resonacopper_blaster"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.265625
+      },
+      "model": "orexpansion:item/book/crysteel_scythe"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.28125
+      },
+      "model": "orexpansion:item/book/echostone_grenade"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.296875
+      },
+      "model": "orexpansion:item/book/voidquartz_mirror"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.3125
+      },
+      "model": "orexpansion:item/book/spiritgem_bell"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.328125
+      },
+      "model": "orexpansion:item/book/solarite_flare_disc"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.34375
+      },
+      "model": "orexpansion:item/book/adamantite_drill"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.359375
+      },
+      "model": "orexpansion:item/book/mithril_thousands_blades"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.375
+      },
+      "model": "orexpansion:item/book/hyperionite_railgun"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.390625
+      },
+      "model": "orexpansion:item/book/sapphirite_ballista"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.40625
+      },
+      "model": "orexpansion:item/book/prismatcite_trinity"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.421875
+      },
+      "model": "orexpansion:item/book/sunforged_executioner"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.4375
+      },
+      "model": "orexpansion:item/book/astralite_compass"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.453125
+      },
+      "model": "orexpansion:item/book/pyrochalcum_saw"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.46875
+      },
+      "model": "orexpansion:item/book/dreadsteel_turret"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.484375
+      },
+      "model": "orexpansion:item/book/magmarite_launcher"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.5
+      },
+      "model": "orexpansion:item/book/abyssalite_harpoon"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.515625
+      },
+      "model": "orexpansion:item/book/blightite_swarm"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.53125
+      },
+      "model": "orexpansion:item/book/chronium_requiem"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.546875
+      },
+      "model": "orexpansion:item/book/phantomite_reaper"
+    },
+    {
+      "predicate": {
+        "orexpansion:book": 0.5625
+      },
+      "model": "orexpansion:item/book/singularium_excalibur"
+    }
+  ]
+}

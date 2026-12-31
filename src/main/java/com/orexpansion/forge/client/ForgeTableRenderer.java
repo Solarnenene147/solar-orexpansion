@@ -7,6 +7,12 @@ import com.orexpansion.OrExpansion;
 import com.orexpansion.forge.Alloys;
 import com.orexpansion.forge.ForgeTableBlock;
 import com.orexpansion.forge.ForgeTableBlockEntity;
+import com.orexpansion.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.Level;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
@@ -34,6 +40,11 @@ import net.minecraftforge.client.model.data.ModelData;
 public class ForgeTableRenderer implements BlockEntityRenderer<ForgeTableBlockEntity> {
 
     static final ResourceLocation BLUEPRINT = new ResourceLocation(OrExpansion.MOD_ID, "block/forge_blueprint");
+    static final ResourceLocation BLUEPRINT_ADVANCED = new ResourceLocation(OrExpansion.MOD_ID, "block/forge_blueprint_advanced");
+    static final ResourceLocation BLUEPRINT_MASTER = new ResourceLocation(OrExpansion.MOD_ID, "block/forge_blueprint_master");
+
+    /** Tick game gần nhất đã bắn hạt cho từng bàn, để hạt không phụ thuộc FPS. */
+    private final Map<ForgeTableBlockEntity, Long> fxTick = new WeakHashMap<>();
 
     public ForgeTableRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -51,9 +62,24 @@ public class ForgeTableRenderer implements BlockEntityRenderer<ForgeTableBlockEn
         pose.mulPose(Axis.YP.rotationDegrees(-be.getBlockState().getValue(ForgeTableBlock.FACING).toYRot()));
         pose.translate(-0.5, 0, -0.5);
         if (!template.isEmpty()) {
-            model(BLUEPRINT, pose, buffer, above);
+            ResourceLocation blueprint = BLUEPRINT;
+            int lit = above;
+            if (template.is(ModItems.ADVANCED_TEMPLATE.get())) {
+                // Weapon: giấy xanh. Advanced: bản vẽ than hồng, tự phát sáng nhẹ + tàn lửa bay lên
+                blueprint = BLUEPRINT_ADVANCED;
+                lit = LightTexture.pack(Math.max(LightTexture.block(above), 11), LightTexture.sky(above));
+                sparkle(be, false);
+            } else if (template.is(ModItems.MASTER_TEMPLATE.get())) {
+                // Master: bản đồ sao tím vàng, sáng hẳn + hạt end rod / dragon breath
+                blueprint = BLUEPRINT_MASTER;
+                lit = LightTexture.FULL_BRIGHT;
+                sparkle(be, true);
+            }
+            model(blueprint, pose, buffer, lit);
         }
         if (!ingot.isEmpty()) lay(be, ingot, 0.22, 0.30F, pose, buffer, above);
+        ItemStack relic = be.items.getStackInSlot(ForgeTableBlockEntity.RELIC);
+        if (!relic.isEmpty()) lay(be, relic, 0.78, 0.36F, pose, buffer, above);
         Item weapon = Alloys.weapon(Alloys.byIngot(ingot));
         if (weapon != null && !template.isEmpty() && be.hits() > 0) {
             reveal(be, new ItemStack(weapon), be.hits() / (float) ForgeTableBlockEntity.HITS_NEEDED,
@@ -62,7 +88,28 @@ public class ForgeTableRenderer implements BlockEntityRenderer<ForgeTableBlockEn
         pose.popPose();
 
         if (weapon != null && !template.isEmpty() && !ForgeMinigameClient.isForging(be.getBlockPos())) {
-            label(be, Component.translatable("gui.orexpansion.forge.use_maul"), pose, buffer);
+            label(be, Component.translatable(be.hasRelic()
+                    ? "gui.orexpansion.forge.use_maul" : "gui.orexpansion.forge.need_relic"), pose, buffer);
+        }
+    }
+
+    /** Hiệu ứng hạt phía trên bản vẽ của Advanced / Master template, bắn mỗi 4 tick. */
+    private void sparkle(ForgeTableBlockEntity be, boolean master) {
+        Level level = be.getLevel();
+        if (level == null || Minecraft.getInstance().isPaused()) return;
+        long now = level.getGameTime();
+        Long last = fxTick.get(be);
+        if (last != null && now - last < 4) return;
+        fxTick.put(be, now);
+        BlockPos p = be.getBlockPos();
+        var rnd = level.random;
+        double x = p.getX() + 0.2 + rnd.nextDouble() * 0.6, y = p.getY() + 0.97, z = p.getZ() + 0.2 + rnd.nextDouble() * 0.6;
+        if (master) {
+            level.addParticle(ParticleTypes.END_ROD, x, y, z, 0, 0.02, 0);
+            if (rnd.nextInt(5) == 0) level.addParticle(ParticleTypes.DRAGON_BREATH, x, y, z, 0, 0.01, 0);
+        } else {
+            level.addParticle(ParticleTypes.FLAME, x, y, z, 0, 0.012, 0);
+            if (rnd.nextInt(4) == 0) level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.02, 0);
         }
     }
 

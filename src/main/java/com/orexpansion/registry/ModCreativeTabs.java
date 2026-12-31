@@ -42,9 +42,17 @@ public class ModCreativeTabs {
                         output.accept(ModItems.VITAL_FRUIT.get());
                         output.accept(ModItems.FATE_BULLET.get());
                         output.accept(ModItems.DIAMOND_STRING.get());
+                        output.accept(ModItems.RUSTED_EXCALIBUR.get());
                         output.accept(ModItems.WEAPON_TEMPLATE.get());
+                        output.accept(ModItems.ADVANCED_TEMPLATE.get());
+                        output.accept(ModItems.MASTER_TEMPLATE.get());
                         output.accept(ModItems.FUSION_TABLE.get());
                         output.accept(ModItems.WEAPON_FORGE.get());
+                        output.accept(ModItems.RUNE_TABLE.get());
+                        // Sách phù phép vũ khí (cấp tối đa), theo thứ tự tier.
+                        com.orexpansion.enchant.ModEnchantments.ALL.values().forEach(e -> output.accept(
+                                net.minecraft.world.item.EnchantedBookItem.createForEnchantment(
+                                        new net.minecraft.world.item.enchantment.EnchantmentInstance(e.get(), 3))));
                     })
                     .build());
 }

@@ -94,6 +94,20 @@
   },
   {
    "predicate": {
+    "orexpansion:star_form": 0.375,
+    "orexpansion:star_spin": 1
+   },
+   "model": "orexpansion:item/astralite_volans_spin"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_form": 0.375,
+    "orexpansion:star_spin": 2
+   },
+   "model": "orexpansion:item/astralite_volans_empty"
+  },
+  {
+   "predicate": {
     "orexpansion:star_form": 0.4375
    },
    "model": "orexpansion:item/astralite_pavo"

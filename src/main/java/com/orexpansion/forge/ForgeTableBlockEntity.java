@@ -22,7 +22,7 @@ import net.minecraftforge.items.ItemStackHandler;
 
 public class ForgeTableBlockEntity extends BlockEntity {
 
-    public static final int TEMPLATE = 0, INGOT = 1, OUTPUT = 2, HAMMER = 3;
+    public static final int TEMPLATE = 0, INGOT = 1, OUTPUT = 2, HAMMER = 3, RELIC = 4;
     public static final int HITS_NEEDED = 5;
     public static final int MAX_RETRIES = 2;
     /** Thất bại hẳn thì mất template (ingot giữ lại). Đặt false nếu không muốn mất gì. */
@@ -33,12 +33,13 @@ public class ForgeTableBlockEntity extends BlockEntity {
     /** Thời gian con trỏ chạy hết thanh một lượt (ms) theo bậc 1..5. */
     public static final int[] SWEEP_MS = {1500, 1300, 1100, 950, 800};
 
-    public final ItemStackHandler items = new ItemStackHandler(4) {
+    public final ItemStackHandler items = new ItemStackHandler(5) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
+            if (slot == RELIC) return stack.is(ModItems.RUSTED_EXCALIBUR.get());
             if (slot == HAMMER) return stack.is(ModItems.FERRUMITE_MAUL.get());
             if (slot == INGOT) return Alloys.weapon(Alloys.byIngot(stack)) != null;
-            return slot != OUTPUT && stack.is(ModItems.WEAPON_TEMPLATE.get());
+            return slot != OUTPUT && Alloys.isTemplate(stack);
         }
 
         @Override
@@ -68,7 +69,19 @@ public class ForgeTableBlockEntity extends BlockEntity {
     public boolean canStart() {
         return !active && items.getStackInSlot(OUTPUT).isEmpty()
                 && !items.getStackInSlot(TEMPLATE).isEmpty()
-                && Alloys.weapon(Alloys.byIngot(items.getStackInSlot(INGOT))) != null;
+                && templateMatches() && hasRelic();
+    }
+
+    /** Đủ di vật cho thỏi đang đặt. */
+    public boolean hasRelic() {
+        Item relic = Alloys.relic(Alloys.byIngot(items.getStackInSlot(INGOT)));
+        return relic == null || items.getStackInSlot(RELIC).is(relic);
+    }
+
+    /** Khuôn trên bàn đúng loại cho thỏi đang đặt. */
+    public boolean templateMatches() {
+        Alloys.Alloy alloy = Alloys.byIngot(items.getStackInSlot(INGOT));
+        return Alloys.weapon(alloy) != null && items.getStackInSlot(TEMPLATE).is(Alloys.template(alloy));
     }
 
     public java.util.UUID smith() { return smith; }
@@ -96,7 +109,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
         if (level == null || !active) return false;
         Alloys.Alloy alloy = Alloys.byIngot(items.getStackInSlot(INGOT));
         Item weapon = Alloys.weapon(alloy);
-        if (weapon == null) {
+        if (weapon == null || !templateMatches() || !hasRelic()) {
             active = false;
             setChanged();
             sync();
@@ -116,6 +129,7 @@ public class ForgeTableBlockEntity extends BlockEntity {
         if (forged) {
             items.extractItem(TEMPLATE, 1, false);
             items.extractItem(INGOT, 1, false);
+            if (Alloys.relic(alloy) != null) items.extractItem(RELIC, 1, false);
             active = false;
             hits = 0;
             popOut(player, new ItemStack(weapon));
@@ -198,14 +212,12 @@ public class ForgeTableBlockEntity extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         items.deserializeNBT(tag.getCompound("Items"));
-        if (items.getSlots() < 4) {
-            // Bàn đặt từ bản chưa có ô búa
-            ItemStack template = items.getStackInSlot(TEMPLATE), ingot = items.getStackInSlot(INGOT),
-                    output = items.getStackInSlot(OUTPUT);
-            items.setSize(4);
-            items.setStackInSlot(TEMPLATE, template);
-            items.setStackInSlot(INGOT, ingot);
-            items.setStackInSlot(OUTPUT, output);
+        if (items.getSlots() < 5) {
+            // Bàn đặt từ bản cũ: giữ đồ, thêm ô mới
+            java.util.List<ItemStack> old = new java.util.ArrayList<>();
+            for (int i = 0; i < items.getSlots(); i++) old.add(items.getStackInSlot(i));
+            items.setSize(5);
+            for (int i = 0; i < old.size(); i++) items.setStackInSlot(i, old.get(i));
         }
         active = tag.getBoolean("Active");
         hits = tag.getInt("Hits");

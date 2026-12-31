@@ -1,0 +1,44 @@
+{
+  "parent": "orexpansion:weapons/weapon_tier_1",
+  "display": {
+    "icon": {
+      "item": "orexpansion:orichalcum_fate_rifle"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.weapon_tier_2"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.weapon_tier_2.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:azurite_lantern",
+              "orexpansion:cobaltite_anchor",
+              "orexpansion:aetherstone_projector",
+              "orexpansion:verdigrisite_whip",
+              "orexpansion:malachite_claw",
+              "orexpansion:vitalstone_seed_launcher",
+              "orexpansion:shattergem_satellites",
+              "orexpansion:orichalcum_fate_rifle",
+              "orexpansion:electrum_orbit",
+              "orexpansion:sunstone_cannon"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

@@ -23,5 +23,19 @@
     "layer0": "orexpansion:item/weapon/astralite_volans/icon_2d"
    }
   }
- }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:star_spin": 1
+   },
+   "model": "orexpansion:item/astralite_volans_spin"
+  },
+  {
+   "predicate": {
+    "orexpansion:star_spin": 2
+   },
+   "model": "orexpansion:item/astralite_volans_empty"
+  }
+ ]
 }

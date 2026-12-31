@@ -1,0 +1,45 @@
+{
+  "parent": "orexpansion:weapons/weapon_tier_2",
+  "display": {
+    "icon": {
+      "item": "orexpansion:adamantite_drill"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.weapon_tier_3"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.weapon_tier_3.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:celestium_gate",
+              "orexpansion:imperialite_scepter",
+              "orexpansion:resonacopper_blaster",
+              "orexpansion:crysteel_scythe",
+              "orexpansion:echostone_grenade",
+              "orexpansion:voidquartz_mirror",
+              "orexpansion:spiritgem_bell",
+              "orexpansion:solarite_flare_disc",
+              "orexpansion:adamantite_drill",
+              "orexpansion:mithril_thousands_blades",
+              "orexpansion:hyperionite_railgun"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 80
+  }
+}

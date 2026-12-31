@@ -1,0 +1,35 @@
+{
+  "parent": "orexpansion:weapons/weapon_tier_3",
+  "display": {
+    "icon": {
+      "item": "orexpansion:advanced_template"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.advanced_template"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.advanced_template.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:advanced_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 60
+  }
+}

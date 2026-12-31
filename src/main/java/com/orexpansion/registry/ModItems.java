@@ -223,6 +223,11 @@ public class ModItems {
     public static final RegistryObject<Item> DIAMOND_STRING =
             ITEMS.register("diamond_string", () -> new Item(new Item.Properties()));
 
+    /** Kiếm rỉ rút từ hố Excalibur, nguyên liệu bắt buộc để đúc Singularium Excalibur. */
+    public static final RegistryObject<Item> RUSTED_EXCALIBUR =
+            ITEMS.register("rusted_excalibur", () -> new com.orexpansion.relic.RustedExcaliburItem(
+                    new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
+
     public static final RegistryObject<Item> SINGULARIUM_EXCALIBUR =
             weapon("singularium_excalibur", () -> new com.orexpansion.item.weapon.singulariumexcalibur.ExcaliburItem(
                     new Item.Properties().durability(2031).fireResistant()));
@@ -240,6 +245,14 @@ public class ModItems {
     }
 
     // ---- Bàn đúc ----
+    /** Khuôn cho vũ khí tier 4. */
+    public static final RegistryObject<Item> ADVANCED_TEMPLATE =
+            ITEMS.register("advanced_template", () -> new Item(new Item.Properties().stacksTo(16)));
+
+    /** Khuôn cho vũ khí tier 5. */
+    public static final RegistryObject<Item> MASTER_TEMPLATE =
+            ITEMS.register("master_template", () -> new Item(new Item.Properties().stacksTo(16)));
+
     public static final RegistryObject<Item> WEAPON_TEMPLATE =
             ITEMS.register("weapon_template", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> FUSION_TABLE =
@@ -253,6 +266,10 @@ public class ModItems {
     public static final RegistryObject<Item> WEAPON_FORGE =
             ITEMS.register("weapon_forge", () -> new net.minecraft.world.item.BlockItem(
                     ModBlocks.WEAPON_FORGE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> RUNE_TABLE =
+            ITEMS.register("rune_table", () -> new net.minecraft.world.item.BlockItem(
+                    ModBlocks.RUNE_TABLE.get(), new Item.Properties()));
 
     public static RegistryObject<Item> ingot(String name) {
         return INGOTS.get(name);

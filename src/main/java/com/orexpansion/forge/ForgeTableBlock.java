@@ -65,9 +65,10 @@ public class ForgeTableBlock extends BaseEntityBlock {
         }
         ItemStack held = player.getItemInHand(hand);
         boolean maul = held.is(ModItems.FERRUMITE_MAUL.get());
-        boolean template = held.is(ModItems.WEAPON_TEMPLATE.get());
+        boolean template = Alloys.isTemplate(held);
         Alloys.Alloy alloy = Alloys.byIngot(held);
-        if (!held.isEmpty() && !maul && !template && alloy == null) return InteractionResult.PASS;
+        boolean relic = held.is(ModItems.RUSTED_EXCALIBUR.get());
+        if (!held.isEmpty() && !maul && !template && !relic && alloy == null) return InteractionResult.PASS;
 
         // Trả về SUCCESS ở client để búa không nện đất khi đang bấm vào bàn
         if (!(player instanceof ServerPlayer server)) return InteractionResult.SUCCESS;
@@ -82,10 +83,16 @@ public class ForgeTableBlock extends BaseEntityBlock {
             else ForgeSession.begin(server, be);
         } else if (template) {
             if (!hasTemplate) place(level, pos, server, held, be, ForgeTableBlockEntity.TEMPLATE, SoundEvents.BOOK_PAGE_TURN);
+        } else if (relic) {
+            if (be.items.getStackInSlot(ForgeTableBlockEntity.RELIC).isEmpty()) {
+                place(level, pos, server, held, be, ForgeTableBlockEntity.RELIC, SoundEvents.ANVIL_PLACE);
+            }
         } else if (Alloys.weapon(alloy) == null) {
             message(server, "gui.orexpansion.forge.cannot_forge");
         } else if (!hasTemplate) {
             message(server, "gui.orexpansion.forge.need_template");
+        } else if (!be.items.getStackInSlot(ForgeTableBlockEntity.TEMPLATE).is(Alloys.template(alloy))) {
+            message(server, "gui.orexpansion.forge.wrong_template");
         } else if (!hasIngot) {
             place(level, pos, server, held, be, ForgeTableBlockEntity.INGOT, SoundEvents.METAL_PLACE);
         }
@@ -103,10 +110,11 @@ public class ForgeTableBlock extends BaseEntityBlock {
     private static void takeBack(ServerPlayer player, ForgeTableBlockEntity be) {
         // OUTPUT và HAMMER chỉ còn đồ ở những bàn đặt từ bản cũ
         for (int slot : new int[]{ForgeTableBlockEntity.OUTPUT, ForgeTableBlockEntity.HAMMER,
-                ForgeTableBlockEntity.INGOT, ForgeTableBlockEntity.TEMPLATE}) {
+                ForgeTableBlockEntity.RELIC, ForgeTableBlockEntity.INGOT, ForgeTableBlockEntity.TEMPLATE}) {
             ItemStack stack = be.items.getStackInSlot(slot);
             if (stack.isEmpty()) continue;
-            if (be.isActive() && (slot == ForgeTableBlockEntity.INGOT || slot == ForgeTableBlockEntity.TEMPLATE)) {
+            if (be.isActive() && (slot == ForgeTableBlockEntity.INGOT || slot == ForgeTableBlockEntity.TEMPLATE
+                    || slot == ForgeTableBlockEntity.RELIC)) {
                 return;
             }
             be.items.setStackInSlot(slot, ItemStack.EMPTY);

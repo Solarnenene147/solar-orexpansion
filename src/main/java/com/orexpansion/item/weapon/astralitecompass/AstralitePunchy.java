@@ -4,7 +4,6 @@ import com.orexpansion.OrExpansion;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
-import java.util.function.Predicate;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.HumanoidArm;
@@ -20,7 +19,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class AstralitePunchy {
 
     private static String kind(ItemStack stack) {
-        if (!(stack.getItem() instanceof AstraliteCompassItem)
+        // item creative giữ nguyên tư thế mặc định của Punchy!
+        if (!(stack.getItem() instanceof AstraliteCompassItem) || stack.getItem() instanceof AstraliteSummonItem
                 || AstraliteCompassItem.form(stack) == AstraliteCompassItem.COMPASS) return null;
         return switch (Constellation.byIndex(AstraliteCompassItem.selected(stack))) {
             case ORION -> "BOW";
@@ -35,12 +35,6 @@ public final class AstralitePunchy {
         event.enqueueWork(() -> {
             try {
                 Class<?> api = Class.forName("punchy.api.PunchyApi");
-                // lúc Volans đang lao: để Minecraft vẽ tay, giữ đúng hoạt ảnh Riptide
-                Predicate<Object> diving = o -> o instanceof ItemStack stack && VolansDive.isVolansCasting(stack)
-                        && Minecraft.getInstance().player != null
-                        && Minecraft.getInstance().player.isAutoSpinAttack();
-                api.getMethod("leaveItemsToMinecraft", String.class, Predicate.class)
-                        .invoke(null, OrExpansion.MOD_ID, diving);
                 // itemKind có từ Punchy! 3.2
                 for (Method method : api.getMethods()) {
                     if (!method.getName().equals("itemKind") || method.getParameterCount() != 2) continue;
@@ -107,7 +101,9 @@ public final class AstralitePunchy {
             return null;
         }, "end");
         // luôn vẽ la bàn bằng kiểu góc nhìn thứ ba để CompassItemRenderer lật ngửa được (Punchy! 3.2)
-        register("itemDisplay", (name, args) -> isCompass(args[0]) ? "thirdperson" : null);
+        register("itemDisplay", (name, args) -> isCompass(args[0])
+                // Volans: hai tay cùng một kiểu cầm (cây bên trái do VolansPunchy vẽ kiểu thứ ba)
+                || args[0] instanceof ItemStack stack && VolansTwin.isVolans(stack) ? "thirdperson" : null);
     }
 
     /** Đang trong lượt vẽ tay góc nhìn thứ nhất (Punchy! 3.2 báo trước và sau khi vẽ). */

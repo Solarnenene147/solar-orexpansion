@@ -23,5 +23,13 @@
     "layer0": "orexpansion:item/weapon/astralite_hydra/icon_2d"
    }
   }
- }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "orexpansion:star_thrown": 1
+   },
+   "model": "orexpansion:item/weapon/astralite_hydra/thrown"
+  }
+ ]
 }

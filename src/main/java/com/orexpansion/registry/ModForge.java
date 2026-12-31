@@ -45,6 +45,14 @@ public class ModForge {
                     ).build(null)
             );
 
+    public static final RegistryObject<BlockEntityType<com.orexpansion.enchant.table.RuneTableBlockEntity>>
+            RUNE_TABLE_BE = BLOCK_ENTITIES.register("rune_table", () ->
+                    BlockEntityType.Builder.of(
+                            com.orexpansion.enchant.table.RuneTableBlockEntity::new,
+                            ModBlocks.RUNE_TABLE.get()
+                    ).build(null)
+            );
+
     // Fusion Menu
     public static final RegistryObject<MenuType<FusionMenu>> FUSION_MENU =
             MENUS.register("fusion_table", () ->

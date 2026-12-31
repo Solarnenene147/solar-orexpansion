@@ -10,18 +10,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Trạng thái 6 lưỡi kiếm, lưu trên TỪNG vật phẩm (mỗi vũ khí một bộ máu / hồi chiêu riêng).
+ * Trạng thái 8 lưỡi kiếm, lưu trên TỪNG vật phẩm (mỗi vũ khí một bộ máu / hồi chiêu riêng).
  * Mỗi người chơi chỉ có kiếm của một vũ khí ở ngoài cùng lúc.
  */
 final class MithrilBladesData {
 
-    static final int COUNT = 6;
+    static final int COUNT = 8;
     static final float MAX_HP = 20.0F;
     static final int COOLDOWN = 30 * 20;
 
     private static final String ID = "BladeId";
     private static final String READY = "MithrilReady";
-    private static final String HP = "MithrilHp";
+    private static final String HP = "MithrilHalfHp"; // đơn vị nửa máu
 
     /** Kiếm đang ở ngoài, chỉ dùng phía server. */
     private static final Map<UUID, MithrilBladeEntity[]> ACTIVE = new HashMap<>();
@@ -90,13 +90,13 @@ final class MithrilBladesData {
     static float savedHp(ItemStack stack, int slot) {
         CompoundTag tag = stack.getTag();
         int[] hp = tag == null ? new int[0] : tag.getIntArray(HP);
-        return hp.length == COUNT && hp[slot] > 0 ? hp[slot] : MAX_HP;
+        return hp.length == COUNT && hp[slot] > 0 ? hp[slot] / 2.0F : MAX_HP;
     }
 
     static void saveHp(ItemStack stack, int slot, float value) {
         int[] hp = stack.getOrCreateTag().getIntArray(HP);
         hp = hp.length == COUNT ? hp.clone() : new int[COUNT];
-        hp[slot] = (int) Math.ceil(Math.max(0, value));
+        hp[slot] = (int) Math.ceil(Math.max(0, value) * 2);
         stack.getOrCreateTag().putIntArray(HP, hp);
     }
 

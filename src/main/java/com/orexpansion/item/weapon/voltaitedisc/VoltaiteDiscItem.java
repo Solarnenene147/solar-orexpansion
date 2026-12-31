@@ -13,10 +13,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -33,6 +35,9 @@ public class VoltaiteDiscItem extends Item {
     // Melee stats (shown in the tooltip)
     private static final double MELEE_DAMAGE = 2.0;
     private static final double MELEE_SPEED  = 2.0;
+
+    /** UUID của đĩa đang bay; còn tag này thì không vẽ đĩa trên tay. */
+    static final String OUT = "DiscOut";
 
     private final Multimap<Attribute, AttributeModifier> attributeModifiers;
 
@@ -85,7 +90,7 @@ public class VoltaiteDiscItem extends Item {
             VoltaiteDiscEntity disc = new VoltaiteDiscEntity(level, player, stack);
             disc.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F,
                     VoltaiteDiscEntity.SPEED, 0.0F);
-            level.addFreshEntity(disc);
+            if (level.addFreshEntity(disc)) stack.getOrCreateTag().putUUID(OUT, disc.getUUID());
 
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     ModSounds.DISC_THROW.get(), SoundSource.PLAYERS, 0.8F, 1.4F);
@@ -107,6 +112,15 @@ public class VoltaiteDiscItem extends Item {
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.orexpansion.voltaite_disc.desc"));
         tooltip.add(Component.translatable("tooltip.orexpansion.voltaite_disc.lore"));
+    }
+
+    // Đĩa đã về tay hoặc biến mất vì bất cứ lý do gì (đổi chiều, thoát game...) thì hiện lại.
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (level instanceof ServerLevel server && stack.hasTag() && stack.getTag().hasUUID(OUT)
+                && !(server.getEntity(stack.getTag().getUUID(OUT)) instanceof VoltaiteDiscEntity)) {
+            stack.getTag().remove(OUT);
+        }
     }
 
     @Override

@@ -4,16 +4,14 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
- * Vũ khí chòm sao do Astralite Compass triệu hồi. Chỉ để hiển thị trong JEI / tab sáng tạo:
- * không có công thức chế tạo, không rèn được, chỉ có thật khi chọn chòm sao bằng la bàn.
+ * Vũ khí chòm sao trong JEI / tab sáng tạo: không chế tạo được, lấy ra để test vẫn dùng được chiêu.
  */
-public class AstraliteSummonItem extends Item {
+public class AstraliteSummonItem extends AstraliteCompassItem {
 
     private final Constellation sign;
 

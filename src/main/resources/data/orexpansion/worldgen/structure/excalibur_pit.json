@@ -1,0 +1,7 @@
+{
+  "type": "orexpansion:excalibur_pit",
+  "biomes": "#orexpansion:has_structure/excalibur_pit",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

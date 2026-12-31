@@ -1,0 +1,35 @@
+{
+  "parent": "orexpansion:weapons/root",
+  "display": {
+    "icon": {
+      "item": "orexpansion:weapon_template"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.weapon_template"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.weapon_template.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:weapon_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  }
+}

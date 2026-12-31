@@ -22,7 +22,6 @@ import net.minecraft.client.Minecraft;
 import com.orexpansion.registry.ModEntities;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.ComputeFovModifierEvent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraft.sounds.SoundEvent;
@@ -31,7 +30,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -200,24 +198,38 @@ public class CompassClient {
         public static void properties(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
                 Item compass = ModItems.ASTRALITE_COMPASS.get();
+                for (var summon : ModItems.ASTRALITE_SUMMONS.values()) properties(summon.get());
                 // 0 = la bàn, (thứ tự chòm sao + 1) / 16 = đang là vũ khí
                 ItemProperties.register(compass, CompassItemRenderer.path("star_form"),
                         (stack, level, entity, seed) -> AstraliteCompassItem.form(stack) == AstraliteCompassItem.COMPASS
                                 ? 0.0F : (Math.floorMod(AstraliteCompassItem.selected(stack),
                                 Constellation.values().length) + 1) / 16.0F);
+                properties(compass);
+            });
+        }
+
+        private static void properties(Item item) {
                 // Orion: 3 mức kéo, cùng mốc với cung thường
-                ItemProperties.register(compass, CompassItemRenderer.path("star_pull"),
+                ItemProperties.register(item, CompassItemRenderer.path("star_pull"),
                         (stack, level, entity, seed) -> {
                             if (entity == null || entity.getUseItem() != stack || !OrionBow.isBow(stack)) return 0.0F;
                             float pull = entity.getTicksUsingItem() / 20.0F;
                             return pull >= 0.9F ? 0.75F : pull >= 0.65F ? 0.5F : 0.25F;
                         });
+                // Volans đang xoay: kiếm chĩa dọc theo cánh tay (chỉ góc nhìn thứ ba)
+                ItemProperties.register(item, CompassItemRenderer.path("star_spin"),
+                        (stack, level, entity, seed) -> entity instanceof Player holder
+                                && !(holder == Minecraft.getInstance().player
+                                && Minecraft.getInstance().options.getCameraType().isFirstPerson())
+                                && VolansTwin.casting(holder)
+                                && Constellation.byIndex(AstraliteCompassItem.selected(stack)) == Constellation.VOLANS
+                                // 1 = kiếm do VolansSpin vẽ, 2 = ẩn kiếm ở tay gốc
+                                ? (VolansSpin.drawing ? 1.0F : 2.0F) : 0.0F);
                 // Hydra đang phóng rắn: model không có đầu rắn
-                ItemProperties.register(compass, CompassItemRenderer.path("star_thrown"),
+                ItemProperties.register(item, CompassItemRenderer.path("star_thrown"),
                         (stack, level, entity, seed) -> AstraliteCompassItem.form(stack) == AstraliteCompassItem.CASTING
                                 && Constellation.byIndex(AstraliteCompassItem.selected(stack)) == Constellation.HYDRA
                                 ? 1.0F : 0.0F);
-            });
         }
 
         @SubscribeEvent

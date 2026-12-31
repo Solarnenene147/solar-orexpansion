@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "orexpansion:block/rune_table"
+  },
+  "facing=east": {
+   "model": "orexpansion:block/rune_table",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "orexpansion:block/rune_table",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "orexpansion:block/rune_table",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "orexpansion:weapons/weapon_template",
+  "display": {
+    "icon": {
+      "item": "orexpansion:ferrumite_maul"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.weapon_tier_1"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.weapon_tier_1.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:ferrumite_maul",
+              "orexpansion:voltaite_disc",
+              "orexpansion:magnetite_gauntlet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  }
+}

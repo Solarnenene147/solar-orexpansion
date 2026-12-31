@@ -26,7 +26,7 @@ class ForgeCategory implements IRecipeCategory<Alloys.Alloy> {
 
     ForgeCategory(IGuiHelper gui) {
         this.gui = gui;
-        background = gui.createBlankDrawable(120, 36);
+        background = gui.createBlankDrawable(144, 40);
         icon = gui.createDrawableItemStack(OrExpansionJeiPlugin.block("weapon_forge"));
     }
 
@@ -44,16 +44,18 @@ class ForgeCategory implements IRecipeCategory<Alloys.Alloy> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Alloys.Alloy alloy, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 10, 4)
+        builder.addSlot(RecipeIngredientRole.INPUT, Alloys.relic(alloy) != null ? 4 : 14, 10)
                 .setBackground(gui.getSlotDrawable(), -1, -1)
-                .addItemStack(new ItemStack(ModItems.WEAPON_TEMPLATE.get()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 34, 4)
+                .addItemStack(new ItemStack(Alloys.template(alloy)));
+        builder.addSlot(RecipeIngredientRole.INPUT, Alloys.relic(alloy) != null ? 24 : 36, 10)
                 .setBackground(gui.getSlotDrawable(), -1, -1)
                 .addItemStack(new ItemStack(alloy.ingot()));
-        builder.addSlot(RecipeIngredientRole.CATALYST, 58, 4)
-                .setBackground(gui.getSlotDrawable(), -1, -1)
-                .addItemStack(new ItemStack(ModItems.FERRUMITE_MAUL.get()));
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 94, 4)
+        if (Alloys.relic(alloy) != null) {
+            builder.addSlot(RecipeIngredientRole.INPUT, 44, 10)
+                    .setBackground(gui.getSlotDrawable(), -1, -1)
+                    .addItemStack(new ItemStack(Alloys.relic(alloy)));
+        }
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 120, 10)
                 .setBackground(gui.getSlotDrawable(), -1, -1)
                 .addItemStack(new ItemStack(Alloys.weapon(alloy)));
     }
@@ -61,8 +63,17 @@ class ForgeCategory implements IRecipeCategory<Alloys.Alloy> {
     @Override
     public void draw(Alloys.Alloy alloy, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
         var font = Minecraft.getInstance().font;
-        g.drawString(font, "→", 79, 8, 0x404040, false);
+        // Búa Ferrumite thu nhỏ + chữ Forge nằm trên mũi tên
+        String action = "Forge";
+        int left = 91 - (10 + font.width(action)) / 2;
+        g.pose().pushPose();
+        g.pose().translate(left, 5, 0);
+        g.pose().scale(0.5F, 0.5F, 1);
+        g.renderItem(new ItemStack(ModItems.FERRUMITE_MAUL.get()), 0, 0);
+        g.pose().popPose();
+        g.drawString(font, action, left + 10, 6, 0x404040, false);
+        g.drawString(font, "→", 91 - font.width("→") / 2, 15, 0x404040, false);
         String tier = "T" + alloy.tier();
-        g.drawString(font, tier, (120 - font.width(tier)) / 2, 26, 0x404040, false);
+        g.drawString(font, tier, (144 - font.width(tier)) / 2, 31, 0x404040, false);
     }
 }

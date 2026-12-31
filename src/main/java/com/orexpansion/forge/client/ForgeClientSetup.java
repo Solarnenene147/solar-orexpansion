@@ -28,6 +28,8 @@ public class ForgeClientSetup {
     @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
         event.register(ForgeTableRenderer.BLUEPRINT);
+        event.register(ForgeTableRenderer.BLUEPRINT_ADVANCED);
+        event.register(ForgeTableRenderer.BLUEPRINT_MASTER);
     }
 
     @SubscribeEvent

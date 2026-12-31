@@ -1,0 +1,35 @@
+{
+  "parent": "orexpansion:weapons/weapon_tier_4",
+  "display": {
+    "icon": {
+      "item": "orexpansion:master_template"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.master_template"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.master_template.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:master_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

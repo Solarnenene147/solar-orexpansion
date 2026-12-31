@@ -35,7 +35,8 @@ public class OrExpansionJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new FusionCategory(gui), new ForgeCategory(gui));
+        registration.addRecipeCategories(new FusionCategory(gui), new ForgeCategory(gui),
+                new RuneCategory(gui));
     }
 
     @Override
@@ -43,6 +44,8 @@ public class OrExpansionJeiPlugin implements IModPlugin {
         registration.addRecipes(FusionCategory.TYPE, Arrays.asList(Alloys.ALL));
         registration.addRecipes(ForgeCategory.TYPE,
                 Arrays.stream(Alloys.ALL).filter(a -> Alloys.weapon(a) != null).toList());
+        registration.addRecipes(RuneCategory.TYPE,
+                java.util.List.copyOf(com.orexpansion.enchant.ModEnchantments.DEFS.values()));
         // Vũ khí chòm sao: có trong JEI nhưng chỉ có được khi triệu hồi bằng Astralite Compass
         ModItems.ASTRALITE_SUMMONS.values().forEach(item -> registration.addIngredientInfo(
                 new ItemStack(item.get()), VanillaTypes.ITEM_STACK,
@@ -53,6 +56,7 @@ public class OrExpansionJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(block("fusion_table"), FusionCategory.TYPE);
         registration.addRecipeCatalyst(block("weapon_forge"), ForgeCategory.TYPE);
+        registration.addRecipeCatalyst(block("rune_table"), RuneCategory.TYPE);
     }
 
     @Override

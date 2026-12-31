@@ -79,6 +79,26 @@ public final class Alloys {
         return null;
     }
 
+    /** Khuôn cần dùng, theo tier vũ khí trong bảng Excel. */
+    public static Item template(Alloy alloy) {
+        Item weapon = weapon(alloy);
+        if (weapon == null) return null;
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(weapon);
+        int tier = com.orexpansion.enchant.ModEnchantments.DEFS.get(id.getPath()).tier();
+        return (tier >= 5 ? ModItems.MASTER_TEMPLATE
+                : tier == 4 ? ModItems.ADVANCED_TEMPLATE : ModItems.WEAPON_TEMPLATE).get();
+    }
+
+    public static boolean isTemplate(ItemStack stack) {
+        return stack.is(ModItems.WEAPON_TEMPLATE.get()) || stack.is(ModItems.ADVANCED_TEMPLATE.get())
+                || stack.is(ModItems.MASTER_TEMPLATE.get());
+    }
+
+    /** Di vật bắt buộc đặt thêm lên bàn khi rèn (null = không cần). */
+    public static Item relic(Alloy alloy) {
+        return alloy != null && alloy.name.equals("singularium") ? ModItems.RUSTED_EXCALIBUR.get() : null;
+    }
+
     public static Item weapon(Alloy alloy) {
         if (alloy == null) return null;
         for (RegistryObject<Item> w : ModItems.WEAPONS) {

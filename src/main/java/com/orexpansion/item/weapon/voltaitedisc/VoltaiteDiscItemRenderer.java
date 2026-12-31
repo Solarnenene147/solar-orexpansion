@@ -28,6 +28,8 @@ public class VoltaiteDiscItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose,
                              MultiBufferSource buffers, int light, int overlay) {
+        // Đang bay: tay trống ở mọi góc nhìn (GUI / rơi đất dùng icon 2D nên không đi qua đây).
+        if (stack.hasTag() && stack.getTag().hasUUID(VoltaiteDiscItem.OUT)) return;
         float angle = (Util.getMillis() % SPIN_MS) * 360.0F / SPIN_MS;
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);

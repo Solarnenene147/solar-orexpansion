@@ -31,8 +31,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -62,16 +60,21 @@ public final class ConstellationSkills {
         final Set<UUID> hit = new HashSet<>();
         StarWolfEntity wolf;
         float shield;
-        boolean dashed;
         int dashTicks;
         AbstractArrow arrow;
         boolean flying;
-        boolean diving;                                   // Volans lao kiểu đinh ba
-        final Map<UUID, Integer> diveHit = new HashMap<>();
+        final List<Blade> blades = new ArrayList<>();         // lưỡi dao Volans đang bay
+        final Map<UUID, Integer> closeHits = new HashMap<>(); // lần đánh trực diện gần nhất
         final List<Feather> feathers = new ArrayList<>(); // lông vũ Pavo
         final Map<UUID, Integer> recallHits = new HashMap<>();
         boolean recalling, recallHint;
         int recallTicks;
+    }
+
+    private static final class Blade {
+        Vec3 from, travel;
+        int age;
+        final Set<UUID> hit = new HashSet<>();
     }
 
     private static final class Feather {
@@ -84,10 +87,14 @@ public final class ConstellationSkills {
 
     private static final double FEATHER_SPEED = 1.2, FEATHER_GRAVITY = 0.025, FEATHER_RANGE = 10.0;
     private static final float FEATHER_DAMAGE = 6.0F;
-    private static final double DIVE_SPEED = VolansDive.SPEED;
-    private static final float DIVE_DAMAGE = 25.0F;
-    /** Người đang gây vụ nổ Volans: không tự dính nổ của mình. */
-    private static UUID blasting;
+    // Volans: xoay, phóng dao
+    private static final int BLADE_COUNT = 8;           // số lưỡi mỗi đợt
+    private static final int BLADE_EVERY = 20;          // tick giữa hai đợt
+    private static final int BLADE_LIFE = 8;            // tick để bay hết tầm
+    private static final double BLADE_RANGE = 3.0;
+    private static final float BLADE_DAMAGE = 6.0F;
+    private static final double CLOSE_RANGE = 1.0;      // khoảng hở giữa người chơi và mục tiêu
+    private static final float CLOSE_DAMAGE = 8.0F;     // mỗi giây
 
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
 
@@ -138,28 +145,7 @@ public final class ConstellationSkills {
                 fx(level, StarFxEntity.RAVEN, eye, end.subtract(eye), 1.8F, 15, sign, player);
                 sound(level, player, SoundEvents.PARROT_AMBIENT, 0.6F);
             }
-            case VOLANS -> {
-                if (!player.onGround() && !player.isInWater() && !player.isPassenger()) {
-                    // đang trên không: lao như đinh ba Riptide tới khi hết chiêu hoặc đâm vào địa hình
-                    s.diving = true;
-                    player.getAbilities().flying = false;
-                    player.onUpdateAbilities();
-                    player.startAutoSpinAttack(3);
-                    player.setDeltaMovement(look.scale(DIVE_SPEED));
-                    player.hurtMarked = true;
-                    sound(level, player, SoundEvents.TRIDENT_RIPTIDE_3, 1.0F);
-                    break;
-                }
-                if (!player.getAbilities().mayfly) {
-                    player.getPersistentData().putBoolean(FLIGHT_KEY, true);
-                    player.getAbilities().mayfly = true;
-                }
-                player.getAbilities().flying = true;
-                player.onUpdateAbilities();
-                player.setDeltaMovement(player.getDeltaMovement().add(0, 0.6, 0));
-                player.hurtMarked = true;
-                sound(level, player, SoundEvents.PHANTOM_FLAP, 1.2F);
-            }
+            case VOLANS -> sound(level, player, SoundEvents.TRIDENT_RIPTIDE_1, 1.2F);
             case PAVO -> {
                 blades(player, s);
                 sound(level, player, SoundEvents.TRIDENT_THROW, 1.4F);
@@ -290,19 +276,7 @@ public final class ConstellationSkills {
                     }
                 }
             }
-            case VOLANS -> {
-                if (s.diving) {
-                    tickDive(player, s);
-                } else if (s.dashTicks > 0) {
-                    s.dashTicks--;
-                    for (LivingEntity t : foes(player, level, player.position(), 4.0)) {
-                        if (t.getBoundingBox().intersects(player.getBoundingBox().inflate(1.2))
-                                && s.hit.add(t.getUUID())) {
-                            damage(player, t, 25.0F);
-                        }
-                    }
-                }
-            }
+            case VOLANS -> tickVolans(player, s);
             case LUPUS -> {
                 if (s.dashTicks > 0 && s.wolf != null) {
                     s.dashTicks--;
@@ -331,20 +305,13 @@ public final class ConstellationSkills {
         return true;
     }
 
-    /** Chuột phải khi chiêu đang chạy: đòn lao của Volans (1 lần) và Lupus (hồi 3s). */
+    /** Chuột phải khi chiêu đang chạy: rút lông Pavo, đòn lao của Lupus (hồi 3s). */
     static void secondary(ServerPlayer player) {
         Session s = SESSIONS.get(player.getUUID());
         if (s == null) return;
         Vec3 look = player.getLookAngle();
         if (s.sign == Constellation.PAVO) {
             recall(player, s);
-        } else if (s.sign == Constellation.VOLANS && !s.dashed && !s.diving) {
-            s.dashed = true;
-            s.dashTicks = 12;
-            s.hit.clear();
-            player.setDeltaMovement(look.scale(2.2));
-            player.hurtMarked = true;
-            sound(s.level, player, SoundEvents.TRIDENT_RIPTIDE_2, 1.2F);
         } else if (s.sign == Constellation.LUPUS && s.wolf != null && player.getVehicle() == s.wolf
                 && s.dashTicks == 0 && s.wolf.tryLunge()) {
             s.dashTicks = 15;
@@ -511,53 +478,71 @@ public final class ConstellationSkills {
         }
     }
 
-    // ---- Volans lao ----
+    // ---- Volans xoay ----
 
-    private static void tickDive(ServerPlayer player, Session s) {
-        player.startAutoSpinAttack(3);   // giữ hoạt ảnh, kể cả sau khi chạm mob
-        player.resetFallDistance();
-        for (LivingEntity t : foes(player, s.level, player.position(), 4.0)) {
-            if (!t.getBoundingBox().intersects(player.getBoundingBox().inflate(1.2))) continue;
-            Integer last = s.diveHit.get(t.getUUID());
-            if (last != null && s.age - last < 20) continue;
-            s.diveHit.put(t.getUUID(), s.age);
-            damage(player, t, DIVE_DAMAGE);
-        }
-        if (s.age <= 3) return;
-        AABB ahead = player.getBoundingBox().expandTowards(player.getLookAngle().scale(0.9)).inflate(0.1);
-        if (player.onGround() || s.level.getBlockCollisions(player, ahead).iterator().hasNext()) {
-            Vec3 at = player.position().add(player.getLookAngle().scale(0.8));
-            blasting = player.getUUID();
-            try {
-                // TNT: phá địa hình và rơi block theo đúng luật của TNT
-                s.level.explode(player, at.x, at.y, at.z, 4.0F, Level.ExplosionInteraction.TNT);
-            } finally {
-                blasting = null;
+    private static void tickVolans(ServerPlayer player, Session s) {
+        if (s.age % BLADE_EVERY == 1) throwBlades(player, s);
+
+        for (Iterator<Blade> it = s.blades.iterator(); it.hasNext(); ) {
+            Blade b = it.next();
+            Vec3 a = b.from.add(b.travel.scale((double) b.age / BLADE_LIFE));
+            b.age++;
+            Vec3 z = b.from.add(b.travel.scale((double) b.age / BLADE_LIFE));
+            for (LivingEntity t : foes(player, s.level, z, 2.0)) {
+                AABB box = t.getBoundingBox().inflate(0.3);
+                if ((box.contains(a) || box.clip(a, z).isPresent()) && b.hit.add(t.getUUID())) {
+                    strike(player, t, BLADE_DAMAGE);
+                }
             }
-            s.age = s.sign.duration;
+            if (b.age >= BLADE_LIFE) it.remove();
+        }
+
+        // mục tiêu áp sát: đánh trực diện mỗi giây và làm chậm
+        AABB close = player.getBoundingBox().inflate(CLOSE_RANGE);
+        for (LivingEntity t : foes(player, s.level, player.position(), 4.0)) {
+            if (!t.getBoundingBox().intersects(close) || !player.hasLineOfSight(t)) continue;
+            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), player);
+            Integer last = s.closeHits.get(t.getUUID());
+            if (last != null && s.age - last < 20) continue;
+            s.closeHits.put(t.getUUID(), s.age);
+            strike(player, t, CLOSE_DAMAGE);
+            s.level.sendParticles(ParticleTypes.SWEEP_ATTACK, t.getX(), t.getY(0.5), t.getZ(), 1, 0, 0, 0, 0);
         }
     }
 
-    @SubscribeEvent
-    public static void onExplosion(ExplosionEvent.Detonate event) {
-        if (blasting != null) event.getAffectedEntities().removeIf(e -> e.getUUID().equals(blasting));
+    /** Một vòng lưỡi dao toả quanh người; đợt sau xoay lệch nửa nấc, gặp tường thì dừng. */
+    private static void throwBlades(ServerPlayer player, Session s) {
+        Vec3 from = player.position().add(0, player.getBbHeight() * 0.5, 0);
+        float step = 360.0F / BLADE_COUNT;
+        float offset = (s.age / BLADE_EVERY % 2) * step / 2;
+        for (int i = 0; i < BLADE_COUNT; i++) {
+            Vec3 dir = Vec3.directionFromRotation(0, player.getYRot() + offset + i * step);
+            Vec3 end = s.level.clip(new ClipContext(from, from.add(dir.scale(BLADE_RANGE)),
+                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getLocation();
+            Blade b = new Blade();
+            b.from = from;
+            b.travel = end.subtract(from);
+            s.blades.add(b);
+            fx(s.level, StarFxEntity.BLADE, from, b.travel, 0.7F, BLADE_LIFE, s.sign, player);
+        }
+        sound(s.level, player, SoundEvents.TRIDENT_THROW, 1.5F);
+    }
+
+    /** Gây sát thương nhưng không đẩy lùi, để mục tiêu không văng khỏi tầm dao. */
+    private static void strike(ServerPlayer player, LivingEntity t, float amount) {
+        Vec3 motion = t.getDeltaMovement();
+        damage(player, t, amount);
+        t.setDeltaMovement(motion);
     }
 
     // ---- kết thúc chiêu ----
 
     private static void end(ServerPlayer player, Session s) {
         s.feathers.forEach(f -> f.fx.discard());
-        if (s.diving) {
-            player.startAutoSpinAttack(1);   // tick sau tự tắt hoạt ảnh
-            player.setDeltaMovement(0, 0.3, 0);
-            player.hurtMarked = true;
-        }
         if (s.wolf != null && !s.wolf.isRemoved()) s.wolf.discard();
-        if (s.sign == Constellation.VOLANS) {
-            removeFlight(player);
-            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0));
-        }
         player.getCooldowns().addCooldown(com.orexpansion.registry.ModItems.ASTRALITE_COMPASS.get(),
+                s.sign.cooldown * 20);
+        player.getCooldowns().addCooldown(com.orexpansion.registry.ModItems.ASTRALITE_SUMMONS.get(s.sign.id).get(),
                 s.sign.cooldown * 20);
     }
 
@@ -586,7 +571,7 @@ public final class ConstellationSkills {
         tick(player, s);
         boolean over = (s.recalling ? s.feathers.isEmpty() : s.age >= s.sign.duration)
                 || player.serverLevel() != s.level
-                || s.sign == Constellation.VOLANS && !holding(player)   // cất la bàn thì hết bay
+                || s.sign == Constellation.VOLANS && !holding(player)   // cất la bàn thì ngừng xoay
                 || s.wolf != null && s.wolf.isRemoved();
         if (over) {
             SESSIONS.remove(player.getUUID());

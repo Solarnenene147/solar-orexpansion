@@ -1,0 +1,35 @@
+{
+  "parent": "orexpansion:weapons/rusted_excalibur",
+  "display": {
+    "icon": {
+      "item": "orexpansion:singularium_excalibur"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.singularium_excalibur"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.singularium_excalibur.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:singularium_excalibur"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

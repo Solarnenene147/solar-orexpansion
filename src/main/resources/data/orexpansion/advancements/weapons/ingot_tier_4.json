@@ -1,0 +1,43 @@
+{
+  "parent": "orexpansion:weapons/ingot_tier_3",
+  "display": {
+    "icon": {
+      "item": "orexpansion:astralite_ingot"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.ingot_tier_4"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.ingot_tier_4.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:sapphirite_ingot",
+              "orexpansion:prismatcite_ingot",
+              "orexpansion:sunforged_ingot",
+              "orexpansion:astralite_ingot",
+              "orexpansion:pyrochalcum_ingot",
+              "orexpansion:dreadsteel_ingot",
+              "orexpansion:magmarite_ingot",
+              "orexpansion:abyssalite_ingot",
+              "orexpansion:blightite_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 60
+  }
+}

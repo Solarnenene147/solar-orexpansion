@@ -1,0 +1,35 @@
+{
+  "parent": "orexpansion:weapons/master_template",
+  "display": {
+    "icon": {
+      "item": "orexpansion:rusted_excalibur"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.rusted_excalibur"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.rusted_excalibur.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:rusted_excalibur"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

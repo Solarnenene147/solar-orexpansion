@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -29,8 +30,23 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = OrExpansion.MOD_ID, value = Dist.CLIENT)
 public class VolansTwin {
 
-    private static boolean isVolans(ItemStack stack) {
+    /** Đang thi triển xoay (cả la bàn lẫn cặp kiếm creative). */
+    static boolean casting(Player player) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (stack.getItem() instanceof AstraliteCompassItem
+                    && AstraliteCompassItem.form(stack) == AstraliteCompassItem.CASTING
+                    && Constellation.byIndex(AstraliteCompassItem.selected(stack)) == Constellation.VOLANS) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Volans do la bàn hoá thành (cần vẽ thêm cây thứ hai). */
+    static boolean isVolans(ItemStack stack) {
         return stack.getItem() instanceof AstraliteCompassItem
+                && !(stack.getItem() instanceof AstraliteSummonItem)
                 && AstraliteCompassItem.form(stack) != AstraliteCompassItem.COMPASS
                 && Constellation.byIndex(AstraliteCompassItem.selected(stack)) == Constellation.VOLANS;
     }
@@ -47,6 +63,7 @@ public class VolansTwin {
         if (player == null) return;
         ItemStack twin = player.getItemInHand(other(event.getHand()));
         if (!isVolans(twin) || isVolans(player.getItemInHand(event.getHand()))) return;
+        if (VolansPunchy.draws(event.getHand())) return;   // Punchy! đã cầm cây thứ hai
         event.setCanceled(true);
 
         HumanoidArm arm = event.getHand() == InteractionHand.MAIN_HAND

@@ -1,0 +1,39 @@
+{
+ "parent": "orexpansion:item/weapon/astralite_volans/model_3d",
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    -90,
+    90,
+    0
+   ],
+   "translation": [
+    0,
+    -1.125,
+    -2.525
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    -90,
+    -90,
+    0
+   ],
+   "translation": [
+    0,
+    -1.125,
+    -2.525
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

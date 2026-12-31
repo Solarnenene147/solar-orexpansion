@@ -36,9 +36,10 @@ public class MithrilBladeEntity extends Entity {
     private static final int CYCLE = 60; // 3s
     private static final int STRIKE_TICK = 25; // chém
     private static final int BACK_TICK = 50;   // đã về sau lưng
-    private static final int STAGGER = 8;      // các kiếm lệch nhịp nhau
+    private static final int STAGGER = 4;      // các kiếm lệch nhịp nhau
     private static final double RANGE = 24.0;
-    private static final double HUNT_RANGE = 12.0;
+    private static final double HUNT_RANGE = 6.0;
+    private static final float STRIKE_WEAR = 4F; // kiếm quá nhỏ để mob nhắm vào: tự hao máu mỗi nhát
     static final String TARGET_TAG = "orexpansion_mithril_target";
 
     private static final EntityDataAccessor<Integer> OWNER =
@@ -97,7 +98,7 @@ public class MithrilBladeEntity extends Entity {
         double side = slot % 2 == 0 ? -1 : 1;
         return feet.add(forward.scale(-0.55 - pair * 0.05))
                 .add(right.scale(side * (0.5 + pair * 0.4)))
-                .add(0, 1.65 - pair * 0.35, 0);
+                .add(0, 1.65 - pair * 0.25, 0);
     }
 
     public Player owner() {
@@ -309,13 +310,14 @@ public class MithrilBladeEntity extends Entity {
         // Mỗi kiếm đều tính đủ 6 sát thương, không bị khung bất tử của nhau nuốt mất.
         target.invulnerableTime = 0;
         if (!target.hurt(damageSources().mobProjectile(this, owner), DAMAGE)) return;
+        wear(STRIKE_WEAR, false);
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_SWEEP,
                 SoundSource.PLAYERS, 0.5F, 1.6F);
     }
 
-    private void wear(float amount) {
+    private void wear(float amount, boolean flash) {
         health -= amount;
-        level().broadcastEntityEvent(this, (byte) 2);
+        if (flash) level().broadcastEntityEvent(this, (byte) 2); // chớp đỏ khi bị đánh
         if (health <= 0) {
             health = 0;
             entityData.set(STATE, RETURNING);
@@ -339,7 +341,7 @@ public class MithrilBladeEntity extends Entity {
         if (attacker == null || attacker.getUUID().equals(ownerId)) return false;
         if (source.getDirectEntity() instanceof MithrilBladeEntity) return false;
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.2F, 2.0F);
-        wear(amount);
+        wear(amount, true);
         return true;
     }
 

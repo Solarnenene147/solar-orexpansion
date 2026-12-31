@@ -30,6 +30,7 @@ public class OrExpansion {
         com.orexpansion.network.CooldownNetwork.register();
         com.orexpansion.network.HudNetwork.register();
         com.orexpansion.forge.ForgeNetwork.register();
+        com.orexpansion.relic.SwordStoneNetwork.register();
         com.orexpansion.item.weapon.pyrochalcumsaw.SawNetwork.register();
         WhipNetwork.register();
         com.orexpansion.item.weapon.abyssaliteharpoon.HarpoonNetwork.register();
@@ -47,12 +48,15 @@ public class OrExpansion {
                 FMLJavaModLoadingContext.get().getModEventBus();
 
         ModBlocks.BLOCKS.register(modEventBus);
+        com.orexpansion.relic.RelicRegistry.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
+        com.orexpansion.enchant.ModEnchantments.ENCHANTMENTS.register(modEventBus);
+        com.orexpansion.enchant.EnchantLootModifier.SERIALIZERS.register(modEventBus);
         com.orexpansion.registry.ModForge.BLOCK_ENTITIES.register(modEventBus);
         com.orexpansion.registry.ModForge.MENUS.register(modEventBus);
 

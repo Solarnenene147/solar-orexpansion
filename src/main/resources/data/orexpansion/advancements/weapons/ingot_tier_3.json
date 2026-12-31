@@ -1,0 +1,45 @@
+{
+  "parent": "orexpansion:weapons/ingot_tier_2",
+  "display": {
+    "icon": {
+      "item": "orexpansion:mithril_ingot"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.ingot_tier_3"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.ingot_tier_3.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:celestium_ingot",
+              "orexpansion:imperialite_ingot",
+              "orexpansion:resonacopper_ingot",
+              "orexpansion:crysteel_ingot",
+              "orexpansion:echostone_ingot",
+              "orexpansion:voidquartz_ingot",
+              "orexpansion:spiritgem_ingot",
+              "orexpansion:solarite_ingot",
+              "orexpansion:adamantite_ingot",
+              "orexpansion:mithril_ingot",
+              "orexpansion:hyperionite_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 30
+  }
+}

@@ -25,6 +25,16 @@ public class ModBlocks {
             () -> new com.orexpansion.forge.ForgeTableBlock(BlockBehaviour.Properties.of()
                     .strength(3.5F).sound(SoundType.METAL).noOcclusion()));
 
+    public static final RegistryObject<Block> RUNE_TABLE = BLOCKS.register("rune_table",
+            () -> new com.orexpansion.enchant.table.RuneTableBlock(BlockBehaviour.Properties.of()
+                    .strength(3.5F, 1200F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 7)));
+
+    public static final RegistryObject<Block> SWORD_STONE = BLOCKS.register("sword_stone",
+            () -> new com.orexpansion.relic.SwordStoneBlock(BlockBehaviour.Properties.of()
+                    .strength(-1.0F, 3600000.0F).sound(SoundType.STONE).noOcclusion().noLootTable()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(s -> 9)));
+
     public static final RegistryObject<Block> VITAL_PLANT = BLOCKS.register("vital_plant",
             () -> new VitalPlantBlock(BlockBehaviour.Properties.of()
                     .noCollission().instabreak().noLootTable()

@@ -4,7 +4,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
 import com.orexpansion.util.HoldUse;
 import com.orexpansion.util.WeaponMessage;
-import com.orexpansion.util.Cooldowns;
 import com.orexpansion.util.GradientText;
 import com.orexpansion.registry.ModItems;
 
@@ -34,10 +33,14 @@ public class MithrilBladesItem extends Item {
 
     /**
      * NBT cho tooltip, mỗi ô một lưỡi kiếm:
-     * 0 = sẵn sàng, >0 = số giây hồi còn lại, <0 = đang ở ngoài (-máu), RETURNING = đang quay về.
+     * 0 = sẵn sàng, >0 = số giây hồi còn lại, <0 = đang ở ngoài (-máu tính theo nửa), RETURNING = đang quay về.
      */
     private static final String STATUS = "Blades";
     private static final int RETURNING = -1000;
+    /** Hồi chiêu lưu trên từng cây. */
+    static final String CD_END = "BladeCdEnd";
+    static final String CD_TOTAL = "BladeCdTotal";
+    private static final String RECALL_READY = "BladeRecallReady";
 
     public MithrilBladesItem(Properties properties) {
         super(properties);
@@ -50,6 +53,7 @@ public class MithrilBladesItem extends Item {
         // Shift + chuột phải: thu kiếm đang dùng (của bất kỳ vũ khí nào), máu đã lưu sẵn trên vũ khí đó.
         if (owner.isSecondaryUseActive()) {
             boolean recalled = false;
+            UUID recalledId = MithrilBladesData.activeId(owner);
             for (int slot = 0; slot < MithrilBladesData.COUNT; slot++) {
                 MithrilBladeEntity blade = MithrilBladesData.active(owner, slot);
                 // Kiếm đã hết máu đang bay về thì để yên, nó tự vào hồi chiêu.
@@ -60,12 +64,17 @@ public class MithrilBladesItem extends Item {
             if (recalled) {
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
                         SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 0.8F);
-                // Chặn việc thu rồi gọi lại liên tục để chém nhanh hơn.
-                owner.getCooldowns().addCooldown(this, 5 * 20);
-                sync(stack, owner);
+                // Chỉ khoá đúng cây vừa thu, tránh thu rồi gọi lại liên tục.
+                ItemStack used = MithrilBladesData.find(owner, recalledId);
+                if (used != null) {
+                    used.getOrCreateTag().putLong(RECALL_READY, MithrilBladesData.now(owner) + 5 * 20);
+                    sync(used, owner);
+                    syncCooldown(used, owner);
+                }
             }
             return HoldUse.quiet(level, stack);
         }
+        if (recallLeft(owner, stack) > 0) return HoldUse.quiet(level, stack);
         MithrilBladesData.splitCopies(owner, stack);
         UUID id = MithrilBladesData.id(stack);
         UUID out = MithrilBladesData.activeId(owner);
@@ -98,16 +107,37 @@ public class MithrilBladesItem extends Item {
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         if (entity instanceof ServerPlayer owner && owner.tickCount % 10 == 0) {
             sync(stack, owner);
-            // Hồi chiêu vanilla dùng chung cho mọi cây, nên chỉ hiện khi KHÔNG cây nào dùng được.
-            long wait = MithrilBladesData.activeId(owner) != null ? 0 : Long.MAX_VALUE;
-            for (int n = 0; wait > 0 && n < owner.getInventory().getContainerSize(); n++) {
-                ItemStack other = owner.getInventory().getItem(n);
-                if (!other.is(this)) continue;
-                for (int i = 0; i < MithrilBladesData.COUNT; i++) {
-                    wait = Math.min(wait, MithrilBladesData.cooldownLeft(owner, other, i));
-                }
+            syncCooldown(stack, owner);
+        }
+    }
+
+    private static long recallLeft(ServerPlayer owner, ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        long left = tag == null ? 0 : tag.getLong(RECALL_READY) - MithrilBladesData.now(owner);
+        return left > 0 && left <= 5 * 20 ? left : 0;
+    }
+
+    /** Chỉ hiện hồi chiêu khi cây này không còn lưỡi nào dùng được. */
+    private static void syncCooldown(ItemStack stack, ServerPlayer owner) {
+        UUID id = MithrilBladesData.peekId(stack);
+        long wait = Long.MAX_VALUE;
+        if (id != null && id.equals(MithrilBladesData.activeId(owner))) wait = 0;
+        for (int i = 0; wait > 0 && i < MithrilBladesData.COUNT; i++) {
+            wait = Math.min(wait, MithrilBladesData.cooldownLeft(owner, stack, i));
+        }
+        wait = Math.max(wait, recallLeft(owner, stack));
+        CompoundTag tag = stack.getTag();
+        if (wait <= 0) {
+            if (tag != null) {
+                tag.remove(CD_END);
+                tag.remove(CD_TOTAL);
             }
-            Cooldowns.show(owner, this, wait > 0 && wait != Long.MAX_VALUE ? MithrilBladesData.now(owner) + wait : 0);
+            return;
+        }
+        long end = MithrilBladesData.now(owner) + wait;
+        if (tag == null || Math.abs(tag.getLong(CD_END) - end) > 2) {
+            stack.getOrCreateTag().putLong(CD_END, end);
+            stack.getOrCreateTag().putInt(CD_TOTAL, (int) wait);
         }
     }
 
@@ -119,7 +149,7 @@ public class MithrilBladesItem extends Item {
             long left = MithrilBladesData.cooldownLeft(owner, stack, i);
             if (blade != null && blade.weaponId().equals(id)) {
                 status[i] = blade.state() == MithrilBladeEntity.RETURNING
-                        ? RETURNING : -(int) Math.ceil(blade.health());
+                        ? RETURNING : -(int) Math.ceil(blade.health() * 2);
             } else {
                 status[i] = (int) ((left + 19) / 20);
             }
@@ -159,7 +189,7 @@ public class MithrilBladesItem extends Item {
             if (s == RETURNING) {
                 state = Component.translatable(base + "returning").withStyle(ChatFormatting.GOLD);
             } else if (s < 0) {
-                state = Component.translatable(base + "active", -s, (int) MithrilBladesData.MAX_HP)
+                state = Component.translatable(base + "active", s % 2 == 0 ? String.valueOf(-s / 2) : -s / 2 + ".5", (int) MithrilBladesData.MAX_HP)
                         .withStyle(ChatFormatting.AQUA);
             } else if (s > 0) {
                 state = Component.translatable(base + "cooldown", s).withStyle(ChatFormatting.RED);

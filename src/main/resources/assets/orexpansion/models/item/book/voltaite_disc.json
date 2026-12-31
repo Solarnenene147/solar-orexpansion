@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "orexpansion:item/book/voltaite_disc"
+  }
+}

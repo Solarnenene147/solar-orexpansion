@@ -90,11 +90,14 @@ public class AstraliteCompassItem extends Item implements CooldownBypass {
     }
 
     public static int selected(ItemStack stack) {
+        // item lấy từ creative tab: chòm sao cố định theo item
+        if (stack.getItem() instanceof AstraliteSummonItem summon) return summon.sign().ordinal();
         return stack.hasTag() ? stack.getTag().getInt(SELECTED) : 0;
     }
 
     public static int form(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getInt(FORM) : COMPASS;
+        int form = stack.hasTag() ? stack.getTag().getInt(FORM) : COMPASS;
+        return form == COMPASS && stack.getItem() instanceof AstraliteSummonItem ? WEAPON : form;
     }
 
     static void setForm(ItemStack stack, int form) {
@@ -131,18 +134,28 @@ public class AstraliteCompassItem extends Item implements CooldownBypass {
             }
             return HoldUse.quiet(level, stack);
         }
-        if (player.isShiftKeyDown()) {
+        if (player.isShiftKeyDown() && !(this instanceof AstraliteSummonItem)) {
             if (player instanceof ServerPlayer serverPlayer) scan(serverPlayer, hand);
             return HoldUse.quiet(level, stack);
         }
         if (form(stack) == COMPASS) {
             player.startUsingItem(hand);
         } else if (player instanceof ServerPlayer serverPlayer
+                && hasPair(serverPlayer, stack)
                 && ConstellationSkills.cast(serverPlayer, Constellation.byIndex(selected(stack)))) {
             setForm(stack, CASTING);
             stack.hurtAndBreak(SKILL_WEAR, player, p -> p.broadcastBreakEvent(hand));
         }
         return HoldUse.quiet(level, stack);
+    }
+
+    /** Volans lấy từ creative tab phải cầm đủ hai cây mới thi triển được. */
+    private static boolean hasPair(Player player, ItemStack stack) {
+        if (!(stack.getItem() instanceof AstraliteSummonItem summon) || summon.sign() != Constellation.VOLANS) return true;
+        if (player.getMainHandItem().is(stack.getItem()) && player.getOffhandItem().is(stack.getItem())) return true;
+        WeaponMessage.show(player, "astralite_compass",
+                Component.translatable("message.orexpansion.astralite_compass.volans_pair"));
+        return false;
     }
 
     @Override
@@ -200,7 +213,7 @@ public class AstraliteCompassItem extends Item implements CooldownBypass {
     /** Đang hồi chiêu chỉ còn dò quặng được, không đổi chòm sao. */
     @Override
     public boolean usableOnCooldown(Player player, ItemStack stack) {
-        return player.isShiftKeyDown();
+        return !(this instanceof AstraliteSummonItem) && player.isShiftKeyDown();
     }
 
     @Override

@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "item": "orexpansion:ferrumite_ingot"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.root"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.root.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:ferrumite_ingot",
+              "orexpansion:voltaite_ingot",
+              "orexpansion:magnetite_ingot",
+              "orexpansion:azurite_ingot",
+              "orexpansion:cobaltite_ingot",
+              "orexpansion:aetherstone_ingot",
+              "orexpansion:verdigrisite_ingot",
+              "orexpansion:malachite_ingot",
+              "orexpansion:vitalstone_ingot",
+              "orexpansion:shattergem_ingot",
+              "orexpansion:orichalcum_ingot",
+              "orexpansion:electrum_ingot",
+              "orexpansion:sunstone_ingot",
+              "orexpansion:celestium_ingot",
+              "orexpansion:imperialite_ingot",
+              "orexpansion:resonacopper_ingot",
+              "orexpansion:crysteel_ingot",
+              "orexpansion:echostone_ingot",
+              "orexpansion:voidquartz_ingot",
+              "orexpansion:spiritgem_ingot",
+              "orexpansion:solarite_ingot",
+              "orexpansion:adamantite_ingot",
+              "orexpansion:mithril_ingot",
+              "orexpansion:hyperionite_ingot",
+              "orexpansion:sapphirite_ingot",
+              "orexpansion:prismatcite_ingot",
+              "orexpansion:sunforged_ingot",
+              "orexpansion:astralite_ingot",
+              "orexpansion:pyrochalcum_ingot",
+              "orexpansion:dreadsteel_ingot",
+              "orexpansion:magmarite_ingot",
+              "orexpansion:abyssalite_ingot",
+              "orexpansion:blightite_ingot",
+              "orexpansion:chronium_ingot",
+              "orexpansion:phantomite_ingot",
+              "orexpansion:singularium_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

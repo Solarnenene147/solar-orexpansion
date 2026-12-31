@@ -14,7 +14,11 @@ public final class ForgeSession {
     private ForgeSession() {}
 
     public static void begin(ServerPlayer player, ForgeTableBlockEntity be) {
-        if (!be.isActive() && !be.canStart()) return;
+        if (!be.isActive() && !be.canStart()) {
+            if (!be.templateMatches()) message(player, "gui.orexpansion.forge.wrong_template");
+            else if (!be.hasRelic()) message(player, "gui.orexpansion.forge.need_relic");
+            return;
+        }
         if (usedByOther(player, be)) {
             message(player, "gui.orexpansion.forge.busy");
             return;

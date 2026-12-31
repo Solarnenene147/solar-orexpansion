@@ -1,0 +1,43 @@
+{
+  "parent": "orexpansion:weapons/advanced_template",
+  "display": {
+    "icon": {
+      "item": "orexpansion:sapphirite_ballista"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.weapon_tier_4"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.weapon_tier_4.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:sapphirite_ballista",
+              "orexpansion:prismatcite_trinity",
+              "orexpansion:sunforged_executioner",
+              "orexpansion:astralite_compass",
+              "orexpansion:pyrochalcum_saw",
+              "orexpansion:dreadsteel_turret",
+              "orexpansion:magmarite_launcher",
+              "orexpansion:abyssalite_harpoon",
+              "orexpansion:blightite_swarm"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

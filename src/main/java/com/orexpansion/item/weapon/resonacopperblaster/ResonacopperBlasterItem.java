@@ -23,8 +23,8 @@ import net.minecraft.core.particles.ParticleTypes;
 public class ResonacopperBlasterItem extends Item {
 
     // ---- Chỉ số (sửa ở đây) ----
-    private static final int CHARGE_TICKS = 100;
-    private static final int COOLDOWN = 60;
+    private static final int CHARGE_TICKS = 60;
+    private static final int COOLDOWN = 20;
     private static final int SHOT_COST = 2;
     private static final int WAVE_COST = 5;
 

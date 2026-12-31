@@ -1,0 +1,37 @@
+{
+  "parent": "orexpansion:weapons/ingot_tier_4",
+  "display": {
+    "icon": {
+      "item": "orexpansion:singularium_ingot"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.ingot_tier_5"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.ingot_tier_5.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:chronium_ingot",
+              "orexpansion:phantomite_ingot",
+              "orexpansion:singularium_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

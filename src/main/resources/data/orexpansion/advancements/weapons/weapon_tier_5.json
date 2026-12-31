@@ -1,0 +1,37 @@
+{
+  "parent": "orexpansion:weapons/master_template",
+  "display": {
+    "icon": {
+      "item": "orexpansion:chronium_requiem"
+    },
+    "title": {
+      "translate": "advancements.orexpansion.weapon_tier_5"
+    },
+    "description": {
+      "translate": "advancements.orexpansion.weapon_tier_5.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "orexpansion:chronium_requiem",
+              "orexpansion:phantomite_reaper",
+              "orexpansion:singularium_excalibur"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}
